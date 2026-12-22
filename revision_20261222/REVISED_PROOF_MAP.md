@@ -1,0 +1,31 @@
+# Proof map for the logarithmic bounds
+
+This is the historical proof map for the TeX snapshot certified by `revision-main-017`. Some labels were deleted or added in the later `7d7dd876331b…` manuscript. Start with the [current coverage statement](../PAPER_COVERAGE.md), [latest manuscript scope](../docs/LATEST_MANUSCRIPT.md), and [supplementary audit result](latest_revision/RESULT.md), including the limitation on the new lemma for arbitrary three-variable weights. The [Chinese source of this map](REVISED_PROOF_MAP_ZH.md) is retained as an auxiliary historical record.
+
+The table records the paper's estimates and deductions that enter the logarithmic bounds. Classical upstream results remain explicit, documented inputs; see the [input list](../docs/UPSTREAM.md). The final consolidated audit is `revision-main-017`.
+
+| Manuscript label or step | Lean declaration or module and verified scope |
+|---|---|
+| `thm:first-moment`, `eq:first-moment-upper` | `actual_first_moment_logarithmic_upper`: the full logarithmic upper bound for the actual central values. |
+| `thm:first-moment`, historical `bridge:conclusion` | `actual_first_moment_logarithmic_lower`: the full logarithmic lower bound, for every `ε > 0` and every sufficiently large real `X`. |
+| Combined bounds | `actual_first_moment_logarithmic_statement`: the final statement has only the 16 named classical inputs. |
+| `log:short-second`, `log:short-second-bound` | `formal_short_second_logarithmic`, `formal_short_second_logarithmic_scaled`: the precise logarithmic second moment and its scaled version. |
+| `log:local-second`, `cov:complete-main` | `LogPrimeProduct`, `LogCovarianceComplete`: actual local averages, adaptation of the Mertens product, and the complete covariance main term. |
+| Twisted part of `lf:main`, `bridge:unsigned` | `rawTwistFormalMean_long_smoothed_bound`, `actual_rawTwist_unsigned_logarithmic`: the actual twisted long mean and the sum over the actual prime set, retaining its cardinality. |
+| Untwisted part of `lf:main` | `UntwistedLongFiniteMain`, `UntwistedLongMain`: the finite main term, removal of singular models, exponential smoothing, sharp cutoff, and a positive main-term constant. |
+| `log:upper-unsigned`, `log:upper-dual-norm` | `UntwistedLongSmoothedBound`, `LogUpperFiniteMean`, `LogUpperDeletion`: the actual unsigned mean, finite and infinite averages, Euler deletion, and the sum over all scaling parameters. |
+| `eq:gamma-integral` | The general integral estimate is `ClassicalGammaVerticalLogInput`. `GammaLogSmoothing` and the actual Mellin modules prove its adaptation used in the paper. |
+| `cov:hybrid`, `cov:mellin-smoothing` | `prime_covariance_hybrid_logarithmic`, `LogActualPrimeCovarianceHybrid`, `LogActualPrimeSmoothing`, `LogActualPrimeLogLine`: covariance with the `K log N` term retained and smoothing for the actual models. |
+| `tail:ratio`, `tail:small-divisor`, `tail:norm-equation`, `tail:large-divisor`, `tail:square-divisor` | `LogTailNormEquation`, `LogTailSmallDivisor`, `LogTailLargeDivisor`, `LogTailSquareDivisor`, `LogConductorTail`: the sharp logarithmic tail count, retaining the nonzero-discriminant condition. |
+| `bridge:rho` | `LogDeletionAverage`, `LogDeletionSeries`: the linear average of the actual deletion product, the tail sum with tenth powers, and the series for `s > 1`. General convolution and Abel-summation tools are explicit classical inputs. |
+| `bridge:individual-squareclass`, `bridge:small-v-dual` | `LogConductorClassScaled`, `LogActualIndividualDual`, `LogActualSmallConductorNegligible`, `LogActualLargeConductorAllScales`: mass in each class, the signed sum for small conductors, all scaling ranges for large conductors, and the final negligible error. |
+| `bridge:large-v-dual`, very short complementary range | `LogVeryShortScalingDual`, `LogShortScaleSupport`, `LogActualLargeScalingNegligible`: all scaling ranges of the actual dual term, including bounded height and very short length. |
+| Complete actual signed dual term | `actual_signed_deleted_dual_logarithmic_negligible`, `actual_rawTwist_dual_logarithmic_negligible`: the exact finite partition and canonical rearrangement. This estimate is proved within the project and is not an extra external hypothesis of the final theorem. |
+| `bridge:twist-multiplicity`, `bridge:primitive-transfer` | `LogTwistMultiplicity`, `actual_rawTwist_primitive_transfer_logarithmic`, `LogSmallScalingTransfer`: actual twisting multiplicities, deletion-weight averages, and transfer to actual primitive curves. |
+| `bridge:large-v-central` | `LogLargeCentralTail`, `LogCentralTailParameters`: removal of the central-value tail at large scaling using the independently proved upper bound. |
+| `bridge:raw-lower` through the lower bound at small scaling | `LogRawLowerAssembly`: combination of the unsigned mean, exact approximate functional equation, signed dual term, and central tail. Its internal conditions are instantiated in `LogActualFirstMomentLower`. |
+| Final height change and exponents | `LogLowerParameters.height_change`, `height_lower_assembly`, `LogLowerFromSmallScaling`: the explicit change `Y = X / [L (log X)^(6(1+δ))]`, covering every sufficiently large `X`, and the inequality `101/18 + 9δ/2 ≤ 101/18 + ε`. |
+| Original epsilon form and the PPVW application under BSD | `LogConsequences`, `actual_logarithmic_first_moment_external_sha_application`: the logarithmic bounds imply the original epsilon bounds, followed by the named PPVW/BSD inputs. The external Sha-group and BSD-proposition identification boundaries remain explicit. |
+| Remarks | All remarks are outside the requested verification scope, including the GRH bound, recent BSD commentary, and the central-derivative remark in the latest manuscript. |
+
+The historical aggregate target is `EllipticFirstMoment.LogRevision`. The [`revision-main-017` certificate](verification_runs/revision-main-017/certificate.json) records the source scan, full declaration types, axiom output, and before-and-after hash checks. Both the actual build and the independent endpoint audit exited with code 0. See the [historical result](RESULT.md) for counts and pinned versions, and the [reproduction guide](../docs/REPRODUCING.md) for portable commands.
