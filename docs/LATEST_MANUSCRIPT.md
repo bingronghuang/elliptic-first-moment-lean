@@ -30,7 +30,7 @@
 ## 明确未纳入的内容
 
 - 新 `lem:raw-fourier-block` 对任意三变量光滑权 $W(h,k,r)$ 的完整一般形式尚未形式化。论文主证明用到的实际 Poisson/Fourier 权已由原证明链覆盖；通用分析工具与尚待泛化的接口见 [一般权范围](../revision_20261222/manuscript_scope_checks/review-7d7dd876331b-aligned/GENERAL_WEIGHT_SCOPE_ZH.md)。
-- 条件性 GRH 无对数上界及新增中央导数 remark `rem:derivative-moment` 不在本次范围。
+- 论文中的所有 remarks 均不列为本项目的形式化认证目标，不宣称已验证这些 remarks。当前稿件包括 GRH 无对数上界 `rem:rh-upper`、近期 BSD 结果讨论 `rem:recent-bsd` 和中央导数 `rem:derivative-moment`。
 - BSD 应用仍保留外部 Sha 群及外部 BSD 命题与完整实际对象之间的识别边界。
 
 经典上游及其明确列出的标准适配不在项目中重证。主定理的机器证明、补充接口的机器证明，以及稿件与形式化声明的数学对应，应结合各自的版本和记录阅读。

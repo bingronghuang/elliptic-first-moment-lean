@@ -23,7 +23,7 @@ EllipticFirstMoment.actual_first_moment_logarithmic_statement
 
 证明保留 **16 项具名经典上游输入**，它们及所列标准适配没有在本项目重证，见 [上游结果与边界](docs/UPSTREAM.md)。最终声明没有将本文首矩、长均值、协方差、导子尾、对偶项估计或转移结论作为额外假设。
 
-**GRH 无对数上界和新增的中央导数 remark 均不在验证范围内。** 新版独立分块引理对任意三变量光滑权 $W$ 的额外一般性也未整体形式化；主定理实际使用的 Poisson/Fourier 权及其证明链已经覆盖，详见 [一般权范围](revision_20261222/manuscript_scope_checks/review-7d7dd876331b-aligned/GENERAL_WEIGHT_SCOPE_ZH.md)。
+**论文中的所有 remarks 均不列为本项目的形式化认证目标，本仓库不宣称已验证这些 remarks。** 这包括 GRH 无对数上界、近期 BSD 结果讨论和中央导数 remark。新版独立分块引理对任意三变量光滑权 $W$ 的额外一般性也未整体形式化；主定理实际使用的 Poisson/Fourier 权及其证明链已经覆盖，详见 [一般权范围](revision_20261222/manuscript_scope_checks/review-7d7dd876331b-aligned/GENERAL_WEIGHT_SCOPE_ZH.md)。
 
 BSD/PPVW 应用的条件连接已检查，但所供外部 Sha 群尚未在 Lean 中识别为真实椭圆曲线的 Tate–Shafarevich 群；本仓库不将该对象识别列为已完成。这里认证的是列明范围的数学声明与实际证明链，不将最新 TeX 全文中的每个更一般陈述自动纳入认证。
 
