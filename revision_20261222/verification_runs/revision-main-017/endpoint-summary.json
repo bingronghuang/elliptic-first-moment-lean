@@ -1,0 +1,76 @@
+{
+  "endpoints": {
+    "EllipticFirstMoment.actual_rawTwist_dual_logarithmic_negligible": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "EllipticFirstMoment.actual_first_moment_logarithmic_lower": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "EllipticFirstMoment.actual_first_moment_logarithmic_upper": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "EllipticFirstMoment.actual_first_moment_logarithmic_statement": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "EllipticFirstMoment.actual_logarithmic_first_moment_external_sha_application": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "EllipticFirstMoment.untwistedNonsingularFormalMean_long_smoothed_main": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "EllipticFirstMoment.formalPolynomialNonsingularAverage_long_sharp_main": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "EllipticFirstMoment.untwistedLongFirstMeanConstant_re_pos": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "printed_definitions": [
+    "LogFirstMomentUpperStatement",
+    "LogFirstMomentLowerStatement",
+    "LogFirstMomentStatement",
+    "StandardPoissonTwo",
+    "DirichletMeanSquareInput",
+    "GallagherHybridLargeSieveInput",
+    "GallagherOrdinaryLargeSieveInput",
+    "PrimeCubicHasseInput",
+    "ClassicalMertensProductInput",
+    "ClassicalGammaVerticalLogInput",
+    "LogDivisorMeanInput",
+    "EllipticArithmeticConductorInput",
+    "EllipticAsymmetricAFEInput",
+    "EllipticFunctionalEquationInput",
+    "EllipticPrimeQuadraticTwistInput",
+    "EllipticCentralNonnegativityInput",
+    "FixedModTwentyFourPNTInput",
+    "ClassicalPrimeProductMeanInput",
+    "ClassicalPositiveAbelTailInput",
+    "ExternalShaFamily",
+    "HeightFamilyCountInput",
+    "ExternalBSDFinitenessInput",
+    "PPVWTheorem642cExternalInput",
+    "ExternalShaAverageEpsilonStatement"
+  ],
+  "allowed_axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "limitation": "Printed types retain explicit inputs; manuscript equivalence needs mathematical review."
+}

@@ -1,0 +1,29 @@
+{
+  "checked_utc": "2026-12-22T04:47:50.680245+00:00",
+  "status": "success",
+  "kind": "textual scope comparison; no Lean compilation performed",
+  "existing_lean_certificate": "revision-main-017",
+  "certificate_sha256": "00f19a1de04233b6252d826a67d5c028d3b944eecc73823fa26b86242720676d",
+  "certified_sources_checked": 629,
+  "certified_source_mismatches": [],
+  "certified_tex_sha256": "ecf949d30c51925347ea938d716bca12219f2966903be9ffb73713c17d9e362f",
+  "current_tex_sha256": "6da996317c5ce2178efa7ce87474edf5ec95e3ba173dfabe2c48aa8421877950",
+  "current_pdf_sha256": "62ce3e2a023a0a278529c4f99a86edf6124677669f8bef98926636f9063cb10e",
+  "snapshot_exclusions": {
+    "excluded_grh_remark": 1,
+    "excluded_grh_proof": 1,
+    "bibliography_pagebreak": 0
+  },
+  "current_exclusions": {
+    "excluded_grh_remark": 1,
+    "excluded_grh_proof": 0,
+    "bibliography_pagebreak": 1
+  },
+  "remaining_text_exactly_equal_after_lf_normalization": true,
+  "line_ending_normalization": "CRLF to LF only; no whitespace stripping",
+  "remaining_text_sha256": "601712e03657c00454ba635d67bb5d52f03b8584bd47be5186b53429be8a9f7c",
+  "current_files_stable_during_check": true,
+  "scope": "Unconditional theorem statements and proofs unchanged. GRH remark/proof excluded; one bibliography pagebreak ignored.",
+  "limitations": "PDF copied for reference only; PDF/TeX correspondence and mathematical equivalence are not certified by this text comparison.",
+  "script_sha256": "61d7e4414daf4ecfe99272cb60791be9e249aea2b04fc8d41f5acb5f5e7fe5a4"
+}

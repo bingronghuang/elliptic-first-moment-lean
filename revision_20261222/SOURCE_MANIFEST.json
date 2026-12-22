@@ -1,0 +1,19 @@
+{
+  "created_utc": "2026-12-21T23:57:00.0446794Z",
+  "previous_checkpoint": "phase2_007",
+  "target": "Explicit logarithmic upper/lower bounds and added conditional GRH comparison",
+  "files": [
+    {
+      "source": "C:\\Users\\Bingrong\\Documents\\ChatGPT\\L-functions\\output\\pdf\\elliptic_curve_first_moment.tex",
+      "snapshot": "C:\\Users\\Bingrong\\Documents\\ChatGPT\\L-functions\\research\\elliptic_height_20261217\\lean_verification_20261220\\revision_20261222\\source_snapshot\\elliptic_curve_first_moment.tex",
+      "sha256": "ecf949d30c51925347ea938d716bca12219f2966903be9ffb73713c17d9e362f",
+      "bytes": 100129
+    },
+    {
+      "source": "C:\\Users\\Bingrong\\Documents\\ChatGPT\\L-functions\\output\\pdf\\elliptic_curve_first_moment.pdf",
+      "snapshot": "C:\\Users\\Bingrong\\Documents\\ChatGPT\\L-functions\\research\\elliptic_height_20261217\\lean_verification_20261220\\revision_20261222\\source_snapshot\\elliptic_curve_first_moment.pdf",
+      "sha256": "4c1d7ce86a0baaa042a45bcf310921f101bf7081573a197b81eefb4cf2022983",
+      "bytes": 554264
+    }
+  ]
+}

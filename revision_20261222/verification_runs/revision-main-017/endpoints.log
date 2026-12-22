@@ -1,0 +1,367 @@
+UTC 2026-12-22T04:42:04.833492+00:00
+COMMAND ["bash", "/mnt/c/Users/Bingrong/Documents/ChatGPT/L-functions/research/elliptic_height_20261217/lean_verification_20261220/scripts/lake.sh", "env", "lean", "C:\\Users\\Bingrong\\Documents\\ChatGPT\\L-functions\\research\\elliptic_height_20261217\\lean_verification_20261220\\revision_20261222\\verification_runs\\revision-main-017\\AuditEndpoints.lean"]
+def EllipticFirstMoment.LogFirstMomentUpperStatement : Prop :=
+∃ C X₀,
+  0 < C ∧
+    3 ≤ X₀ ∧
+      ∀ (X : ℝ),
+        X₀ ≤ X →
+          EllipticFirstMoment.centralMoment EllipticFirstMoment.ellipticCentralValue X ≤
+            C * X ^ (5 / 6) * √(Real.log X) * Real.log (Real.log X)
+def EllipticFirstMoment.LogFirstMomentLowerStatement : Prop :=
+∀ (ε : ℝ),
+  0 < ε →
+    ∃ c X₀,
+      0 < c ∧
+        3 ≤ X₀ ∧
+          ∀ (X : ℝ),
+            X₀ ≤ X →
+              c * X ^ (5 / 6) / Real.log X ^ (101 / 18 + ε) ≤
+                EllipticFirstMoment.centralMoment EllipticFirstMoment.ellipticCentralValue X
+def EllipticFirstMoment.LogFirstMomentStatement : Prop :=
+EllipticFirstMoment.LogFirstMomentLowerStatement ∧ EllipticFirstMoment.LogFirstMomentUpperStatement
+def EllipticFirstMoment.StandardPoissonTwo : Prop :=
+∀ (f : SchwartzMap (ℝ × ℝ) ℂ),
+  (Summable fun n => f (↑n.1, ↑n.2)) ∧
+    (Summable fun n => EllipticFirstMoment.fourierTwo ⇑f ↑n.1 ↑n.2) ∧
+      ∀ (x y : ℝ),
+        ∑' (n : ℤ × ℤ), f (x + ↑n.1, y + ↑n.2) =
+          ∑' (h : ℤ × ℤ), EllipticFirstMoment.fourierTwo ⇑f ↑h.1 ↑h.2 * (fourier h.1) ↑x * (fourier h.2) ↑y
+def EllipticFirstMoment.DirichletMeanSquareInput : Prop :=
+∀ (η : ℝ),
+  0 < η →
+    ∃ C,
+      0 < C ∧
+        ∀ (q : ℕ) [inst : NeZero q] (T : ℝ),
+          1 ≤ T →
+            ∑ χ, ∫ (t : ℝ) in Set.Icc (-T) T, ‖EllipticFirstMoment.dirichletCriticalL χ t‖ ^ 2 ≤ C * (↑q * T) ^ (1 + η)
+def EllipticFirstMoment.GallagherHybridLargeSieveInput : Prop :=
+∃ C,
+  0 < C ∧
+    ∀ (Q : ℕ),
+      0 < Q →
+        ∀ (T : ℝ),
+          1 < T →
+            ∀ (χs : Finset EllipticFirstMoment.PrimitiveCharacterLabel),
+              EllipticFirstMoment.IsPrimitiveCharacterRange Q χs →
+                ∀ (s : Finset ℕ),
+                  (∀ n ∈ s, 0 < n) →
+                    ∀ (a : ℕ → ℂ),
+                      ∑ d ∈ χs,
+                          ∫ (t : ℝ) in Set.Icc (-T) T,
+                            ‖EllipticFirstMoment.dirichletPolynomial d.snd a s (↑t * Complex.I)‖ ^ 2 ≤
+                        C * ∑ n ∈ s, (↑Q ^ 2 * T + ↑n) * ‖a n‖ ^ 2
+def EllipticFirstMoment.GallagherOrdinaryLargeSieveInput : Prop :=
+∃ C,
+  0 < C ∧
+    ∀ (Q N : ℕ),
+      0 < Q →
+        0 < N →
+          ∀ (χs : Finset EllipticFirstMoment.PrimitiveCharacterLabel),
+            EllipticFirstMoment.IsPrimitiveCharacterRange Q χs →
+              ∀ s ⊆ Finset.Icc 1 N,
+                ∀ (a : ℕ → ℂ),
+                  ∑ d ∈ χs, ‖EllipticFirstMoment.dirichletPolynomial d.snd a s 0‖ ^ 2 ≤
+                    C * (↑Q ^ 2 + ↑N) * ∑ n ∈ s, ‖a n‖ ^ 2
+structure EllipticFirstMoment.PrimeCubicHasseInput : Prop
+number of parameters: 0
+fields:
+  EllipticFirstMoment.PrimeCubicHasseInput.point_count_bound : ∀ (p : ℕ) [inst : Fact (Nat.Prime p)],
+      3 < p →
+        ∀ (a b : ZMod p),
+          4 * a ^ 3 + 27 * b ^ 2 ≠ 0 → |↑p + 1 - ↑(EllipticFirstMoment.cubicProjectivePointCount a b)| ≤ 2 * √↑p
+constructor:
+  EllipticFirstMoment.PrimeCubicHasseInput.mk
+    (point_count_bound :
+      ∀ (p : ℕ) [inst : Fact (Nat.Prime p)],
+        3 < p →
+          ∀ (a b : ZMod p),
+            4 * a ^ 3 + 27 * b ^ 2 ≠ 0 → |↑p + 1 - ↑(EllipticFirstMoment.cubicProjectivePointCount a b)| ≤ 2 * √↑p) :
+    EllipticFirstMoment.PrimeCubicHasseInput
+def EllipticFirstMoment.ClassicalMertensProductInput : Prop :=
+∃ C, 0 < C ∧ ∀ (x : ℝ), 2 ≤ x → ∏ p ∈ ⌊x⌋₊.primesLE, ↑p / (↑p - 1) ≤ C * Real.log x
+def EllipticFirstMoment.ClassicalGammaVerticalLogInput : Prop :=
+∃ C, 0 < C ∧ ∀ (σ : ℝ), 0 < σ → σ ≤ 1 → ∫ (t : ℝ), ‖Complex.Gamma (↑σ + ↑t * Complex.I)‖ ≤ C * (1 + Real.log (1 / σ))
+structure EllipticFirstMoment.LogDivisorMeanInput : Prop
+number of parameters: 0
+fields:
+  EllipticFirstMoment.LogDivisorMeanInput.squarefree_sum : ∃ C,
+      0 < C ∧
+        ∀ (Z : ℝ),
+          1 ≤ Z →
+            ∀ (R : Finset ℕ),
+              (∀ r ∈ R, 0 < r ∧ ↑r ≤ Z ∧ Squarefree r) → ∑ r ∈ R, ↑r.divisors.card ^ 2 ≤ C * Z * (1 + Real.log Z) ^ 3
+  EllipticFirstMoment.LogDivisorMeanInput.squarefree_tail : ∃ C,
+      0 < C ∧
+        ∀ (T : ℝ),
+          1 ≤ T →
+            ∀ (R : Finset ℕ),
+              (∀ r ∈ R, T < ↑r ∧ Squarefree r) → ∑ r ∈ R, ↑r.divisors.card ^ 2 / ↑r ^ 2 ≤ C / T * (1 + Real.log T) ^ 3
+  EllipticFirstMoment.LogDivisorMeanInput.cube_sum : ∀ (q : ℕ),
+      0 < q →
+        ∃ C,
+          0 < C ∧
+            ∀ (A : ℝ),
+              1 ≤ A →
+                ∀ (S : Finset ℤ),
+                  (∀ a ∈ S, a ≠ 0 ∧ |↑a| ≤ A) →
+                    ∑ a ∈ S, ↑(q * a.natAbs ^ 3).divisors.card ≤ C * A * (1 + Real.log A) ^ 3
+  EllipticFirstMoment.LogDivisorMeanInput.divisor_sum : ∃ C,
+      0 < C ∧
+        ∀ (T : ℝ),
+          1 ≤ T → ∀ (R : Finset ℕ), (∀ r ∈ R, 0 < r ∧ ↑r ≤ T) → ∑ r ∈ R, ↑r.divisors.card ≤ C * T * (1 + Real.log T)
+  EllipticFirstMoment.LogDivisorMeanInput.divisor_harmonic : ∃ C,
+      0 < C ∧
+        ∀ (T : ℝ),
+          1 ≤ T →
+            ∀ (R : Finset ℕ), (∀ r ∈ R, 0 < r ∧ ↑r ≤ T) → ∑ r ∈ R, ↑r.divisors.card / ↑r ≤ C * (1 + Real.log T) ^ 2
+constructor:
+  EllipticFirstMoment.LogDivisorMeanInput.mk
+    (squarefree_sum :
+      ∃ C,
+        0 < C ∧
+          ∀ (Z : ℝ),
+            1 ≤ Z →
+              ∀ (R : Finset ℕ),
+                (∀ r ∈ R, 0 < r ∧ ↑r ≤ Z ∧ Squarefree r) → ∑ r ∈ R, ↑r.divisors.card ^ 2 ≤ C * Z * (1 + Real.log Z) ^ 3)
+    (squarefree_tail :
+      ∃ C,
+        0 < C ∧
+          ∀ (T : ℝ),
+            1 ≤ T →
+              ∀ (R : Finset ℕ),
+                (∀ r ∈ R, T < ↑r ∧ Squarefree r) →
+                  ∑ r ∈ R, ↑r.divisors.card ^ 2 / ↑r ^ 2 ≤ C / T * (1 + Real.log T) ^ 3)
+    (cube_sum :
+      ∀ (q : ℕ),
+        0 < q →
+          ∃ C,
+            0 < C ∧
+              ∀ (A : ℝ),
+                1 ≤ A →
+                  ∀ (S : Finset ℤ),
+                    (∀ a ∈ S, a ≠ 0 ∧ |↑a| ≤ A) →
+                      ∑ a ∈ S, ↑(q * a.natAbs ^ 3).divisors.card ≤ C * A * (1 + Real.log A) ^ 3)
+    (divisor_sum :
+      ∃ C,
+        0 < C ∧
+          ∀ (T : ℝ),
+            1 ≤ T → ∀ (R : Finset ℕ), (∀ r ∈ R, 0 < r ∧ ↑r ≤ T) → ∑ r ∈ R, ↑r.divisors.card ≤ C * T * (1 + Real.log T))
+    (divisor_harmonic :
+      ∃ C,
+        0 < C ∧
+          ∀ (T : ℝ),
+            1 ≤ T →
+              ∀ (R : Finset ℕ), (∀ r ∈ R, 0 < r ∧ ↑r ≤ T) → ∑ r ∈ R, ↑r.divisors.card / ↑r ≤ C * (1 + Real.log T) ^ 2) :
+    EllipticFirstMoment.LogDivisorMeanInput
+def EllipticFirstMoment.EllipticArithmeticConductorInput : Prop :=
+∀ (E : EllipticFirstMoment.ShortModel),
+  E.discriminant ≠ 0 →
+    ∃ N ε,
+      EllipticFirstMoment.IsNormalizedEllipticFE E.curve N ε ∧
+        (∀ (p : ℕ) (hp : Nat.Prime p),
+            (WeierstrassCurve.integralModel ℤ_[p]
+                  (WeierstrassCurve.minimal ℤ_[p] (EllipticFirstMoment.SmallPrime.padicShortCurve E.a E.b))).Δ ∈
+              IsLocalRing.maximalIdeal ℤ_[p] ^ N.factorization p) ∧
+          ∀ (p : ℕ) (hp : Nat.Prime p),
+            WeierstrassCurve.HasMultiplicativeReduction ℤ_[p] (EllipticFirstMoment.SmallPrime.padicShortCurve E.a E.b) →
+              N.factorization p = 1
+def EllipticFirstMoment.EllipticAsymmetricAFEInput : Prop :=
+∀ (W : WeierstrassCurve ℚ) (N : ℕ) (ε : ℂ),
+  W.IsElliptic →
+    EllipticFirstMoment.IsNormalizedEllipticFE W N ε →
+      EllipticFirstMoment.EulerDeletion.BaseAFE (↑N) ε.re (EllipticFirstMoment.ellipticCentralValue W)
+        (EllipticFirstMoment.EulerDeletion.curveExponentialSeries ⇑(EllipticFirstMoment.normalizedActualCoefficient W))
+def EllipticFirstMoment.EllipticFunctionalEquationInput : Prop :=
+∀ (W : WeierstrassCurve ℚ), W.IsElliptic → ∃ N ε, EllipticFirstMoment.IsNormalizedEllipticFE W N ε
+def EllipticFirstMoment.EllipticPrimeQuadraticTwistInput : Prop :=
+∀ (E : EllipticFirstMoment.ShortModel),
+  E.Primitive →
+    E.discriminant ≠ 0 →
+      ∀ (d : ℕ),
+        Nat.Prime d →
+          d % 24 = 1 →
+            ¬↑d ∣ E.discriminant →
+              (∀ (n : ℕ),
+                  (EllipticFirstMoment.ShortModel.twist (↑d) E).curve.LFunction n =
+                    E.curve.LFunction n * jacobiSym (↑n) d) ∧
+                ∀ (N : ℕ) (ε : ℂ),
+                  EllipticFirstMoment.IsNormalizedEllipticFE E.curve N ε →
+                    EllipticFirstMoment.IsNormalizedEllipticFE (EllipticFirstMoment.ShortModel.twist (↑d) E).curve
+                      (N * d ^ 2) (ε * ↑(jacobiSym (-↑N) d))
+def EllipticFirstMoment.EllipticCentralNonnegativityInput : Prop :=
+∀ (W : WeierstrassCurve ℚ), W.IsElliptic → 0 ≤ EllipticFirstMoment.ellipticCentralValue W
+def EllipticFirstMoment.FixedModTwentyFourPNTInput : Prop :=
+Filter.Tendsto (fun x => ↑(EllipticFirstMoment.primeCountOneModTwentyFour x) * Real.log x / x) Filter.atTop
+  (nhds (1 / 8))
+def EllipticFirstMoment.ClassicalPrimeProductMeanInput : Prop :=
+∀ (a : ℕ → ℝ) (δ A : ℝ),
+  0 < δ →
+    0 ≤ A →
+      (∀ (p : ℕ), Nat.Prime p → 0 ≤ a p ∧ a p ≤ A / ↑p ^ δ) →
+        ∃ C,
+          0 < C ∧
+            ∀ (W : ℝ),
+              1 ≤ W → ∀ (S : Finset ℕ), (∀ n ∈ S, 0 < n ∧ ↑n ≤ W) → ∑ n ∈ S, ∏ p ∈ n.primeFactors, (1 + a p) ≤ C * W
+def EllipticFirstMoment.ClassicalPositiveAbelTailInput : Prop :=
+∀ (f : ℕ → ℝ),
+  (∀ (n : ℕ), 0 ≤ f n) →
+    (∃ C, 0 < C ∧ ∀ (W : ℝ), 1 ≤ W → ∀ (S : Finset ℕ), (∀ n ∈ S, 0 < n ∧ ↑n ≤ W) → ∑ n ∈ S, f n ≤ C * W) →
+      ∀ (s : ℝ),
+        1 < s →
+          ∃ C, 0 < C ∧ ∀ (W : ℝ), 1 ≤ W → ∀ (S : Finset ℕ), (∀ n ∈ S, W < ↑n) → ∑ n ∈ S, f n / ↑n ^ s ≤ C * W ^ (1 - s)
+structure EllipticFirstMoment.ExternalShaFamily.{u} : Type (u + 1)
+number of parameters: 0
+fields:
+  EllipticFirstMoment.ExternalShaFamily.group : EllipticFirstMoment.PPVWModel → Type u
+  EllipticFirstMoment.ExternalShaFamily.groupStructure : (E : EllipticFirstMoment.PPVWModel) →
+      AddCommGroup (self.group E)
+constructor:
+  EllipticFirstMoment.ExternalShaFamily.mk.{u} (group : EllipticFirstMoment.PPVWModel → Type u)
+    (groupStructure : (E : EllipticFirstMoment.PPVWModel) → AddCommGroup (group E)) :
+    EllipticFirstMoment.ExternalShaFamily
+def EllipticFirstMoment.HeightFamilyCountInput : Prop :=
+∃ c C X₀,
+  0 < c ∧
+    0 < C ∧
+      1 ≤ X₀ ∧
+        ∀ (X : ℝ),
+          X₀ ≤ X →
+            c * X ^ (5 / 6) ≤ ↑(EllipticFirstMoment.heightFamily X).card ∧
+              ↑(EllipticFirstMoment.heightFamily X).card ≤ C * X ^ (5 / 6)
+def EllipticFirstMoment.ExternalBSDFinitenessInput.{u} : EllipticFirstMoment.ExternalShaFamily → Prop → Prop :=
+fun data BSD => BSD → ∀ (E : EllipticFirstMoment.PPVWModel), Finite (data.group E)
+def EllipticFirstMoment.PPVWTheorem642cExternalInput.{u} : EllipticFirstMoment.ExternalShaFamily → Prop → Prop :=
+fun data BSD =>
+  EllipticFirstMoment.EllipticContinuationInput →
+    BSD → EllipticFirstMoment.PPVWConjecture632Statement → EllipticFirstMoment.ExternalShaAverageEpsilonStatement data
+def EllipticFirstMoment.ExternalShaAverageEpsilonStatement.{u} : EllipticFirstMoment.ExternalShaFamily → Prop :=
+fun data =>
+  ∀ (ε : ℝ),
+    0 < ε →
+      ∃ c C X₀,
+        0 < c ∧
+          0 < C ∧
+            1 ≤ X₀ ∧
+              ∀ (X : ℝ),
+                X₀ ≤ X →
+                  c * X ^ (1 / 12 - ε) ≤ EllipticFirstMoment.externalShaAverage data X ∧
+                    EllipticFirstMoment.externalShaAverage data X ≤ C * X ^ (1 / 12 + ε)
+EllipticFirstMoment.actual_rawTwist_dual_logarithmic_negligible (poisson : EllipticFirstMoment.StandardPoissonTwo)
+  (hMS : EllipticFirstMoment.DirichletMeanSquareInput) (hHasse : EllipticFirstMoment.PrimeCubicHasseInput)
+  (hMertens : EllipticFirstMoment.ClassicalMertensProductInput)
+  (hGamma : EllipticFirstMoment.ClassicalGammaVerticalLogInput) (hdivisor : EllipticFirstMoment.LogDivisorMeanInput)
+  (hFE : EllipticFirstMoment.EllipticFunctionalEquationInput)
+  (hTw : EllipticFirstMoment.EllipticPrimeQuadraticTwistInput)
+  (hcond : EllipticFirstMoment.EllipticArithmeticConductorInput) (hPNT : EllipticFirstMoment.FixedModTwentyFourPNTInput)
+  (hMean : EllipticFirstMoment.ClassicalPrimeProductMeanInput)
+  (hAbel : EllipticFirstMoment.ClassicalPositiveAbelTailInput) (w : SchwartzMap (ℝ × ℝ) ℂ)
+  (hw : ∀ (z : ℝ × ℝ), w z = ↑(w z).re) (hw0 : ∀ (z : ℝ × ℝ), 0 ≤ (w z).re) (hc : HasCompactSupport ⇑w)
+  (hwa : ∀ (z : ℝ × ℝ), w z ≠ 0 → 0 < z.1) {δ ε : ℝ} (hδ : 0 < δ) (hδ1 : δ ≤ 1) (hε : 0 < ε) :
+  ∃ H₀,
+    4 ≤ H₀ ∧
+      ∀ (H : ℝ) (hH : 0 < H),
+        H₀ ≤ H →
+          ‖EllipticFirstMoment.rawTwistDualTotal (⇑w) hc H hH (Real.log H ^ (1 + δ)) (H ^ (2 / 3 + 1 / 1000))‖ ≤
+            ε * H ^ (5 / 6) * ↑(EllipticFirstMoment.primesOneModTwentyFourDyadic (Real.log H ^ (1 + δ))).card
+'EllipticFirstMoment.actual_rawTwist_dual_logarithmic_negligible' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+EllipticFirstMoment.actual_first_moment_logarithmic_lower (poisson : EllipticFirstMoment.StandardPoissonTwo)
+  (hMS : EllipticFirstMoment.DirichletMeanSquareInput) (hLS : EllipticFirstMoment.GallagherHybridLargeSieveInput)
+  (hOLS : EllipticFirstMoment.GallagherOrdinaryLargeSieveInput) (hH : EllipticFirstMoment.PrimeCubicHasseInput)
+  (hMertens : EllipticFirstMoment.ClassicalMertensProductInput)
+  (hGamma : EllipticFirstMoment.ClassicalGammaVerticalLogInput) (hdivisor : EllipticFirstMoment.LogDivisorMeanInput)
+  (hcond : EllipticFirstMoment.EllipticArithmeticConductorInput) (hAFE : EllipticFirstMoment.EllipticAsymmetricAFEInput)
+  (hFE : EllipticFirstMoment.EllipticFunctionalEquationInput)
+  (hTw : EllipticFirstMoment.EllipticPrimeQuadraticTwistInput)
+  (hN : EllipticFirstMoment.EllipticCentralNonnegativityInput) (hPNT : EllipticFirstMoment.FixedModTwentyFourPNTInput)
+  (hMean : EllipticFirstMoment.ClassicalPrimeProductMeanInput)
+  (hAbel : EllipticFirstMoment.ClassicalPositiveAbelTailInput) : EllipticFirstMoment.LogFirstMomentLowerStatement
+'EllipticFirstMoment.actual_first_moment_logarithmic_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+EllipticFirstMoment.actual_first_moment_logarithmic_upper (poisson : EllipticFirstMoment.StandardPoissonTwo)
+  (hMS : EllipticFirstMoment.DirichletMeanSquareInput) (hLS : EllipticFirstMoment.GallagherHybridLargeSieveInput)
+  (hOLS : EllipticFirstMoment.GallagherOrdinaryLargeSieveInput) (hH : EllipticFirstMoment.PrimeCubicHasseInput)
+  (hMertens : EllipticFirstMoment.ClassicalMertensProductInput)
+  (hGamma : EllipticFirstMoment.ClassicalGammaVerticalLogInput)
+  (hcond : EllipticFirstMoment.EllipticArithmeticConductorInput) (hAFE : EllipticFirstMoment.EllipticAsymmetricAFEInput)
+  (hFE : EllipticFirstMoment.EllipticFunctionalEquationInput)
+  (hN : EllipticFirstMoment.EllipticCentralNonnegativityInput) : EllipticFirstMoment.LogFirstMomentUpperStatement
+'EllipticFirstMoment.actual_first_moment_logarithmic_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+EllipticFirstMoment.actual_first_moment_logarithmic_statement (poisson : EllipticFirstMoment.StandardPoissonTwo)
+  (hMS : EllipticFirstMoment.DirichletMeanSquareInput) (hLS : EllipticFirstMoment.GallagherHybridLargeSieveInput)
+  (hOLS : EllipticFirstMoment.GallagherOrdinaryLargeSieveInput) (hH : EllipticFirstMoment.PrimeCubicHasseInput)
+  (hMertens : EllipticFirstMoment.ClassicalMertensProductInput)
+  (hGamma : EllipticFirstMoment.ClassicalGammaVerticalLogInput) (hdivisor : EllipticFirstMoment.LogDivisorMeanInput)
+  (hcond : EllipticFirstMoment.EllipticArithmeticConductorInput) (hAFE : EllipticFirstMoment.EllipticAsymmetricAFEInput)
+  (hFE : EllipticFirstMoment.EllipticFunctionalEquationInput)
+  (hTw : EllipticFirstMoment.EllipticPrimeQuadraticTwistInput)
+  (hN : EllipticFirstMoment.EllipticCentralNonnegativityInput) (hPNT : EllipticFirstMoment.FixedModTwentyFourPNTInput)
+  (hMean : EllipticFirstMoment.ClassicalPrimeProductMeanInput)
+  (hAbel : EllipticFirstMoment.ClassicalPositiveAbelTailInput) : EllipticFirstMoment.LogFirstMomentStatement
+'EllipticFirstMoment.actual_first_moment_logarithmic_statement' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+EllipticFirstMoment.actual_logarithmic_first_moment_external_sha_application.{u}
+  (poisson : EllipticFirstMoment.StandardPoissonTwo) (hMS : EllipticFirstMoment.DirichletMeanSquareInput)
+  (hLS : EllipticFirstMoment.GallagherHybridLargeSieveInput)
+  (hOLS : EllipticFirstMoment.GallagherOrdinaryLargeSieveInput) (hH : EllipticFirstMoment.PrimeCubicHasseInput)
+  (hMertens : EllipticFirstMoment.ClassicalMertensProductInput)
+  (hGamma : EllipticFirstMoment.ClassicalGammaVerticalLogInput) (hdivisor : EllipticFirstMoment.LogDivisorMeanInput)
+  (hcond : EllipticFirstMoment.EllipticArithmeticConductorInput) (hAFE : EllipticFirstMoment.EllipticAsymmetricAFEInput)
+  (hFE : EllipticFirstMoment.EllipticFunctionalEquationInput)
+  (hTw : EllipticFirstMoment.EllipticPrimeQuadraticTwistInput)
+  (hN : EllipticFirstMoment.EllipticCentralNonnegativityInput) (hPNT : EllipticFirstMoment.FixedModTwentyFourPNTInput)
+  (hMean : EllipticFirstMoment.ClassicalPrimeProductMeanInput)
+  (hAbel : EllipticFirstMoment.ClassicalPositiveAbelTailInput) (data : EllipticFirstMoment.ExternalShaFamily)
+  (BSD : Prop) (hcount : EllipticFirstMoment.HeightFamilyCountInput)
+  (hfinite : EllipticFirstMoment.ExternalBSDFinitenessInput data BSD)
+  (hPPVW : EllipticFirstMoment.PPVWTheorem642cExternalInput data BSD) (hBSD : BSD) :
+  (∀ (E : EllipticFirstMoment.PPVWModel), Finite (data.group E)) ∧
+    EllipticFirstMoment.ExternalShaAverageEpsilonStatement data
+'EllipticFirstMoment.actual_logarithmic_first_moment_external_sha_application' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+EllipticFirstMoment.untwistedNonsingularFormalMean_long_smoothed_main (poisson : EllipticFirstMoment.StandardPoissonTwo)
+  (hMS : EllipticFirstMoment.DirichletMeanSquareInput) (hLS : EllipticFirstMoment.GallagherHybridLargeSieveInput)
+  (hOLS : EllipticFirstMoment.GallagherOrdinaryLargeSieveInput) (hH : EllipticFirstMoment.PrimeCubicHasseInput)
+  (w : SchwartzMap (ℝ × ℝ) ℂ) (hw : HasCompactSupport ⇑w) :
+  ∃ C,
+    0 < C ∧
+      ∀ (Y : ℝ),
+        1 ≤ Y →
+          ‖EllipticFirstMoment.untwistedNonsingularFormalMean (⇑w) Y (Y ^ (2 / 3 + 1 / 1000)) / ↑(Y ^ (1 / 3) * √Y) -
+                EllipticFirstMoment.fourierTwo (⇑w) 0 0 *
+                  ↑(EllipticFirstMoment.SmallPrime.completeSmallPrimeEulerMean *
+                      EllipticFirstMoment.largePrimeFirstMomentProduct)‖ ≤
+            C * Y ^ (-(1 / 10000))
+'EllipticFirstMoment.untwistedNonsingularFormalMean_long_smoothed_main' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+EllipticFirstMoment.formalPolynomialNonsingularAverage_long_sharp_main
+  (poisson : EllipticFirstMoment.StandardPoissonTwo) (hMS : EllipticFirstMoment.DirichletMeanSquareInput)
+  (hLS : EllipticFirstMoment.GallagherHybridLargeSieveInput)
+  (hOLS : EllipticFirstMoment.GallagherOrdinaryLargeSieveInput) (hH : EllipticFirstMoment.PrimeCubicHasseInput)
+  (w : SchwartzMap (ℝ × ℝ) ℂ) (hw : HasCompactSupport ⇑w) :
+  ∃ C,
+    0 < C ∧
+      ∀ (Y : ℝ),
+        1 ≤ Y →
+          ‖(EllipticFirstMoment.formalPolynomialNonsingularAverage w (Y ^ (1 / 3)) √Y ⌊Y ^ (2 / 3 + 1 / 1000)⌋₊ fun x =>
+                  1) -
+                EllipticFirstMoment.fourierTwo (⇑w) 0 0 *
+                  ↑(EllipticFirstMoment.SmallPrime.completeSmallPrimeEulerMean *
+                      EllipticFirstMoment.largePrimeFirstMomentProduct)‖ ≤
+            C * Y ^ (-(1 / 10000))
+'EllipticFirstMoment.formalPolynomialNonsingularAverage_long_sharp_main' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+EllipticFirstMoment.untwistedLongFirstMeanConstant_re_pos (hH : EllipticFirstMoment.PrimeCubicHasseInput)
+  (w : SchwartzMap (ℝ × ℝ) ℂ) (hw : 0 < (EllipticFirstMoment.fourierTwo (⇑w) 0 0).re) :
+  0 <
+    (EllipticFirstMoment.fourierTwo (⇑w) 0 0 *
+        ↑(EllipticFirstMoment.SmallPrime.completeSmallPrimeEulerMean *
+            EllipticFirstMoment.largePrimeFirstMomentProduct)).re
+'EllipticFirstMoment.untwistedLongFirstMeanConstant_re_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+EXIT_CODE=0

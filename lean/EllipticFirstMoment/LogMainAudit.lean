@@ -1,0 +1,22 @@
+import EllipticFirstMoment.LogActualFirstMoment
+
+/-! Final-type inspection for the revised unconditional main theorem.
+The GRH remark is excluded at the user's express request. This file
+only becomes audit evidence when its dependency build succeeds. -/
+
+#print EllipticFirstMoment.LogFirstMomentUpperStatement
+#print EllipticFirstMoment.LogFirstMomentLowerStatement
+#print EllipticFirstMoment.LogFirstMomentStatement
+#check @EllipticFirstMoment.actual_rawTwist_dual_logarithmic_negligible
+#check @EllipticFirstMoment.actual_first_moment_logarithmic_lower
+#check @EllipticFirstMoment.actual_first_moment_logarithmic_upper
+#check @EllipticFirstMoment.actual_first_moment_logarithmic_statement
+#print axioms EllipticFirstMoment.actual_rawTwist_dual_logarithmic_negligible
+#print axioms EllipticFirstMoment.actual_first_moment_logarithmic_lower
+#print axioms EllipticFirstMoment.actual_first_moment_logarithmic_upper
+#print axioms EllipticFirstMoment.actual_first_moment_logarithmic_statement
+#print EllipticFirstMoment.LogDivisorMeanInput
+#print EllipticFirstMoment.ClassicalPrimeProductMeanInput
+#print EllipticFirstMoment.ClassicalPositiveAbelTailInput
+#check @EllipticFirstMoment.actual_logarithmic_first_moment_external_sha_application
+#print axioms EllipticFirstMoment.actual_logarithmic_first_moment_external_sha_application

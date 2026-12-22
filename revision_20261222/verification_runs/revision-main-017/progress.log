@@ -1,0 +1,116 @@
+2026-12-22T04:41:16.553829+00:00 START before frozen manuscript hashes
+2026-12-22T04:41:16.567514+00:00 DONE before frozen manuscript hashes (0.011s)
+2026-12-22T04:41:16.569283+00:00 START before environment
+2026-12-22T04:41:16.573725+00:00 START before lean version
+2026-12-22T04:41:16.849363+00:00 DONE before lean version (0.274s)
+2026-12-22T04:41:16.851608+00:00 START before lake version
+2026-12-22T04:41:17.271035+00:00 DONE before lake version (0.416s)
+2026-12-22T04:41:17.273257+00:00 START before lake env compiler version
+2026-12-22T04:41:25.473385+00:00 DONE before lake env compiler version (8.198s)
+2026-12-22T04:41:25.476239+00:00 START before locate Git
+2026-12-22T04:41:25.492814+00:00 DONE before locate Git (0.014s)
+2026-12-22T04:41:25.494980+00:00 START before Git version
+2026-12-22T04:41:25.665033+00:00 DONE before Git version (0.168s)
+2026-12-22T04:41:25.682574+00:00 START before mathlib HEAD
+2026-12-22T04:41:25.857045+00:00 DONE before mathlib HEAD (0.173s)
+2026-12-22T04:41:25.858829+00:00 START before mathlib tracked diff
+2026-12-22T04:41:26.141476+00:00 DONE before mathlib tracked diff (0.281s)
+2026-12-22T04:41:26.157241+00:00 START before plausible HEAD
+2026-12-22T04:41:26.317996+00:00 DONE before plausible HEAD (0.158s)
+2026-12-22T04:41:26.320970+00:00 START before plausible tracked diff
+2026-12-22T04:41:26.491698+00:00 DONE before plausible tracked diff (0.168s)
+2026-12-22T04:41:26.502483+00:00 START before LeanSearchClient HEAD
+2026-12-22T04:41:26.658670+00:00 DONE before LeanSearchClient HEAD (0.154s)
+2026-12-22T04:41:26.661190+00:00 START before LeanSearchClient tracked diff
+2026-12-22T04:41:26.830540+00:00 DONE before LeanSearchClient tracked diff (0.168s)
+2026-12-22T04:41:26.843999+00:00 START before importGraph HEAD
+2026-12-22T04:41:27.011360+00:00 DONE before importGraph HEAD (0.166s)
+2026-12-22T04:41:27.013952+00:00 START before importGraph tracked diff
+2026-12-22T04:41:27.245419+00:00 DONE before importGraph tracked diff (0.229s)
+2026-12-22T04:41:27.259241+00:00 START before proofwidgets HEAD
+2026-12-22T04:41:27.587874+00:00 DONE before proofwidgets HEAD (0.324s)
+2026-12-22T04:41:27.592324+00:00 START before proofwidgets tracked diff
+2026-12-22T04:41:27.960712+00:00 DONE before proofwidgets tracked diff (0.366s)
+2026-12-22T04:41:27.983751+00:00 START before aesop HEAD
+2026-12-22T04:41:28.343690+00:00 DONE before aesop HEAD (0.358s)
+2026-12-22T04:41:28.347730+00:00 START before aesop tracked diff
+2026-12-22T04:41:28.634783+00:00 DONE before aesop tracked diff (0.285s)
+2026-12-22T04:41:28.655149+00:00 START before Qq HEAD
+2026-12-22T04:41:28.894534+00:00 DONE before Qq HEAD (0.236s)
+2026-12-22T04:41:28.897029+00:00 START before Qq tracked diff
+2026-12-22T04:41:29.429873+00:00 DONE before Qq tracked diff (0.531s)
+2026-12-22T04:41:29.457151+00:00 START before batteries HEAD
+2026-12-22T04:41:30.164976+00:00 DONE before batteries HEAD (0.706s)
+2026-12-22T04:41:30.166820+00:00 START before batteries tracked diff
+2026-12-22T04:41:30.585234+00:00 DONE before batteries tracked diff (0.417s)
+2026-12-22T04:41:30.618264+00:00 START before Cli HEAD
+2026-12-22T04:41:31.207415+00:00 DONE before Cli HEAD (0.581s)
+2026-12-22T04:41:31.209463+00:00 START before Cli tracked diff
+2026-12-22T04:41:32.225077+00:00 DONE before Cli tracked diff (1.013s)
+2026-12-22T04:41:32.234133+00:00 START before compiler executable hashes
+2026-12-22T04:41:32.240262+00:00 DONE before compiler executable hashes (0.003s)
+2026-12-22T04:41:32.241951+00:00 DONE before environment (15.670s)
+2026-12-22T04:41:32.243733+00:00 START before project import closure
+2026-12-22T04:41:35.679122+00:00 DONE before project import closure (3.433s)
+2026-12-22T04:41:35.680976+00:00 START before forbidden source scan
+2026-12-22T04:41:39.694492+00:00 DONE before forbidden source scan (4.012s)
+2026-12-22T04:41:39.701370+00:00 START before complete source hashes
+2026-12-22T04:41:40.186141+00:00 DONE before complete source hashes (0.483s)
+2026-12-22T04:41:40.203210+00:00 START Lean build
+2026-12-22T04:42:04.813882+00:00 DONE Lean build (24.608s)
+2026-12-22T04:42:04.828825+00:00 START fresh endpoint audit
+2026-12-22T04:42:45.714506+00:00 DONE fresh endpoint audit (40.881s)
+2026-12-22T04:42:45.715690+00:00 START endpoint output validation
+2026-12-22T04:42:45.720066+00:00 DONE endpoint output validation (0.004s)
+2026-12-22T04:42:45.720752+00:00 START after environment
+2026-12-22T04:42:45.722266+00:00 START after lean version
+2026-12-22T04:42:45.865910+00:00 DONE after lean version (0.142s)
+2026-12-22T04:42:45.866841+00:00 START after lake version
+2026-12-22T04:42:46.006822+00:00 DONE after lake version (0.139s)
+2026-12-22T04:42:46.007994+00:00 START after lake env compiler version
+2026-12-22T04:42:50.901748+00:00 DONE after lake env compiler version (4.893s)
+2026-12-22T04:42:50.903245+00:00 START after locate Git
+2026-12-22T04:42:50.910071+00:00 DONE after locate Git (0.006s)
+2026-12-22T04:42:50.911259+00:00 START after Git version
+2026-12-22T04:42:51.022559+00:00 DONE after Git version (0.111s)
+2026-12-22T04:42:51.030073+00:00 START after mathlib HEAD
+2026-12-22T04:42:51.140664+00:00 DONE after mathlib HEAD (0.110s)
+2026-12-22T04:42:51.142198+00:00 START after mathlib tracked diff
+2026-12-22T04:42:51.306935+00:00 DONE after mathlib tracked diff (0.164s)
+2026-12-22T04:42:51.313686+00:00 START after plausible HEAD
+2026-12-22T04:42:51.414278+00:00 DONE after plausible HEAD (0.100s)
+2026-12-22T04:42:51.415371+00:00 START after plausible tracked diff
+2026-12-22T04:42:51.524940+00:00 DONE after plausible tracked diff (0.109s)
+2026-12-22T04:42:51.530764+00:00 START after LeanSearchClient HEAD
+2026-12-22T04:42:51.637227+00:00 DONE after LeanSearchClient HEAD (0.105s)
+2026-12-22T04:42:51.638263+00:00 START after LeanSearchClient tracked diff
+2026-12-22T04:42:51.748880+00:00 DONE after LeanSearchClient tracked diff (0.110s)
+2026-12-22T04:42:51.756819+00:00 START after importGraph HEAD
+2026-12-22T04:42:51.857733+00:00 DONE after importGraph HEAD (0.099s)
+2026-12-22T04:42:51.859809+00:00 START after importGraph tracked diff
+2026-12-22T04:42:51.986371+00:00 DONE after importGraph tracked diff (0.125s)
+2026-12-22T04:42:51.994047+00:00 START after proofwidgets HEAD
+2026-12-22T04:42:52.088549+00:00 DONE after proofwidgets HEAD (0.094s)
+2026-12-22T04:42:52.090606+00:00 START after proofwidgets tracked diff
+2026-12-22T04:42:52.200030+00:00 DONE after proofwidgets tracked diff (0.108s)
+2026-12-22T04:42:52.209411+00:00 START after aesop HEAD
+2026-12-22T04:42:52.302182+00:00 DONE after aesop HEAD (0.092s)
+2026-12-22T04:42:52.303183+00:00 START after aesop tracked diff
+2026-12-22T04:42:52.414342+00:00 DONE after aesop tracked diff (0.110s)
+2026-12-22T04:42:52.419811+00:00 START after Qq HEAD
+2026-12-22T04:42:52.508978+00:00 DONE after Qq HEAD (0.088s)
+2026-12-22T04:42:52.510423+00:00 START after Qq tracked diff
+2026-12-22T04:42:52.608804+00:00 DONE after Qq tracked diff (0.097s)
+2026-12-22T04:42:52.615869+00:00 START after batteries HEAD
+2026-12-22T04:42:52.705134+00:00 DONE after batteries HEAD (0.088s)
+2026-12-22T04:42:52.706028+00:00 START after batteries tracked diff
+2026-12-22T04:42:52.825866+00:00 DONE after batteries tracked diff (0.119s)
+2026-12-22T04:42:52.834478+00:00 START after Cli HEAD
+2026-12-22T04:42:52.919464+00:00 DONE after Cli HEAD (0.084s)
+2026-12-22T04:42:52.920352+00:00 START after Cli tracked diff
+2026-12-22T04:42:53.020360+00:00 DONE after Cli tracked diff (0.100s)
+2026-12-22T04:42:53.021144+00:00 START after compiler executable hashes
+2026-12-22T04:42:53.022570+00:00 DONE after compiler executable hashes (0.001s)
+2026-12-22T04:42:53.023217+00:00 DONE after environment (7.301s)
+2026-12-22T04:42:53.023758+00:00 START after complete source evidence
+2026-12-22T04:42:55.218261+00:00 DONE after complete source evidence (2.194s)

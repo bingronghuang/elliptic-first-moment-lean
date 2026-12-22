@@ -1,0 +1,7 @@
+{
+  "archive": "revision-main-017-verified-sources.zip",
+  "sha256": "b40ed886759dd04c534a1c6c0dc68b07488498f3ebadc6443c99e70007cc8d7a",
+  "certified_sources": 629,
+  "certificate_tag": "revision-main-017",
+  "scope": "Certified project sources, lock files, scripts and evidence; dependencies are pinned, not bundled."
+}
