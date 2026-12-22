@@ -1,0 +1,96 @@
+\subsection{Euler factors and the functional equation}\label{sec:functional-equation}
+In the normalization of the introduction, the completed function is
+\[
+ \Lambda(s,E)=\left(\frac{\sqrt{N_E}}{2\pi}\right)^s
+                 \Gamma(s+1/2)L(s,E).
+\]
+It is entire and satisfies
+$\Lambda(s,E)=\epsilon_E\Lambda(1-s,E)$, by modularity.
+For an actual elliptic curve, write
+\[
+ S_T(E)=\sum_{n\ge1}\frac{\lambda_E(n)}{\sqrt n}e^{-2\pi n/T},
+ \qquad D_y(E)=\sum_{n\le y}\frac{\lambda_E(n)}{\sqrt n}.
+\]
+Define $S_T^0(a,b)$ by the same smoothed sum with the coefficients
+$\lambda^0_{a,b}(n)$.
+
+Every nonsingular pair with $\kappa(a,b)=1$ has a unique expression
+\begin{equation}\label{eq:scaling}
+ (a,b)=(v^4a_0,v^6b_0),\qquad (v,6)=1,
+\end{equation}
+where $E=E_{a_0,b_0}$ has a short equation primitive at every prime.
+The weight is exactly $w_{X/v^{12}}(a_0,b_0)$.
+Its support gives $v\ll_w X^{1/12}$ and
+\begin{equation}\label{eq:scaled-conductor}
+ N_E\ll_w X/v^{12}.
+\end{equation}
+
+For a primitive short model $E=E_{a_0,b_0}$, we also write
+$w_Y(E)=w_Y(a_0,b_0)$.
+Let $Q_{E,p}(p^{-s})$ be the reciprocal of the actual local Euler
+factor, and write $\rad(v)=\prod_{p\mid v}p$. Define the finite polynomial
+\begin{equation}\label{eq:deletion}
+ P_{E,v}(s)=\prod_{p\mid v}Q_{E,p}(p^{-s})
+ =\sum_{d\mid\rad(v)^2}\rho_{E,v}(d)d^{-s}.
+\end{equation}
+The formal Dirichlet series on \eqref{eq:scaling} is
+\begin{equation}\label{eq:formal-L}
+ L^0_{a,b}(s)=P_{E,v}(s)L(s,E).
+\end{equation}
+Indeed, at $p\mid v$ the equation reduces to a cusp and its formal
+local factor is one; all other local coefficients agree with those
+of $E$.
+
+Every factor in $P_{E,v}(1/2)$ is strictly positive.
+At a good prime,
+\[
+ Q_{E,p}(p^{-1/2})
+ =1-\lambda_E(p)p^{-1/2}+p^{-1}
+ \ge(1-p^{-1/2})^2>0.
+\]
+At a multiplicative prime it is $1\mp p^{-1}>0$, and at an additive
+prime it is one. For the weight $w\ge1$ on $[-1,1]^2$ used in the upper bound,
+the nonnegativity of $L(1/2,E)$ therefore gives
+\begin{equation}\label{eq:positive-enlargement}
+ 0\le\sum_{E\in\cE(X)}L(1/2,E)
+ \le\sum_{\Delta(a,b)\ne0}w_X(a,b)L^0_{a,b}(1/2).
+\end{equation}
+The terms with $\kappa=0$ are defined to be zero.
+
+For every actual elliptic curve, the exact asymmetric functional
+equation \cite[Section~1.2, equation~(1), with $G=1$]{Young} is
+\begin{equation}\label{eq:AFE}
+ L(1/2,E)=S_T(E)+\epsilon_E S_{N_E/T}(E)\qquad(T>0).
+\end{equation}
+Multiplying the Dirichlet series by \eqref{eq:deletion} gives
+\[
+ S_U^0(a,b)=\sum_{d\mid\rad(v)^2}
+       \frac{\rho_{E,v}(d)}{\sqrt d}S_{U/d}(E).
+\]
+Applying \eqref{eq:AFE} with $T=U/d$ gives
+\begin{equation}\label{eq:deleted-AFE}
+ L^0_{a,b}(1/2)=S_U^0(a,b)+
+ \epsilon_E\sum_{d\mid\rad(v)^2}
+       \frac{\rho_{E,v}(d)}{\sqrt d}S_{N_Ed/U}(E).
+\end{equation}
+Hasse's bound yields the uniform estimate
+\begin{equation}\label{eq:rho-bound}
+ \sum_{d\mid\rad(v)^2}\frac{|\rho_{E,v}(d)|}{\sqrt d}
+ \le\prod_{p\mid v}(1+2p^{-1/2}+p^{-1})=:F(v).
+\end{equation}
+Individual coefficient majorants in this product are independent of
+$E$. Expanding the product over squarefree divisors gives
+\begin{equation}\label{eq:deletion-average}
+ \sum_{v\le W}F(v)\ll W,\qquad
+ \sum_{v>W}\frac{F(v)}{v^{10}}\ll W^{-9}\qquad(W\ge1).
+\end{equation}
+Indeed the first bound follows from the convergence of
+$\prod_p(1+2p^{-3/2}+p^{-2})$, and partial summation gives the second.
+Also $d\le v^2$, so \eqref{eq:scaled-conductor} implies
+\begin{equation}\label{eq:dual-length}
+ N_Ed/U\ll_w X/(Uv^{10}).
+\end{equation}
+
+
+
+

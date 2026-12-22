@@ -1,5 +1,7 @@
 # 优化稿无条件主定理：已通过编译和独立证书审计
 
+本页是 017 阶段记录；下面 `6da996…` 的稿件比较已经是历史记录。最新 `7d7dd8…` 修订的主定理陈述未变，正文和新增引理的对应范围见 [最新审核](manuscript_scope_checks/review-7d7dd876331b-aligned/ASSESSMENT_ZH.md)。不得将这里的逐字一致判断推广到后续稿件。
+
 用户最新范围是主定理的无条件对数上下界。GRH remark 及其无对数上界明确排除；其早期笔记和草稿仅保留，不进入本次聚合入口。本项工作未修改主稿。
 
 认证对象是本目录 source_snapshot/elliptic_curve_first_moment.tex，SHA256 为 ecf949d30c51925347ea938d716bca12219f2966903be9ffb73713c17d9e362f。当前主稿的 SHA256 已变为 6da996317c5ce2178efa7ce87474edf5ec95e3ba173dfabe2c48aa8421877950：仅删除 GRH 证明、调整相应 remark 的引用文字和一处分页，无条件上下界陈述与证明未变。逐字范围比较及全部 629 个认证文件的哈希复核已通过，详见 [当前稿件对应记录](CURRENT_MANUSCRIPT_SCOPE_ZH.md)。原证书、清单和冻结快照保持不变，无须重新编译 Lean。

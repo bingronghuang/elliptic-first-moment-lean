@@ -2,6 +2,8 @@
 
 本项目的认证入口是 `EllipticFirstMoment.LogRevision`。它导入无条件对数上下界、相关应用的条件连接和未扭转长均值，不导入 GRH 证明。现存成功记录为 `revision_20261222/verification_runs/revision-main-017/`。
 
+当前稿件补充入口为 `EllipticFirstMoment.RevisionManuscriptAudit`。它保留原主定理，另导入任意整数的实际 Euler 删除模块；新版任意三变量权的额外一般性、GRH 和中央导数 remarks 仍排除。两个入口的范围见 [最新稿件说明](LATEST_MANUSCRIPT.md)。
+
 ## 环境和依赖
 
 需要 Linux 或 WSL、Git、Python 3、Bash 和 elan。`lean/lean-toolchain` 固定 Lean 4.36.0；`lean/lakefile.toml` 与 `lean/lake-manifest.json` 固定 mathlib 及其全部依赖。认证配置按原样保留。
@@ -64,6 +66,24 @@ revision_20261222/verification_runs/rerun-001/
 ```
 
 新记录与 017 原证据分别保存。跨操作系统的编译器可执行文件哈希和路径可以不同；每次运行内部仍要求环境在构建前后保持一致，并检查同一固定 Lean commit。运行失败时保留错误日志，不产生成功证书。
+
+## 复现当前稿件补充
+
+同样先在 `lean/` 中恢复依赖，然后从仓库根目录执行：
+
+```bash
+bash scripts/reproduce_latest.sh latest-rerun-001
+```
+
+该流程先核对 017 的所有认证文件未被改动，再对补充入口运行构建、完整类型和公理审计。最新 TeX 快照、新脚本、审计配置、旧证书本体及所有旧认证文件均进入前后哈希集合。新记录保存在 `revision_20261222/latest_revision/verification_runs/`，不覆盖 017。
+
+只运行补充目标的编译时，在 `lean/` 中使用：
+
+```bash
+lake build +EllipticFirstMoment.RevisionManuscriptAudit
+```
+
+`scripts/check_archive.py --certificate <仓库内证书路径>` 可以核对任一成功记录，而不启动编译；追加 `--git-ref HEAD` 会逐个比较 Git 提交中的认证文件字节与证书 SHA256。
 
 ## 范围
 

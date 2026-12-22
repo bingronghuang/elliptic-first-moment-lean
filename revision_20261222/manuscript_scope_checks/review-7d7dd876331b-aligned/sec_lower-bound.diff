@@ -1,0 +1,14 @@
+--- sec:lower-bound (certified)
++++ sec:lower-bound (latest)
+@@ -1,2 +1,11 @@
+ \section{The lower bound}\label{sec:lower-bound}
+ 
++At height $Y$ before twisting, the asymmetric approximate functional equation
++with $U=Y^{2/3+1/1000}$ separates a smoothed sum with a positive mean
++from a shorter dual sum multiplied by the root number. Lemma~\ref{lf:main} supplies the
++positive main term. We average over small prime quadratic twists:
++the second moment estimate of Lemma~\ref{cov:hybrid} and the count
++for large squarefree parts of $|\Delta_E|/N_E$ in Lemma~\ref{tail:ratio} make the dual
++contribution smaller than this main term.
++
++

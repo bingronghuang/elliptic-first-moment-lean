@@ -1,0 +1,14 @@
+[
+  {
+    "label": "thm:first-moment",
+    "found_in_both": true,
+    "identical_after_newline_normalization": true,
+    "latest_statement": "\\begin{theorem}\\label{thm:first-moment}\nFor every $\\varepsilon>0$ and all sufficiently large $X$,\n\\begin{equation}\\label{eq:first-moment-bounds}\n \\frac{X^{5/6}}{(\\log X)^{101/18+\\varepsilon}}\n \\ll_\\varepsilon\\sum_{E\\in\\cE(X)}L(1/2,E)\n \\ll X^{5/6}\\sqrt{\\log X}\\log\\log X.\n\\end{equation}\n\\end{theorem}"
+  },
+  {
+    "label": "cor:sha-average",
+    "found_in_both": true,
+    "identical_after_newline_normalization": true,
+    "latest_statement": "\\begin{corollary}\\label{cor:sha-average}\nAssume BSD. Then\n\\begin{equation}\\label{eq:sha-average}\n \\frac1{|\\cE(X)|}\\sum_{E\\in\\cE(X)}\\Sha_0(E)=X^{1/12+o(1)}\n \\qquad(X\\to\\infty).\n\\end{equation}\n\\end{corollary}"
+  }
+]

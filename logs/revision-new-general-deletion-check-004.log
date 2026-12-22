@@ -1,0 +1,33 @@
+'EllipticFirstMoment.RevisionGeneralDeletion.actualLocalPolynomial_shape' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'EllipticFirstMoment.RevisionGeneralDeletion.actual_prime_coefficient' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'EllipticFirstMoment.RevisionGeneralDeletion.actualNormalizedLocalFactor_eq' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'EllipticFirstMoment.RevisionGeneralDeletion.actualDeletionProduct_eq_coeff_sum' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'EllipticFirstMoment.RevisionGeneralDeletion.actualDeletionCoeff_zero_unless_dvd' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'EllipticFirstMoment.RevisionGeneralDeletion.actualNormalizedLocalFactor_eq_conductor' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'EllipticFirstMoment.RevisionGeneralDeletion.actualDeletionProduct_eq_conductor_product' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'EllipticFirstMoment.RevisionGeneralDeletion.actualDeletionProduct_eq_manuscript_product' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'EllipticFirstMoment.RevisionGeneralDeletion.actual_prime_abs_le_two' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'EllipticFirstMoment.RevisionGeneralDeletion.actualDeletionCoeff_abs_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'EllipticFirstMoment.RevisionGeneralDeletion.actualDeletionCoeff_weighted_abs_sum_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

@@ -1,0 +1,25 @@
+--- preamble (certified)
++++ preamble (latest)
+@@ -12,11 +12,13 @@
+ \hypersetup{bookmarksdepth=2,bookmarksopen=true,bookmarksopenlevel=2}
+ \newtheorem{theorem}{Theorem}[section]
+ \newtheorem{lemma}[theorem]{Lemma}
+-\newtheorem{proposition}[theorem]{Proposition}
+ \newtheorem{corollary}[theorem]{Corollary}
+ \theoremstyle{remark}
+ \newtheorem{remark}[theorem]{Remark}
+ \numberwithin{equation}{section}
++\makeatletter
++\renewcommand{\l@subsection}{\@tocline{2}{0pt}{2.5pc}{3pc}{}}
++\makeatother
+ \newcommand{\cE}{\mathcal E}
+ \newcommand{\rad}{\operatorname{rad}}
+ \title[The first moment of elliptic curve $L$-functions]
+@@ -49,6 +51,6 @@
+ curves of positive rank, is $X^{1/12+o(1)}$.
+ \end{abstract}
+ \maketitle
+-\setcounter{tocdepth}{1}
++\setcounter{tocdepth}{2}
+ \tableofcontents
+ 

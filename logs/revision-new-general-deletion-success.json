@@ -1,0 +1,25 @@
+{
+  "status": "success",
+  "source": "lean/EllipticFirstMoment/RevisionGeneralDeletion.lean",
+  "source_sha256": "a453bd0015e3a1a4cbcad65cf99a99336d9cb9819a0f5f44fa286fc00bcb699a",
+  "fresh_lean": {
+    "command": "ELLIPTIC_USE_NATIVE=1 LEAN_NUM_THREADS=2 LEAN_IMPORT_WORKERS=1 bash scripts/lean.sh EllipticFirstMoment/RevisionGeneralDeletion.lean",
+    "exit_code": 0,
+    "log": "logs/revision-new-general-deletion-check-004.log"
+  },
+  "lake_build": {
+    "command": "ELLIPTIC_USE_NATIVE=1 LEAN_NUM_THREADS=2 LEAN_IMPORT_WORKERS=1 bash scripts/lake.sh build +EllipticFirstMoment.RevisionGeneralDeletion",
+    "exit_code": 0,
+    "log": "logs/revision-new-general-deletion-lake-005.log"
+  },
+  "printed_endpoint_count": 11,
+  "printed_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "classical_input_for_bounds": "PrimeCubicHasseInput",
+  "classical_input_only_for_conductor_notation": "EllipticGoodReductionConductorInput",
+  "new_module_only": true,
+  "original_017_source_modified": false
+}

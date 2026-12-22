@@ -1,0 +1,37 @@
+--- sec:applications (certified)
++++ sec:applications (latest)
+@@ -1,10 +1,13 @@
+ \section{Application to Tate--Shafarevich groups}\label{sec:applications}
+ 
+ \begin{proof}[Proof of Corollary~\ref{cor:sha-average}]
+-Under BSD, \cite[Theorem~6.4.2(c)]{PPVW} gives the asserted
+-average provided their Conjecture~6.3.2 holds. That conjecture
+-follows from Theorem~\ref{thm:first-moment} and
+-\eqref{eq:count-conductor}, since their $L(E,1)$ is our $L(1/2,E)$.
++Theorem~\ref{thm:first-moment} and \eqref{eq:count-conductor} give
++\[
++ \frac1{|\cE(X)|}\sum_{E\in\cE(X)}L(1/2,E)=X^{o(1)}.
++\]
++This is \cite[Conjecture~6.3.2]{PPVW}, since their $L(E,1)$ is
++our $L(1/2,E)$. Under BSD, \cite[Theorem~6.4.2(c)]{PPVW}
++now gives \eqref{eq:sha-average}.
+ \end{proof}
+ 
+ 
+@@ -13,11 +16,11 @@
+ \begingroup
+ \renewcommand{\addcontentsline}[3]{}
+ \section*{Declaration of AI use}
+-AI was used to assist with mathematical research and manuscript
+-preparation, including exploring proof strategies, checking
+-calculations, and revising the exposition. The author takes full
+-responsibility for the content and mathematical correctness of
+-the paper.
++The author selected the research problem and contributed to the
++development of the proof strategies. Codex was used,
++under the author's direction, to develop arguments,
++check calculations, and draft and revise the manuscript.
++The author is responsible for the final content.
+ \endgroup
+ 
+ \begin{thebibliography}{99}

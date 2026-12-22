@@ -1,0 +1,84 @@
+--- sec:formal-coefficients (certified)
++++ sec:formal-coefficients (latest)
+@@ -1,31 +1,29 @@
+-\subsection{A periodic coefficient system}\label{sec:formal-coefficients}
+-We write $e(t)=\exp(2\pi it)$ and $e_m(t)=e(t/m)$, and use the
+-Fourier transform
++\subsection{Periodic extensions of the coefficients}\label{sec:formal-coefficients}
++Let $w\in C_c^\infty(\mathbb R^2)$ be nonnegative.
++Write $w_X(a,b)=w(a/(X/4)^{1/3},b/(X/27)^{1/2})$.
++Fixed positive changes in these scales do not affect our estimates.
++
++To apply Poisson summation in $a,b$, we extend the coefficients
++to all integer pairs, including singular and nonprimitive equations.
++In the auxiliary sums, we retain primitivity at $2$ and $3$,
++where the local Euler factors are treated separately, by inserting
+ \[
+- \widehat w(u,v)=\int_{\mathbb R^2}w(x,y)e(-ux-vy)\,dx\,dy.
++ \kappa(a,b)=
++ \begin{cases}
++  1,&p^4\nmid a\ \text{or}\ p^6\nmid b
++       \quad\text{for each }p\in\{2,3\},\\
++  0,&p^4\mid a\ \text{and}\ p^6\mid b
++       \quad\text{for some }p\in\{2,3\}.
++ \end{cases}
+ \]
+-Let $w\in C_c^\infty(\mathbb R^2)$ be nonnegative.
+-For $A=(X/4)^{1/3}$ and $B=(X/27)^{1/2}$, write
+-$w_X(a,b)=w(a/A,b/B)$.
+-Fixed positive changes in these scales do not affect our estimates.
+-For the upper bound choose $w\ge1$ on $[-1,1]^2$; for the lower
+-bound choose a nonzero weight supported in a compact rectangle
+-in the positive quadrant. Write $\Delta(a,b)=-16(4a^3+27b^2)$.
++Thus $\kappa(a,b)=1$ on $\cE(X)$, while the auxiliary sums still
++allow nonprimitive equations at primes $p>3$. For nonsingular
++pairs, we return to primitive representatives by the change of
++variables in \eqref{eq:scaling}.
+ 
+-An integral short Weierstrass equation is called primitive at $p$
+-if $p^4\nmid a$ or $p^6\nmid b$. At $p>3$ this is equivalent to
+-minimality \cite[Remark~VII.1.1]{Silverman}. At $2,3$ a primitive
+-short equation may still require a change to a minimal integral
+-equation. Let
+-\[
+- \kappa(a,b)=\prod_{p\in\{2,3\}}
+-       \left(1-\mathbf1_{p^4\mid a,\ p^6\mid b}\right).
+-\]
+-Poisson summation requires coefficients defined on all integer
+-pairs, including singular and nonprimitive equations. We therefore
+-define a periodic multiplicative coefficient system
+-$\lambda_{a,b}(n)$ for every integer pair; on primitive nonsingular
+-equations it agrees with the coefficients of the elliptic curve.
++Define coefficients $\lambda_{a,b}(n)$ that are multiplicative in
++$n$ and periodic in $a,b$. On primitive nonsingular equations
++they agree with the coefficients of the elliptic curve.
+ For $p>3$, use the normalized trace function from
+ \cite[Section~5.3, Lemma~5.6]{YoungDensity},
+ \begin{equation}\label{raw:local-trace}
+@@ -38,12 +36,9 @@
+  =\left(1-\lambda_{a,b}(p)T
+               +\mathbf1_{p\nmid\Delta(a,b)}T^2\right)^{-1}.
+ \end{equation}
+-Denote the right side of
+-\eqref{eq:formal-local-factor}, with $T=p^{-s}$, by
+-$L^{\rm formal}_{p,a,b}(s)$.
+ At $2,3$, on $\kappa=1$, use the actual coefficients of the
+ minimal model. They have a fixed period independent of the index,
+-as proved in Section~\ref{sec:small-primes}; extend them periodically
++as proved in Lemma~\ref{lem:small-prime-period}; extend them periodically
+ to singular pairs. We may take the common period to be
+ $c_0=2^7 3^7$. On $\kappa=0$, take the Euler factors
+ at 2 and 3 to be one.
+@@ -57,12 +52,4 @@
+ $|\lambda^0_{a,b}(n)|\le\tau(n)$, and obey
+ $\lambda^0_{a,b}(1)=\kappa(a,b)$. On every curve in
+ \eqref{eq:family}, $\lambda^0_{a,b}(n)=\lambda_E(n)$.
+-Write
+-\begin{equation}\label{raw:polynomial-def}
+- D_M^0(a,b)=\sum_{n\le M}\frac{\lambda^0_{a,b}(n)}{\sqrt n}.
+-\end{equation}
+-Since $D_M^0(a,b)$ is real, its second moment can be enlarged to
+-all integer pairs.
+ 
+-
+-

@@ -1,0 +1,55 @@
+\subsection{Ideas of the proof}
+Following Young \cite[Section~1.2]{Young}, we use the asymmetric
+approximate functional equation. It expresses $L(1/2,E)$ as a
+long smoothed sum and a shorter dual sum multiplied by the root
+number. For the lower bound, we obtain a positive mean for the
+long sum and make the dual contribution smaller by averaging
+over small quadratic twists.
+
+To obtain the positive main term, we take the long sum at height
+$Y$ to have length slightly larger than $Y^{2/3}$.
+Extending the coefficients periodically
+to integer Weierstrass models permits Poisson summation in $a,b$.
+The Fourier analysis of Young
+\cite[Sections~5.2 and~5.3]{YoungDensity} and Baier and Zhao
+\cite[Sections~2 and~6]{BaierZhao}, combined with Gallagher's
+hybrid large sieve \cite[Theorem~3]{Gallagher}, gives a positive
+main term of order $Y^{5/6}$, uniformly for each small prime
+twist (Lemma~\ref{lf:main}).
+
+To control the dual contribution, we average over quadratic twists
+$E^{(d)}:y^2=x^3+d^2ax+d^3b$, where
+$d\asymp(\log Y)^{1+\delta}$ is prime, $\delta>0$ is small,
+$d\equiv1\pmod{24}$ and $d\nmid\Delta_E$.
+Group the curves by the squarefree part of $|\Delta_E|/N_E$.
+The root number formula \cite[equation~(1.1)]{HeathBrownRank}
+expresses the change under twisting as a quadratic character of
+$\Delta_E$ times a factor depending only on the class and $d$.
+Lemma~\ref{cov:hybrid} bounds the second moment of the sum over
+twists linearly in the number of twisting primes, apart from
+logarithmic factors. The positive main term grows linearly in
+that number, so Cauchy's inequality gives a square root saving
+in the number of twists relative to the main term.
+For small squarefree parts, we sum the square roots of the class
+counts. For large squarefree parts, Lemma~\ref{tail:ratio} gives
+sparsity, which we combine with the individual short second
+moment. These estimates make the total dual contribution smaller
+than the main term.
+
+The resulting positive sum includes nonprimitive models and
+repeated representations of the same twisted curve. The upper
+bound controls the contribution from large changes of scale in
+the Weierstrass equation.
+For the remaining models, we bound the total weight with which
+each curve is counted. Since central values are nonnegative,
+dividing by this bound gives a lower bound for their sum over
+distinct curves. Twisting increases the height by $d^6$; this
+increase and the representation weights account for the
+logarithmic loss in
+\eqref{eq:first-moment-bounds}.
+
+For the upper bound, we combine the mean of the untwisted long sum with
+the short second moment in Lemma~\ref{log:short-second}.
+Cauchy's inequality contributes $\sqrt{\log X}$; Mellin inversion,
+which separates the varying conductor, contributes $\log\log X$.
+

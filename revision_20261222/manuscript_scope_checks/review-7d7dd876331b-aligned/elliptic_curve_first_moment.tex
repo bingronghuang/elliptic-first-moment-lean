@@ -1,0 +1,2535 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[a4paper,margin=28mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs,mathrsfs}
+\usepackage[OT2,OT1]{fontenc}
+% Resizable Sha symbol from the PPVW source (arXiv:1602.01431v3).
+\DeclareSymbolFont{cyrletters}{OT2}{wncyr}{m}{n}
+\DeclareMathSymbol{\Sha}{\mathalpha}{cyrletters}{"58}
+\renewcommand{\rmdefault}{cmr}
+\renewcommand{\sfdefault}{cmss}
+\renewcommand{\ttdefault}{cmtt}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\hypersetup{bookmarksdepth=2,bookmarksopen=true,bookmarksopenlevel=2}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\makeatletter
+\renewcommand{\l@subsection}{\@tocline{2}{0pt}{2.5pc}{3pc}{}}
+\makeatother
+\newcommand{\cE}{\mathcal E}
+\newcommand{\rad}{\operatorname{rad}}
+\title[The first moment of elliptic curve $L$-functions]
+{The first moment of elliptic curve $L$-functions\\in the height family}
+\author{Bingrong Huang}
+\address{Data Science Institute \& School of Mathematics, Shandong University,
+Jinan, Shandong 250100, China}
+\curraddr{Department of Mathematics, Princeton University, Fine Hall,
+Washington Road, Princeton, NJ 08544, USA}
+\email{brhuang@sdu.edu.cn}
+\hypersetup{pdftitle={The first moment of elliptic curve L-functions in the height family},
+pdfauthor={Bingrong Huang}}
+\date{\today}
+\subjclass[2020]{11G05, 11G40, 11M41}
+\keywords{Elliptic curves, central values, first moments, height families,
+quadratic twists}
+\begin{document}
+\raggedbottom
+\begin{abstract}
+\emergencystretch=1em
+We give unconditional bounds for the first moment of central $L$-values
+over rational elliptic curves of naive height at most $X$.
+For every $\varepsilon>0$, we prove a lower bound of order
+$X^{5/6}/(\log X)^{101/18+\varepsilon}$ and an upper bound of order
+$X^{5/6}\sqrt{\log X}\log\log X$.
+This proves the first moment conjecture of
+Park, Poonen, Voight and Wood.
+Under the Birch and Swinnerton-Dyer conjecture, the average order of
+the Tate--Shafarevich group over the same family, counted as zero for
+curves of positive rank, is $X^{1/12+o(1)}$.
+\end{abstract}
+\maketitle
+\setcounter{tocdepth}{2}
+\tableofcontents
+
+\section{Introduction}\label{sec:introduction}
+For elliptic curves of rank zero, the Birch and Swinnerton-Dyer
+conjecture (BSD) \cite{BSD} relates central $L$-values to the orders
+of Tate--Shafarevich groups. We prove the first moment conjecture
+of Park, Poonen, Voight and Wood \cite[Conjecture~6.3.2]{PPVW}
+for rational elliptic curves ordered by naive height; see also
+Young \cite[Conjectures~1.1 and~1.3, with $k=1$]{YoungMoments}
+for conjectural asymptotic formulas in families with fixed
+congruence conditions.
+
+\subsection{The family and the main results}
+Let $\cE(X)$ consist of the nonsingular equations
+\begin{gather}
+ E_{a,b}:y^2=x^3+ax+b,\qquad
+ \max(4|a|^3,27b^2)\le X,\notag\\
+ a,b\in\mathbb Z,\qquad
+ p^4\nmid a\ \text{or}\ p^6\nmid b\quad(\text{every }p).\label{eq:family}
+\end{gather}
+The last condition means that the Weierstrass equation is primitive at every prime.
+These are unique representatives of rational isomorphism classes.
+For such a curve, write $h(E)=\max(4|a|^3,27b^2)$.
+We use the normalization
+\[
+ L(s,E)=\sum_{n\ge1}\lambda_E(n)n^{-s},\qquad
+ \lambda_E(n)=a_n(E)/\sqrt n,
+\]
+where $a_n(E)$ are the Fourier coefficients of the normalized
+weight two newform associated with $E$ by modularity
+\cite[Theorem~A]{BCDT}. The series converges for $\Re s>1$, and
+the central point is $1/2$.
+Let $N_E$ be the conductor and let $\epsilon_E\in\{\pm1\}$ be the
+root number, the sign in the functional equation. In particular,
+$\epsilon_E=-1$ forces $L(1/2,E)=0$. We have
+\begin{equation}\label{eq:count-conductor}
+ |\cE(X)|=\frac{2^{4/3}}{3\sqrt3\,\zeta(10)}X^{5/6}
+ +O(X^{1/2}),
+ \qquad N_E\le32X.
+\end{equation}
+The counting formula follows by M\"obius inversion, as in
+\cite[Lemma~4.3]{Brumer}, with fixed changes in the box dimensions.
+The conductor bound follows from the fact that the conductor divides
+the minimal discriminant \cite[Proposition~C.16.2]{Silverman}.
+Hasse's bound \cite[Theorem~V.1.1]{Silverman} and the Euler factors
+give $|\lambda_E(n)|\le\tau(n)$, where $\tau(n)$ is the divisor
+function. We also use the nonnegativity $L(1/2,E)\ge0$, which follows
+from the Waldspurger formula in the form of
+\cite[Theorem~4.1]{BM}.
+
+Our main result is the following.
+\begin{theorem}\label{thm:first-moment}
+For every $\varepsilon>0$ and all sufficiently large $X$,
+\begin{equation}\label{eq:first-moment-bounds}
+ \frac{X^{5/6}}{(\log X)^{101/18+\varepsilon}}
+ \ll_\varepsilon\sum_{E\in\cE(X)}L(1/2,E)
+ \ll X^{5/6}\sqrt{\log X}\log\log X.
+\end{equation}
+\end{theorem}
+
+\begin{remark}\label{rem:rh-upper}
+Assume the generalized Riemann hypothesis (GRH) for the standard
+and symmetric square $L$-functions of $E\in\cE(X)$.
+Adapting the logarithmic majorants of Soundararajan and
+Chandee \cite{Soundararajan,Chandee}, together with Harper's
+method of truncated exponential sums \cite[Sections~3 and~4]{Harper},
+to this height family gives
+\begin{equation}\label{eq:grh-first-moment}
+ \sum_{E\in\cE(X)}L(1/2,E)\ll X^{5/6}.
+\end{equation}
+For recent work on these GRH hypotheses, see
+\cite[Theorems~1.1 and~1.3]{OpenAIRH}.
+\end{remark}
+
+
+Let $\Sha(E)$ denote the Tate--Shafarevich group of $E/\mathbb Q$.
+Following \cite[Section~6.4]{PPVW}, define its rank zero part by
+\begin{equation}\label{eq:sha-zero}
+ \Sha_0(E)=
+ \begin{cases}
+  \#\Sha(E),&\operatorname{rank}E(\mathbb Q)=0,\\
+  0,&\operatorname{rank}E(\mathbb Q)>0.
+ \end{cases}
+\end{equation}
+We obtain the following consequence.
+
+\begin{corollary}\label{cor:sha-average}
+Assume BSD. Then
+\begin{equation}\label{eq:sha-average}
+ \frac1{|\cE(X)|}\sum_{E\in\cE(X)}\Sha_0(E)=X^{1/12+o(1)}
+ \qquad(X\to\infty).
+\end{equation}
+\end{corollary}
+
+\begin{remark}\label{rem:recent-bsd}
+OpenAI proves the rank equality in BSD
+\cite[Theorem~1.1]{OpenAIBSD} and the finiteness of
+$\Sha(E)$ \cite[Theorem~1.1]{OpenAISha}.
+Finiteness makes the Selmer corank equal to the Mordell--Weil
+rank, so the exact formula in
+\cite[Theorem~1.1]{OpenAILowCorank} applies to every rank zero
+curve. These results establish the BSD case used in
+Corollary~\ref{cor:sha-average}.
+\end{remark}
+
+\begin{remark}\label{rem:derivative-moment}
+The method also applies to the first central derivative.
+Assuming GRH for Dirichlet $L$-functions and for elliptic curve
+$L$-functions and their symmetric squares, we obtain, for every
+$\varepsilon>0$ and all sufficiently large $X$,
+\[
+ \frac{X^{5/6}}{(\log X)^{23}\log\log X}
+ \ll\sum_{\substack{E\in\cE(X)\\\epsilon_E=-1}}L'(1/2,E)
+ \ll_\varepsilon X^{5/6}(\log X)^{1+\varepsilon}.
+\]
+\end{remark}
+
+
+
+
+\subsection{Previous results and conjectures}
+Brumer \cite[Corollary~4.9]{Brumer} and
+Heath-Brown \cite[Theorem~1]{HeathBrownRank} bounded average analytic
+ranks in height families under GRH. Young
+\cite[Theorem~3.1]{YoungDensity} proved a density theorem for
+low-lying zeros in a family with two parameters under GRH for
+Dirichlet $L$-functions. Baier and Zhao
+\cite[Theorem~1]{BaierZhao} proved an unconditional density theorem
+for a family with two parameters.
+Bhargava and Shankar \cite[Theorem~6]{BhargavaShankar} proved
+unconditionally that a positive proportion of elliptic curves
+ordered by naive height have nonzero central value.
+
+Young \cite[Theorem~1.5]{Young} proved an asymptotic for the first moment
+over a smoothly weighted family with two parameters under GRH
+and the additional weighted root number cancellation hypothesis
+in equation~(5) of that paper. His family is supported in the
+positive quadrant and satisfies $b$ odd and
+$p^2\mid a\Longrightarrow p^3\nmid b$ for every prime $p$.
+% The extra hypothesis concerns the conductor-dependent dual term
+% in the approximate functional equation; ordinary equidistribution
+% of the root numbers does not supply it.
+
+Park, Poonen, Voight and Wood \cite[Conjecture~6.3.2]{PPVW}
+conjectured $\sum_{E\in\cE(X)}L(1/2,E)=X^{5/6+o(1)}$
+for this height family:
+their $L(E,1)$ is our $L(1/2,E)$, and \eqref{eq:count-conductor}
+converts their average to our sum. They further conjectured that
+the average is $\asymp1$ \cite[Remark~6.3.4]{PPVW}.
+% They explicitly recall Young's conditional result in
+% \cite[Remark~6.3.4]{PPVW}. Their conjecture asks for the weaker
+% exponent-scale conclusion without those assumptions.
+
+Using the moment recipe of Conrey, Farmer, Keating,
+Rubinstein and Snaith \cite[Section~4.1]{CFKRS}, Young
+\cite[Conjectures~1.1 and~1.3]{YoungMoments} computed the arithmetic
+factors in conjectural moment asymptotics for coefficient boxes
+with fixed congruence conditions. At $k=1$, these formulas predict
+an explicit positive limiting mean.
+
+For quadratic twists of a fixed holomorphic Hecke cusp form of
+level one and weight divisible by $4$, Shen \cite[Theorem~1.1]{Shen}
+proved a smoothed first moment asymptotic, and Li
+\cite[Theorem~1.1]{Li} proved a second moment asymptotic.
+%Here both Weierstrass coefficients vary.
+
+% The stronger constant-order mean proposed in
+% \cite[Remark~6.3.4]{PPVW}, and the asymptotic formula with a
+% constant main term predicted by Young, remain beyond the present
+% argument. An asymptotic for the original height family would require
+% control of its conductor-dependent signed dual sum.
+
+
+
+\subsection{Ideas of the proof}
+Following Young \cite[Section~1.2]{Young}, we use the asymmetric
+approximate functional equation. It expresses $L(1/2,E)$ as a
+long smoothed sum and a shorter dual sum multiplied by the root
+number. For the lower bound, we obtain a positive mean for the
+long sum and make the dual contribution smaller by averaging
+over small quadratic twists.
+
+To obtain the positive main term, we take the long sum at height
+$Y$ to have length slightly larger than $Y^{2/3}$.
+Extending the coefficients periodically
+to integer Weierstrass models permits Poisson summation in $a,b$.
+The Fourier analysis of Young
+\cite[Sections~5.2 and~5.3]{YoungDensity} and Baier and Zhao
+\cite[Sections~2 and~6]{BaierZhao}, combined with Gallagher's
+hybrid large sieve \cite[Theorem~3]{Gallagher}, gives a positive
+main term of order $Y^{5/6}$, uniformly for each small prime
+twist (Lemma~\ref{lf:main}).
+
+To control the dual contribution, we average over quadratic twists
+$E^{(d)}:y^2=x^3+d^2ax+d^3b$, where
+$d\asymp(\log Y)^{1+\delta}$ is prime, $\delta>0$ is small,
+$d\equiv1\pmod{24}$ and $d\nmid\Delta_E$.
+Group the curves by the squarefree part of $|\Delta_E|/N_E$.
+The root number formula \cite[equation~(1.1)]{HeathBrownRank}
+expresses the change under twisting as a quadratic character of
+$\Delta_E$ times a factor depending only on the class and $d$.
+Lemma~\ref{cov:hybrid} bounds the second moment of the sum over
+twists linearly in the number of twisting primes, apart from
+logarithmic factors. The positive main term grows linearly in
+that number, so Cauchy's inequality gives a square root saving
+in the number of twists relative to the main term.
+For small squarefree parts, we sum the square roots of the class
+counts. For large squarefree parts, Lemma~\ref{tail:ratio} gives
+sparsity, which we combine with the individual short second
+moment. These estimates make the total dual contribution smaller
+than the main term.
+
+The resulting positive sum includes nonprimitive models and
+repeated representations of the same twisted curve. The upper
+bound controls the contribution from large changes of scale in
+the Weierstrass equation.
+For the remaining models, we bound the total weight with which
+each curve is counted. Since central values are nonnegative,
+dividing by this bound gives a lower bound for their sum over
+distinct curves. Twisting increases the height by $d^6$; this
+increase and the representation weights account for the
+logarithmic loss in
+\eqref{eq:first-moment-bounds}.
+
+For the upper bound, we combine the mean of the untwisted long sum with
+the short second moment in Lemma~\ref{log:short-second}.
+Cauchy's inequality contributes $\sqrt{\log X}$; Mellin inversion,
+which separates the varying conductor, contributes $\log\log X$.
+
+\subsection{Notation}\label{sec:notation}
+We write $\Delta(a,b)=-16(4a^3+27b^2)$ for the discriminant
+of $y^2=x^3+ax+b$, and $\Delta_E$ for the discriminant of the
+representative of $E$ chosen in \eqref{eq:family}.
+The symbols $N_E$ and $\epsilon_E\in\{\pm1\}$
+denote the arithmetic conductor and the root number, respectively;
+the latter is the sign in the functional equation.
+
+For a positive integer $n$, its radical is
+$\rad(n)=\prod_{p\mid n}p$, with $\rad(1)=1$, and its squarefree
+part is $\prod_{v_p(n)\text{ odd}}p$, where $v_p(n)$ is the exponent
+of $p$ in $n$. We use $\omega(n)$ for the number of distinct prime
+divisors, and write $\mathrm{e}(t)=\exp(2\pi i t)$ and
+$\mathrm{e}_m(t)=\mathrm{e}(t/m)$ for $m\ge1$.
+
+\section{Preliminaries}\label{sec:preliminaries}
+
+\subsection{Periodic extensions of the coefficients}\label{sec:formal-coefficients}
+Let $w\in C_c^\infty(\mathbb R^2)$ be nonnegative.
+Write $w_X(a,b)=w(a/(X/4)^{1/3},b/(X/27)^{1/2})$.
+Fixed positive changes in these scales do not affect our estimates.
+
+To apply Poisson summation in $a,b$, we extend the coefficients
+to all integer pairs, including singular and nonprimitive equations.
+In the auxiliary sums, we retain primitivity at $2$ and $3$,
+where the local Euler factors are treated separately, by inserting
+\[
+ \kappa(a,b)=
+ \begin{cases}
+  1,&p^4\nmid a\ \text{or}\ p^6\nmid b
+       \quad\text{for each }p\in\{2,3\},\\
+  0,&p^4\mid a\ \text{and}\ p^6\mid b
+       \quad\text{for some }p\in\{2,3\}.
+ \end{cases}
+\]
+Thus $\kappa(a,b)=1$ on $\cE(X)$, while the auxiliary sums still
+allow nonprimitive equations at primes $p>3$. For nonsingular
+pairs, we return to primitive representatives by the change of
+variables in \eqref{eq:scaling}.
+
+Define coefficients $\lambda_{a,b}(n)$ that are multiplicative in
+$n$ and periodic in $a,b$. On primitive nonsingular equations
+they agree with the coefficients of the elliptic curve.
+For $p>3$, use the normalized trace function from
+\cite[Section~5.3, Lemma~5.6]{YoungDensity},
+\begin{equation}\label{raw:local-trace}
+ \lambda_{a,b}(p)=-\frac1{\sqrt p}
+       \sum_{x\bmod p}\left(\frac{x^3+ax+b}{p}\right),
+\end{equation}
+and define its higher prime powers by
+\begin{equation}\label{eq:formal-local-factor}
+ \sum_{j\ge0}\lambda_{a,b}(p^j)T^j
+ =\left(1-\lambda_{a,b}(p)T
+              +\mathbf1_{p\nmid\Delta(a,b)}T^2\right)^{-1}.
+\end{equation}
+At $2,3$, on $\kappa=1$, use the actual coefficients of the
+minimal model. They have a fixed period independent of the index,
+as proved in Lemma~\ref{lem:small-prime-period}; extend them periodically
+to singular pairs. We may take the common period to be
+$c_0=2^7 3^7$. On $\kappa=0$, take the Euler factors
+at 2 and 3 to be one.
+
+Define
+\[
+ \lambda^0_{a,b}(n)=\kappa(a,b)\lambda_{a,b}(n).
+\]
+These coefficients are real, satisfy
+$|\lambda_{a,b}(n)|\le\tau(n)$ and
+$|\lambda^0_{a,b}(n)|\le\tau(n)$, and obey
+$\lambda^0_{a,b}(1)=\kappa(a,b)$. On every curve in
+\eqref{eq:family}, $\lambda^0_{a,b}(n)=\lambda_E(n)$.
+
+\subsection{The local factors at 2 and 3}\label{sec:small-primes}
+\begin{lemma}[Periodicity at 2 and 3]\label{lem:small-prime-period}
+Let $p\in\{2,3\}$. For a nonsingular integral short Weierstrass equation
+primitive at $p$, the local Euler factor is determined by
+$(a,b)\bmod p^7$. In particular, the coefficients
+$\lambda_E(p^j)$ have this common period for all $j\ge0$.
+\end{lemma}
+
+\begin{proof}
+We use the standard change of variables formulas and the integrality
+of changes to minimal models in
+\cite[Chapter~III, Table~3.1, and Proposition~VII.1.3(d)]{Silverman}.
+Let $p=2$ or $3$ and suppose the Weierstrass equation is primitive at $p$.
+If a change to a minimal integral model has scaling valuation $e$,
+then $c_4=-48a$ and $c_6=-864b$ give
+\begin{gather*}
+ 4e\le v_p(c_4),\qquad 6e\le v_p(c_6),\\
+ e\ge2\ \Longrightarrow\quad
+ \begin{cases}
+  v_2(a)\ge4,\ v_2(b)\ge7,&p=2,\\
+  v_3(a)\ge7,\ v_3(b)\ge9,&p=3.
+ \end{cases}
+\end{gather*}
+Primitivity therefore forces $e\le1$.
+
+For a possible division by $p$, write
+$x=p^2x'+r$, $y=p^3y'+p^2sx'+t$. The new coefficients are
+\begin{align*}
+ a_1'&=2s/p,&a_2'&=(3r-s^2)/p^2,&a_3'&=2t/p^3,\\
+ a_4'&=(3r^2+a-2st)/p^4,&
+ a_6'&=(r^3+ar+b-t^2)/p^6.
+\end{align*}
+Integrality of $a_1',a_3'$ and then $a_2'$ implies
+\[
+ (r,s,t)\in
+ \begin{cases}
+  \mathbb Z_2\times\mathbb Z_2\times4\mathbb Z_2,&p=2,\\
+  3\mathbb Z_3\times3\mathbb Z_3\times27\mathbb Z_3,&p=3.
+ \end{cases}
+\]
+All denominators divide $p^6$, so $r,s,t\bmod p^7$ suffice to test
+integrality and determine the resulting coefficients modulo $p$.
+These tests depend only on $a,b\bmod p^7$, and a successful division
+is already minimal.
+
+For two congruent primitive pairs choose the same first successful
+triple in a fixed ordering, or the original equation if none succeeds.
+Their minimal reductions modulo $p$ coincide, including the splitness
+of a node. Hence their local Euler factors agree, proving the claimed
+period for all coefficients $\lambda(p^j)$.
+Combining the two primes with the indicator $\kappa$ gives the
+common period $c_0=2^7 3^7$.
+Singular residue representatives are extended using a nonsingular
+lift in the same class; the preceding construction makes the local
+factor independent of the lift.
+\end{proof}
+
+
+
+
+\subsection{Euler factors and the functional equation}\label{sec:functional-equation}
+For an elliptic curve, write
+\[
+ S_T(E)=\sum_{n\ge1}\frac{\lambda_E(n)}{\sqrt n}\mathrm{e}^{-2\pi n/T}.
+\]
+Define $S_T^0(a,b)$ by the same smoothed sum with the coefficients
+$\lambda^0_{a,b}(n)$.
+
+Every nonsingular pair with $\kappa(a,b)=1$ has a unique expression
+\begin{equation}\label{eq:scaling}
+ (a,b)=(v^4a_0,v^6b_0),\qquad (v,6)=1,
+\end{equation}
+where the Weierstrass equation for $E=E_{a_0,b_0}$ is primitive at every prime.
+The weight is exactly $w_{X/v^{12}}(a_0,b_0)$.
+Its support gives $v\ll_w X^{1/12}$ and
+\begin{equation}\label{eq:scaled-conductor}
+ N_E\ll_w X/v^{12}.
+\end{equation}
+
+For the primitive representative $E=E_{a_0,b_0}$, we also write
+$w_Y(E)=w_Y(a_0,b_0)$.
+To remove the Euler factors at primes dividing $v$, define
+\begin{equation}\label{eq:deletion}
+ P_{E,v}(s)=\prod_{p\mid v}
+ \left(1-\frac{\lambda_E(p)}{p^s}
+             +\frac{\mathbf1_{p\nmid N_E}}{p^{2s}}\right)
+ =\sum_{d\mid\rad(v)^2}\rho_{E,v}(d)d^{-s}.
+\end{equation}
+The Dirichlet series with coefficients $\lambda^0_{a,b}(n)$ satisfies
+\begin{equation}\label{eq:formal-L}
+ L^0_{a,b}(s)=P_{E,v}(s)L(s,E).
+\end{equation}
+Indeed, at $p\mid v$ the equation reduces to a cusp and the local
+factor defined in \eqref{eq:formal-local-factor} is one; all other
+local coefficients agree with those of $E$.
+
+Every factor in $P_{E,v}(1/2)$ is strictly positive.
+At a good prime,
+\[
+ 1-\lambda_E(p)p^{-1/2}+p^{-1}
+ \ge(1-p^{-1/2})^2>0.
+\]
+At a multiplicative prime it is $1\mp p^{-1}>0$, and at an additive
+prime it is one. For the weight $w\ge1$ on $[-1,1]^2$ used in the upper bound,
+the nonnegativity of $L(1/2,E)$ therefore gives
+\begin{equation}\label{eq:positive-enlargement}
+ 0\le\sum_{E\in\cE(X)}L(1/2,E)
+ \le\sum_{\Delta(a,b)\ne0}w_X(a,b)L^0_{a,b}(1/2).
+\end{equation}
+The terms with $\kappa=0$ are defined to be zero.
+
+\begin{lemma}[Asymmetric approximate functional equation]\label{lem:asymmetric-AFE}
+For every elliptic curve $E/\mathbb Q$ and every $T>0$,
+\begin{equation}\label{eq:AFE}
+ L(1/2,E)=S_T(E)+\epsilon_E S_{N_E/T}(E).
+\end{equation}
+If $(a,b)$ is nonsingular with $\kappa(a,b)=1$ and is written
+as in \eqref{eq:scaling}, then, for every $U>0$,
+\begin{equation}\label{eq:deleted-AFE}
+ L^0_{a,b}(1/2)=S_U^0(a,b)+
+ \epsilon_E\sum_{d\mid\rad(v)^2}
+       \frac{\rho_{E,v}(d)}{\sqrt d}S_{N_Ed/U}(E).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Identity \eqref{eq:AFE} is the asymmetric approximate functional
+equation in \cite[Section~1.2, equation~(1), with $G=1$]{Young}.
+Multiplying the Dirichlet series by \eqref{eq:deletion} gives
+\[
+ S_U^0(a,b)=\sum_{d\mid\rad(v)^2}
+       \frac{\rho_{E,v}(d)}{\sqrt d}S_{U/d}(E).
+\]
+Applying \eqref{eq:AFE} with $T=U/d$ gives
+\begin{align*}
+ L^0_{a,b}(1/2)
+ &=\sum_{d\mid\rad(v)^2}\frac{\rho_{E,v}(d)}{\sqrt d}
+       \bigl(S_{U/d}(E)+\epsilon_E S_{N_Ed/U}(E)\bigr)\\
+ &=S_U^0(a,b)+\epsilon_E
+       \sum_{d\mid\rad(v)^2}\frac{\rho_{E,v}(d)}{\sqrt d}
+       S_{N_Ed/U}(E),
+\end{align*}
+by \eqref{eq:formal-L} and the preceding identity.
+\end{proof}
+
+\begin{lemma}[Bounds for $P_{E,v}$]\label{lem:deletion-bounds}
+Uniformly for elliptic curves $E$ and integers $v\ge1$,
+\begin{equation}\label{eq:rho-bound}
+ \sum_{d\mid\rad(v)^2}\frac{|\rho_{E,v}(d)|}{\sqrt d}
+ \le\prod_{p\mid v}(1+2p^{-1/2}+p^{-1})=:F(v).
+\end{equation}
+The product also gives individual coefficient majorants independent
+of $E$. For every $W\ge1$,
+\begin{equation}\label{eq:deletion-average}
+ \sum_{v\le W}F(v)\ll W,\qquad
+ \sum_{v>W}\frac{F(v)}{v^{10}}\ll W^{-9}.
+\end{equation}
+For a pair in \eqref{eq:scaling} with $w_X(a,b)\ne0$,
+every $U>0$ and $d\mid\rad(v)^2$ satisfy
+\begin{equation}\label{eq:dual-length}
+ N_Ed/U\ll_w X/(Uv^{10}).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+The local Euler factors and Hasse's bound give
+\[
+ \sum_{d\mid\rad(v)^2}\frac{|\rho_{E,v}(d)|}{\sqrt d}
+ \le\prod_{p\mid v}(1+|\lambda_E(p)|p^{-1/2}+p^{-1})
+ \le F(v).
+\]
+The coefficient majorants are independent of $E$. Expanding the
+product over squarefree divisors yields
+\begin{align*}
+ \sum_{v\le W}F(v)
+ &=\sum_{\substack{d\le W\\d\text{ squarefree}}}
+      \left\lfloor\frac Wd\right\rfloor
+      \prod_{p\mid d}(2p^{-1/2}+p^{-1})\\
+ &\le W\prod_p(1+2p^{-3/2}+p^{-2})\ll W.
+\end{align*}
+Partial summation proves the second estimate in \eqref{eq:deletion-average}:
+\[
+ \sum_{v>W}\frac{F(v)}{v^{10}}
+ \le10\int_W^\infty t^{-11}\sum_{v\le t}F(v)\,\mathrm{d}t
+ \ll W^{-9}.
+\]
+Finally, $d\mid\rad(v)^2$ implies $d\le v^2$.
+Combining this with \eqref{eq:scaled-conductor} gives
+\[
+ \frac{N_Ed}{U}\le\frac{N_Ev^2}{U}\ll_w\frac{X}{Uv^{10}}.
+\]
+This proves \eqref{eq:dual-length} and completes the proof.
+\end{proof}
+
+
+
+
+\section{The lower bound}\label{sec:lower-bound}
+
+At height $Y$ before twisting, the asymmetric approximate functional equation
+with $U=Y^{2/3+1/1000}$ separates a smoothed sum with a positive mean
+from a shorter dual sum multiplied by the root number. Lemma~\ref{lf:main} supplies the
+positive main term. We average over small prime quadratic twists:
+the second moment estimate of Lemma~\ref{cov:hybrid} and the count
+for large squarefree parts of $|\Delta_E|/N_E$ in Lemma~\ref{tail:ratio} make the dual
+contribution smaller than this main term.
+
+
+\subsection{The periodic coefficient estimate}\label{raw:section}
+Using the coefficients of Section~\ref{sec:formal-coefficients}, we
+bound the errors from Poisson summation in the mean of the long sum
+and the correlations of the short twisted sums.
+The dependence on $c$ allows extra twisting primes.
+
+\begin{lemma}[Periodic coefficient estimate]\label{raw:periodic}
+Let $c=c_0c_1$, where $c_0$ is the fixed period at 2 and 3,
+$c_1$ is squarefree and $(c_1,6)=1$. Let
+$G(a,b)$ have period $c$ in both variables and satisfy $|G|\le1$.
+Let $b_r$ be arbitrary coefficients with a fixed divisor bound, supported on
+squarefree $r>1$, $(r,c)=1$, $P<r\le2P$. For $A,B\ge1$, set
+\[
+ \mathcal A_c=\frac1{AB}\sum_{a,b\in\mathbb Z}
+ G(a,b)w(a/A,b/B)
+ \sum_{r\asymp P}\frac{b_r\lambda_{a,b}(r)}{\sqrt r}.
+\]
+For every $\eta>0$,
+\begin{align}\label{raw:periodic-bound}
+ |\mathcal A_c|\ll_{\eta,w,c_0}(cPAB)^\eta\bigg[&
+ c^{3/2}\left(\frac P{\sqrt A B}+\frac P{A^2}\right)
+ +c^{1/2}\frac{\sqrt P}{A}+c\frac{\sqrt P}{B}\notag\\
+ &+c^3P^{3/2}\left(\frac1{\sqrt A B^2}+\frac1{A^2B}\right)\bigg].
+\end{align}
+The implied constant also depends on the fixed divisor bound for $b_r$.
+\end{lemma}
+
+We first bound the character moments and Mellin kernel, then the
+sums over nonzero Fourier frequencies. Poisson summation will give
+Lemma~\ref{raw:periodic} from these bounds.
+
+\begin{lemma}[Dirichlet character moments]\label{lem:raw-character-moments}
+Let $q,\ell\ge1$ satisfy $q\mid\ell$ and $\ell\le c_0q$.
+Fix a character $\xi$ modulo $\ell$, and define
+$\rho_\chi=\overline\chi^{\,3}\xi$ after lifting $\chi\bmod q$
+to modulus $\ell$.
+For $P\ge1$, let
+\[
+ D_\chi(s)=\sum_{P<r\le2P}a_r\chi(r)r^{-s},
+\]
+where the coefficients $a_r$ have a fixed divisor bound and are
+independent of $\chi$.
+For every $\eta>0$, uniformly in $t\in\mathbb R$,
+\begin{equation}\label{raw:finite-dp-moment}
+ \sum_{\chi\bmod q}|D_\chi(1/2+it)|^2
+ \ll_\eta(q+P)P^\eta.
+\end{equation}
+For every $T\ge0$,
+\begin{equation}\label{raw:dirichlet-L-moment}
+ \sum_{\substack{\chi\bmod q\\\rho_\chi\ne1}}
+ \int_{-T}^{T}|L(1/2+it,\rho_\chi)|^2\,\mathrm{d}t
+ \ll_{\eta,c_0}(q(T+1))^{1+\eta}.
+\end{equation}
+Here $\rho_\chi\ne1$ means nonprincipal modulo $\ell$.
+The constant in \eqref{raw:finite-dp-moment} also depends on the
+fixed divisor bound.
+\end{lemma}
+
+\begin{proof}
+Character orthogonality and Cauchy's inequality give
+\begin{align*}
+ \sum_{\chi\bmod q}|D_\chi(1/2+it)|^2
+ &=\phi(q)\sum_{\substack{u\bmod q\\(u,q)=1}}
+ \left|\sum_{\substack{P<r\le2P\\r\equiv u\bmod q}}
+ \frac{a_r}{r^{1/2+it}}\right|^2\\
+ &\le\phi(q)(1+P/q)\sum_{P<r\le2P}\frac{|a_r|^2}{r}
+ \ll_\eta(q+P)P^\eta.
+\end{align*}
+
+For the integral bound, it suffices to treat $T\ge2$.
+Montgomery's fourth moment bound \cite[Theorem~10.1]{Montgomery}
+and Cauchy's inequality imply, for $f>1$,
+\begin{align*}
+ &\sum_{\psi\bmod f}^{*}\int_{-T}^{T}
+       |L(1/2+it,\psi)|^2\,\mathrm{d}t\\
+ &\quad\le(2T\phi(f))^{1/2}
+ \left(\sum_{\psi\bmod f}^{*}\int_{-T}^{T}
+       |L(1/2+it,\psi)|^4\,\mathrm{d}t\right)^{1/2}
+ \ll\phi(f)T\bigl(\log(2fT)\bigr)^2,
+\end{align*}
+where the stars restrict the sums to primitive characters.
+If $\rho\bmod\ell$ is induced by $\rho^*$ of conductor $f$, then
+\[
+ L(s,\rho)=L(s,\rho^*)
+ \prod_{\substack{p\mid\ell\\p\nmid f}}(1-\rho^*(p)p^{-s}),
+ \qquad
+ \prod_{p\mid\ell}(1+p^{-1/2})^2\ll_\delta\ell^\delta.
+\]
+Lifting characters from $q$ to $\ell$ is injective, so
+\[
+ \#\{\chi\bmod q:\overline\chi^{\,3}\xi=\rho\}
+ \le\#\{\chi\bmod q:\chi^3=1\}
+ \le3^{\omega(q)}\ll_\delta q^\delta.
+\]
+Consequently, for $0<\delta<\eta/4$,
+\begin{align*}
+ &\sum_{\substack{\chi\bmod q\\\rho_\chi\ne1}}
+ \int_{-T}^{T}|L(1/2+it,\rho_\chi)|^2\,\mathrm{d}t\\
+ &\quad\ll_\delta q^\delta\ell^\delta T
+       \bigl(\log(2\ell T)\bigr)^2\sum_{f\mid\ell}\phi(f)\\
+ &\quad=q^\delta\ell^{1+\delta}T\bigl(\log(2\ell T)\bigr)^2
+ \ll_{\eta,c_0}(q(T+1))^{1+\eta},
+\end{align*}
+using $\ell\le c_0q$.
+\end{proof}
+
+\begin{lemma}[A cubic Mellin kernel]\label{lem:raw-cubic-mellin}
+Let $H,P>0$, $\alpha\in\mathbb R$, and let $F$ be smooth and
+supported on $u\asymp H$, $v\asymp P$ in the positive quadrant,
+with bounded rescaled derivatives. Define
+\[
+ \mathcal H(s_1,s_2)=\int_0^\infty\!\int_0^\infty
+ F(u,v)\mathrm{e}(-\alpha u^3/v)
+ u^{s_1}v^{s_2}\,\frac{\mathrm{d}u}{u}\frac{\mathrm{d}v}{v}.
+\]
+For $s_j=1/2+it_j$ and every $\eta>0$,
+\begin{equation}\label{raw:mellin-kernel}
+ |\mathcal H(s_1,s_2)|\ll_{\eta}
+ \frac{(HP)^{1/2}
+       (1+|\alpha|H^3/P)^{1/2+\eta}}
+ {(1+|t_1/3+t_2|)^2(1+|t_1|)^{1+\eta}}.
+\end{equation}
+The constant depends on the fixed support and finitely many
+rescaled derivative bounds.
+\end{lemma}
+
+\begin{proof}
+We use the argument of \cite[Appendix~A]{YoungDensity}; see also
+\cite[Lemma~2]{BaierZhao}. Substitute
+\[
+ u=H\mathrm{e}^{(a+b)/3},\qquad v=P\mathrm{e}^{b},\qquad
+ \Phi(a)=-2\pi\alpha H^3P^{-1}\mathrm{e}^{a}+t_1a/3.
+\]
+Then
+\begin{align*}
+ \mathcal H(s_1,s_2)
+ =\frac{H^{s_1}P^{s_2}}3\int_{\mathbb R^2}
+ &F(H\mathrm{e}^{(a+b)/3},P\mathrm{e}^{b})
+       \mathrm{e}^{a/6+2b/3}\\
+ &\times\exp\bigl(i\Phi(a)+i(t_1/3+t_2)b\bigr)
+       \,\mathrm{d}a\,\mathrm{d}b.
+\end{align*}
+The amplitude has fixed compact support and bounded derivatives.
+Two integrations by parts in $b$ give
+$(1+|t_1/3+t_2|)^{-2}$, with the same bound for the required
+derivatives in $a$. On the support,
+\[
+ |\Phi''(a)|=2\pi|\alpha|H^3P^{-1}\mathrm{e}^{a},\qquad
+ |\Phi'(a)|\asymp|t_1|\quad
+ \bigl(|t_1|>C(1+|\alpha|H^3/P)\bigr).
+\]
+The second derivative estimate, the trivial bound for
+$|\alpha|H^3/P<1$, and integration by parts in the last range give
+\[
+ |\mathcal H(s_1,s_2)|
+ \ll_J\frac{\sqrt{HP}}{(1+|t_1/3+t_2|)^2}
+ \begin{cases}
+ (1+|\alpha|H^3/P)^{-1/2},&|t_1|\le C(1+|\alpha|H^3/P),\\
+ (1+|t_1|)^{-J},&|t_1|>C(1+|\alpha|H^3/P).
+ \end{cases}
+\]
+Taking $J>1+\eta$ gives \eqref{raw:mellin-kernel}.
+\end{proof}
+
+For $c$ and $G$ as in Lemma~\ref{raw:periodic}, define
+\[
+ \widehat G_c(u,v)=\sum_{a,b\bmod c}G(a,b)\mathrm{e}_c(ua+vb),
+ \qquad B_c(h,k,r)=c^{-2}\widehat G_c(h\bar r,k\bar r).
+\]
+Here $(r,c)=1$ and $\bar r$ is taken modulo $c$.
+We write $\chi_r$ for the Jacobi character modulo $r$; in exponential
+phases, bars denote inverses in the displayed modulus.
+Parseval gives
+\begin{equation}\label{raw:additive-parseval}
+ \sum_{u,v\bmod c}|c^{-2}\widehat G_c(u,v)|^2
+ =c^{-2}\sum_{a,b\bmod c}|G(a,b)|^2\le1.
+\end{equation}
+
+
+\begin{lemma}[A dyadic exponential sum]\label{lem:raw-fourier-block}
+Let $H,K\ge1/2$ and $P\ge1$. Fix the signs of $h,k\ne0$, and
+let $W(h,k,r)$ be smooth on $|h|\asymp H$, $|k|\asymp K$,
+$r\asymp P$, with compact support and bounded rescaled derivatives.
+Let $b'_r$ have a fixed divisor bound and be supported on squarefree
+$r>1$ with $(r,c)=1$. For every $\eta>0$, the sum
+\begin{equation}\label{raw:dyadic-sum}
+ P^{-3/2}\sum_{k\asymp K}\sum_{h\asymp H}\sum_{\substack{r\asymp P\\(r,k)=1}}
+ b'_r B_c(h,k,r)\chi_r(ck)
+ \mathrm{e}_r(-\bar c h^3\bar k^2)W(h,k,r)
+\end{equation}
+has absolute value
+\[
+ \ll_{\eta,c_0}(cPHK)^\eta\left[
+ \frac{\sqrt H}{P}K\sqrt{cK^2+P}
+ \left(1+\frac{H^3}{cPK^2}\right)^{1/2}
+ +\frac{H}{\sqrt{cP}}\right].
+\]
+The constant also depends on the fixed divisor bound and finitely
+many rescaled derivative bounds for $W$.
+\end{lemma}
+
+\begin{proof}
+Reciprocity gives
+\begin{equation}\label{raw:reciprocity}
+ \mathrm{e}_r(-\overline{ck^2}h^3)
+ =\mathrm{e}_{ck^2}(h^3\bar r)
+       \mathrm{e}\!\left(-\frac{h^3}{crk^2}\right).
+\end{equation}
+For fixed $k$, write
+\[
+ d=(h^3,ck^2),\qquad q=ck^2/d,\qquad
+ d_0=\prod_p p^{\lceil v_p(d)/3\rceil}.
+\]
+The exact change of variables is
+\[
+ (h^3,ck^2)=d
+ \quad\Longleftrightarrow\quad
+ h=d_0u,\qquad (u,q)=(d_0^3/d,q)=1.
+\]
+With $\tau(\chi)=\sum_{x\bmod q}\chi(x)\mathrm{e}_q(x)$,
+\begin{align}\label{raw:character-expansion}
+ \mathrm{e}_{ck^2}(h^3\bar r)
+ &=\mathrm{e}_q((d_0^3/d)u^3\bar r)\notag\\
+ &=\frac1{\phi(q)}\sum_{\chi\bmod q}\tau(\chi)
+       \overline\chi(d_0^3/d)\overline\chi^{\,3}(u)\chi(r).
+\end{align}
+After separating signs and the classes at $2$, quadratic reciprocity
+makes $\chi_r(ck)$ a bounded factor depending on $r$ and independent of $\chi$.
+
+To separate the periodic factor, write
+\[
+ c'=c/(c,d_0),\qquad e=(u,c'),\qquad u=ez,\qquad (z,c'/e)=1.
+\]
+On these unit groups, multiplicative Fourier inversion gives
+\[
+ B_c(d_0ez,k,r)
+ =\sum_{\xi\bmod c'/e}\sum_{\psi\bmod c}
+       a_{\xi,\psi}\xi(z)\psi(r).
+\]
+For fixed $r$, the $z$ map in $\widehat G_c$ is injective; the map
+$r\mapsto k\bar r\bmod c$ has fibers of size at most $(k,c)$.
+Thus Parseval and \eqref{raw:additive-parseval} give
+\begin{align}\label{raw:fourier-l1}
+ \sum_{\xi,\psi}|a_{\xi,\psi}|
+ &\le\left(\phi(c'/e)\phi(c)
+       \sum_{\xi,\psi}|a_{\xi,\psi}|^2\right)^{1/2}\notag\\
+ &=\left(\sum_{\substack{z\bmod c'/e\\(z,c'/e)=1}}
+       \sum_{\substack{r\bmod c\\(r,c)=1}}
+       |B_c(d_0ez,k,r)|^2\right)^{1/2}
+ \le\sqrt{(k,c)}.
+\end{align}
+The terms with $(e,q)>1$ vanish. The remaining character and modulus are
+\[
+ \rho_\chi=\overline\chi^{\,3}\xi,\qquad
+ \ell=\operatorname{lcm}(q,c'/e).
+\]
+Since $c_1$ is squarefree,
+\[
+ p>3,\ p\mid c'\quad\Longrightarrow\quad
+ p\nmid d_0\quad\Longrightarrow\quad p\nmid d,\ p\mid q.
+\]
+Consequently
+\begin{equation}\label{raw:true-modulus}
+ \frac{\ell}{q}=\frac{c'/e}{(q,c'/e)}\mid c_0,
+ \qquad \ell\le c_0q.
+\end{equation}
+
+We first estimate the contribution with $\rho_\chi\ne1$.
+Fix $k,d,e,\xi,\psi$ and take $0<\delta<\eta/100$.
+Absorb the condition $(r,k)=1$ and these bounded factors into the coefficients
+of $D_\chi$; they remain independent of $\chi$ and retain their
+divisor bound.
+By \eqref{raw:finite-dp-moment},
+\[
+ \sum_{\chi\bmod q}|D_\chi(1/2+it_2)|^2
+ \ll_\delta(q+P)P^{2\delta}.
+\]
+By \eqref{raw:dirichlet-L-moment} and Cauchy's inequality,
+\begin{align*}
+ &\int_{\mathbb R}
+ \frac{\left(\sum_{\rho_\chi\ne1}
+       |L(1/2+it,\rho_\chi)|^2\right)^{1/2}}
+      {(1+|t|)^{1+2\delta}}\,\mathrm{d}t\\
+ &\quad\ll_{\delta,c_0}
+ \sum_{j\ge0}2^{-j(1+2\delta)}2^{j/2}(q2^j)^{1/2+\delta}
+ =q^{1/2+\delta}\sum_{j\ge0}2^{-j\delta}
+ \ll_{\delta,c_0}q^{1/2+\delta}.
+\end{align*}
+Here $j=0$ also covers $|t|\le2$.
+
+Mellin inversion produces
+$L(s_1,\rho_\chi)D_\chi(s_2)\mathcal H(s_1,s_2)$.
+For $\rho_\chi\ne1$, the $s_1$ line moves to $1/2$ without a pole.
+Apply Lemma~\ref{lem:raw-cubic-mellin} at the scales
+$H/(d_0e)$ and $P$, with $\alpha=\pm(d_0e)^3/(ck^2)$.
+Since
+\[
+ \frac{|\tau(\chi)|}{\phi(q)}\ll_\delta q^{-1/2+\delta},\qquad
+ \int_{\mathbb R}(1+|t_1/3+t_2|)^{-2}\,\mathrm{d}t_2\ll1,
+\]
+Cauchy's inequality over $\chi$ bounds this contribution by
+\begin{align}\label{raw:one-k-generic}
+ &\ll_{\delta,c_0}P^{-3/2}q^{-1/2+\delta}
+ \left(\frac{HP}{d_0e}\right)^{1/2}(q+P)^{1/2}P^\delta
+ \left(1+\frac{H^3}{cPk^2}\right)^{1/2+2\delta}
+ q^{1/2+\delta}\notag\\
+ &\ll_{\eta,c_0}(cPHK)^{\eta/2}
+ \frac{\sqrt H}{P}\sqrt{q+P}
+ \left(1+\frac{H^3}{cPK^2}\right)^{1/2},
+\end{align}
+using $q\le ck^2$, $|k|\asymp K$, and $d_0e\ge1$.
+The divisor sums in $d,e$ cost $(cK)^\delta$, and
+\[
+ \sum_{k\asymp K}\sqrt{(k,c)}
+ \le\sum_{\substack{a\mid c\\a\le2K}}\sqrt a
+       \sum_{\substack{k\asymp K\\a\mid k}}1
+ \ll K\sum_{a\mid c}a^{-1/2}\ll_\delta Kc^\delta.
+\]
+Together with \eqref{raw:fourier-l1} and \eqref{raw:one-k-generic},
+this gives the nonprincipal contribution
+\begin{equation}\label{raw:generic-block}
+ \ll_\eta(cPHK)^\eta\frac{\sqrt H}{P}K\sqrt{cK^2+P}
+       \left(1+\frac{H^3}{cPK^2}\right)^{1/2}.
+\end{equation}
+
+It remains to treat $\rho_\chi=1$.
+Let $f$ be the conductor of $\chi$.
+For $p>3$, cubing is bijective on the wild character group, so
+$\chi_p^3=\xi_p$ implies $v_p(f)\le1$.
+If $\chi^*$ induces $\chi$, then
+\begin{equation}\label{raw:imprimitive-gauss}
+ \tau(\chi)=\mu(q/f)\chi^*(q/f)\tau(\chi^*).
+\end{equation}
+Hence, for $p>3$,
+\[
+ \tau(\chi)\ne0
+ \quad\Longrightarrow\quad
+ \mu(q/f)\ne0,\ (q/f,f)=1
+ \quad\Longrightarrow\quad v_p(q)\le1.
+\]
+For $a=v_p(k)$ and $b=v_p(c)\in\{0,1\}$, the least possible
+exponent of $p$ in $d_0\sqrt q$ is
+\[
+ \min_{\substack{w=0,1\\w\le2a+b}}
+       \left(\left\lceil\frac{2a+b-w}{3}\right\rceil+\frac w2\right).
+\]
+Its values are
+\begin{equation}\label{raw:local-denominator-table}
+ \begin{array}{c|ccc}
+ &a=3j&a=3j+1&a=3j+2\\\hline
+ b=0&2j&2j+1&2j+3/2\\
+ b=1&2j+1/2&2j+1&2j+2.
+ \end{array}
+\end{equation}
+Including $\sqrt{(k,c)}$ and the Rankin weight $k^{-\delta}$,
+the local sums are
+\[
+ \begin{cases}
+ \displaystyle
+ \frac{1+p^{-1-\delta}+p^{-3/2-2\delta}}{1-p^{-2-3\delta}}
+ =1+O(p^{-1-\delta}),&p\nmid c,\\[6pt]
+ \displaystyle
+ p^{-1/2}+\frac{p^{-1/2-\delta}+p^{-3/2-2\delta}+p^{-2-3\delta}}
+                    {1-p^{-2-3\delta}}
+ \ll p^{-1/2},&p\mid c_1.
+ \end{cases}
+\]
+At $p=2,3$, use
+\[
+ \left\lceil\frac{2a+b-w}{3}\right\rceil+\frac w2
+ \ge\frac{2a+b}{3},\qquad
+ \sum_{a\ge0}p^{-(2/3+\delta)a}\ll1;
+\]
+the factors involving $b=v_p(c_0)$ enter the constant.
+Divisor counts, character multiplicities, and $q/\phi(q)$ cost
+$(cK)^\delta$. Uniformly in $\xi$, Rankin's bound therefore gives
+\begin{align}\label{raw:principal-denominators}
+ &\sum_{k\asymp K}\sqrt{(k,c)}\sum_{d\mid ck^2}
+   \sum_{\substack{\chi\bmod q\\\rho_\chi=1}}
+       \frac{|\tau(\chi)|}{\phi(q)d_0}\notag\\
+ &\quad\ll_{\delta,c_0}(cK)^\delta(2K)^\delta
+   \prod_{\substack{p>3\\p\nmid c}}(1+O(p^{-1-\delta}))
+   \prod_{p\mid c_1}Cp^{-1/2}\notag\\
+ &\quad\ll_{\delta,c_0}c^{-1/2}(cK)^{2\delta}
+ \ll_{\eta,c_0}c^{-1/2}(cK)^\eta.
+\end{align}
+The absolute $h,r$ sums contribute $H/\sqrt P$, so the
+principal contribution is
+\begin{equation}\label{raw:principal-block}
+ \ll_\eta(cPHK)^\eta c^{-1/2}H/\sqrt P.
+\end{equation}
+Combining \eqref{raw:generic-block} and \eqref{raw:principal-block}
+proves the lemma.
+\end{proof}
+
+\begin{proof}[Proof of Lemma~\ref{raw:periodic}]
+We use the Fourier calculation of Young \cite[Section~5.2]{YoungDensity}
+and Baier--Zhao \cite[Sections~2 and~6]{BaierZhao}, with the
+additional period $c$ retained.
+Let $\tau_r$ be the Gauss sum of $\chi_r$.
+Summing first over $b$ and then over $a$ in
+\eqref{raw:local-trace}, and applying the Chinese remainder theorem,
+gives
+\begin{align}\label{raw:finite-transform}
+ &\sum_{a,b\bmod cr}G(a,b)\lambda_{a,b}(r)\mathrm{e}_{cr}(ha+kb)\notag\\
+ &\qquad=
+ \widehat G_c(h\bar r,k\bar r)\,
+ \mu(r)\sqrt r\,\tau_r\chi_r(ck)
+ \mathrm{e}_r(-\bar c\,h^3\bar k^2),\qquad (k,r)=1.
+\end{align}
+The transform vanishes if $(k,r)>1$. With
+\[
+ \widehat w(u,v)=\int_{\mathbb R^2}w(x,y)\mathrm{e}(-ux-vy)
+                          \,\mathrm{d}x\,\mathrm{d}y,
+\]
+Poisson summation and \eqref{raw:finite-transform} give
+\begin{align}\label{raw:poisson-normalization}
+ \mathcal A_c
+ &=\sum_{r\asymp P}\frac{b_r\mu(r)\tau_r}{r^2}
+   \sum_{\substack{h,k\in\mathbb Z\\(k,r)=1}}
+   B_c(h,k,r)\chi_r(ck)\mathrm{e}_r(-\bar c h^3\bar k^2)\notag\\
+ &\qquad{}\times
+   \widehat w\!\left(\frac{Ah}{cr},\frac{Bk}{cr}\right).
+\end{align}
+Here $(cr)^{-2}r^{-1/2}\sqrt r\,\tau_r=c^{-2}\tau_r/r^2$,
+and $|\mu(r)\tau_r/r^2|=r^{-3/2}$.
+After dyadic subdivision of $h,k,r$, the terms with $h,k\ne0$
+have the form \eqref{raw:dyadic-sum}.
+Signs of $h,k$ are treated separately, and the factor
+$\mu(r)\tau_r/\sqrt r$, of absolute value one, is in $b'_r$.
+
+The weight is $(P/r)^{3/2}\widehat w(Ah/(cr),Bk/(cr))$ times
+smooth dyadic cutoffs. For fixed nonnegative $i,j,m$ and every $J$,
+\begin{equation}\label{raw:essential-lengths}
+ |(H\partial_h)^i(K\partial_k)^j(P\partial_r)^mW|
+ \ll_{i,j,m,J}\left(1+\frac{AH}{cP}+\frac{BK}{cP}\right)^{-J}.
+\end{equation}
+The restriction on $r$ and the condition $(r,k)=1$ remain in the coefficients.
+The first term in Lemma~\ref{lem:raw-fourier-block} is bounded by
+the sum of
+\begin{equation}\label{raw:four-monomials}
+ \frac{\sqrt c\sqrt H K^2}{P},\qquad
+ \frac{\sqrt H K}{\sqrt P},\qquad
+ \frac{H^2K}{P^{3/2}},\qquad
+ \frac{H^2}{\sqrt c P}.
+\end{equation}
+For every $\delta>0$, fixed $\alpha,\beta\ge0$, and sufficiently large $J$,
+\begin{align*}
+ &\sum_{\substack{H,K\ge1/2\\H,K\ {\rm dyadic}}}
+ (cPHK)^\delta H^\alpha K^\beta
+ \left(1+\frac{AH}{cP}+\frac{BK}{cP}\right)^{-J}\\
+ &\qquad\ll_\delta(cP)^{3\delta}
+       \left(\frac{cP}{A}\right)^\alpha
+       \left(\frac{cP}{B}\right)^\beta.
+\end{align*}
+This holds also when either effective length is less than one.
+Take $3\delta<\eta$ and apply it to \eqref{raw:four-monomials}
+and the principal term. Substitution gives
+\begin{align*}
+ \frac{\sqrt c\sqrt{cP/A}(cP/B)^2}{P}
+ &=\frac{c^3P^{3/2}}{\sqrt A B^2},&
+ \frac{\sqrt{cP/A}(cP/B)}{\sqrt P}
+ &=\frac{c^{3/2}P}{\sqrt A B},\\
+ \frac{(cP/A)^2(cP/B)}{P^{3/2}}
+ &=\frac{c^3P^{3/2}}{A^2B},&
+ \frac{(cP/A)^2}{\sqrt c P}
+ &=\frac{c^{3/2}P}{A^2},\\
+ \frac{cP/A}{\sqrt{cP}}
+ &=\frac{\sqrt c\sqrt P}{A}.
+\end{align*}
+The axis $k=0$ vanishes since $(0,r)>1$. For $h=0$, use
+$|B_c|\le1$ in \eqref{raw:poisson-normalization}:
+\begin{equation}\label{raw:h-zero}
+ \ll_\delta P^{-1/2+\delta}
+ \sum_{k\ne0}\left(1+\frac{B|k|}{cP}\right)^{-2}
+ \ll_\delta P^{-1/2+\delta}\frac{cP}{B}
+ =\frac{cP^{1/2+\delta}}{B}.
+\end{equation}
+These six terms give \eqref{raw:periodic-bound}.
+\end{proof}
+
+\subsection{The second moment of short Dirichlet polynomials}\label{sec:polynomial-moments}
+The following estimate controls the short dual sums in both bounds.
+
+\begin{lemma}\label{log:short-second}
+Let $Y,M\ge2$, and let $a_n$ be arbitrary complex coefficients with
+$|a_n|\le1$, independent of the model. Then, for every $\eta>0$,
+\begin{align}\label{log:short-second-bound}
+ &\sum_{a,b}w_Y(a,b)
+ \left|\sum_{n\le M}\frac{a_n\lambda^0_{a,b}(n)}{\sqrt n}\right|^2
+ \notag\\
+ &\quad\ll_{\eta,w}Y^{5/6}\left\{
+ \log(2M)+(YM)^\eta
+ \left(MY^{-1/3}+M^2Y^{-2/3}+M^3Y^{-7/6}\right)\right\}.
+\end{align}
+\end{lemma}
+
+\begin{proof}
+Write $A\asymp Y^{1/3}$ and $B\asymp Y^{1/2}$ for the scales of $w_Y$.
+Expand
+\[
+ \left|\sum_{n\le M}\frac{a_n\lambda^0_{a,b}(n)}{\sqrt n}\right|^2
+ =\sum_{m,n\le M}\frac{a_m\overline{a_n}}{\sqrt{mn}}
+       \lambda^0_{a,b}(m)\lambda^0_{a,b}(n)
+\]
+and separate the complete averages from the completion errors.
+For $p>3$, write
+$\langle f\rangle_p=p^{-2}\sum_{a,b\bmod p}f(a,b)$.
+The change $(a,b)\mapsto(u^2a,u^3b)$, with $u$ a nonsquare modulo $p$,
+gives
+\[
+ \langle\lambda(p^i)\lambda(p^j)\rangle_p
+ =(-1)^{i+j}\langle\lambda(p^i)\lambda(p^j)\rangle_p=0
+ \qquad(i+j\text{ odd}).
+\]
+For the quadratic term, \eqref{raw:local-trace} gives
+\begin{align*}
+ \sum_{a,b\bmod p}\lambda_{a,b}(p)^2
+ &=\frac1p\sum_{x,y\bmod p}\sum_{a,b\bmod p}
+ \left(\frac{x^3+ax+b}{p}\right)
+ \left(\frac{y^3+ay+b}{p}\right)\\
+ &=p(p-1).
+\end{align*}
+The inner sum is zero for $x\ne y$, since the two linear forms in
+$a,b$ are independent; for $x=y$ it is $p(p-1)$.
+There are $p^2-p$ good residue pairs, so
+\eqref{eq:formal-local-factor} yields
+\[
+ \langle\lambda(p)^2\rangle_p=1-p^{-1},\qquad
+ \langle\lambda(p^2)\rangle_p
+ =\langle\lambda(p)^2-\mathbf1_{p\nmid\Delta}\rangle_p=0.
+\]
+Consequently $|\lambda(p^j)|\le j+1$ implies
+\begin{equation}\label{log:local-second}
+ \sum_{i,j\ge0}
+ \frac{|\langle\lambda(p^i)\lambda(p^j)\rangle_p|}{p^{(i+j)/2}}
+ =1+\frac{1-p^{-1}}p+O(p^{-2})
+ =1+\frac1p+O(p^{-2}).
+\end{equation}
+The analogous double series at 2 and 3 converge absolutely, including
+$\kappa$. By the Chinese remainder theorem and $|a_m\overline{a_n}|\le1$,
+the normalized complete mean is at most
+\[
+ \ll_w\prod_{5\le p\le M}(1+p^{-1}+O(p^{-2}))\ll_w\log(2M).
+\]
+
+For the completion errors, write $mn=k_0sr$, where $k_0$ is supported
+on $2,3$, $s$ is powerful and prime to $6$, and $r$ is squarefree
+and prime to $6s$. Here powerful means that $p\mid s$ implies
+$p^2\mid s$. Fix a factorization $m_0n_0=k_0s$; there are
+$\tau(k_0s)$ choices. Since $\kappa^2=\kappa$, the corresponding
+local factors have period $c=c_0\rad(s)$ and a divisor bound.
+Every prime in $r$ occurs in exactly one of $m,n$, leaving
+$\lambda_{a,b}(r)$ with coefficient
+\[
+ b_r=\sum_{\substack{uv=r\\(u,v)=1}}
+       \mathbf1_{m_0u\le M}\mathbf1_{n_0v\le M}
+       a_{m_0u}\overline{a_{n_0v}},\qquad |b_r|\le\tau(r).
+\]
+These coefficients are independent of the model and retain both
+cutoffs. Thus Lemma~\ref{raw:periodic} applies with
+$P\le M^2/(k_0s)$ when $r>1$; its complete mean is zero.
+The required sums over powerful $s$ prime to $6$ are
+\begin{equation}\label{raw:powerful-series}
+ \begin{gathered}
+ \sum_s\frac{\rad(s)^{3/2}}{s^{3/2}}
+  +\sum_s\frac{\rad(s)^{1/2}}s<\infty,\\
+ \sum_{s\le Z}\left(\frac{\rad(s)^3}{s^2}
+                    +\frac{\rad(s)}s\right)\ll_\eta Z^\eta.
+ \end{gathered}
+\end{equation}
+The first two Euler products have local factors $1+O(p^{-3/2})$.
+Multiplying the last two summands by $s^{-\eta}$ gives local
+factors $1+O_\eta(p^{-1-2\eta})$, so Rankin's bound proves the
+second line. Fixed divisor factors are absorbed by a smaller
+initial $\eta$, and the $k_0$ sums converge geometrically.
+Substituting $P\le M^2/(k_0s)$ into Lemma~\ref{raw:periodic}
+therefore bounds the normalized error from $r>1$ by
+\[
+ \ll_{\eta,w}(YM)^\eta
+ \left(MY^{-1/3}+M^2Y^{-2/3}+M^3Y^{-7/6}\right).
+\]
+
+When $r=1$, elementary completion has normalized error
+$O(c/A+c/B+c^2/(AB))$, apart from fixed divisor factors.
+Every powerful integer is $u^2v^3$ with $v$ squarefree, so
+\[
+ \#\{s\le Z:s\text{ powerful}\}
+ \le\sum_{v\le Z^{1/3}}(Z/v^3)^{1/2}\ll\sqrt Z.
+\]
+Together with $\rad(s)\le\sqrt s$, this gives
+\[
+ \sum_{\substack{s\le M^2\\s\text{ powerful}}}
+       \frac{\rad(s)}{\sqrt s}\ll M,\qquad
+ \sum_{\substack{s\le M^2\\s\text{ powerful}}}
+       \frac{\rad(s)^2}{\sqrt s}\ll M^2.
+\]
+After summing $k_0$, the remaining normalized error is
+\[
+ \ll_{\eta,w}(YM)^\eta
+ \left(\frac M A+\frac M B+\frac{M^2}{AB}\right),
+\]
+which is absorbed by the preceding bound. Multiplication by
+$AB\asymp Y^{5/6}$ and addition of the complete mean prove
+\eqref{log:short-second-bound}.
+\end{proof}
+
+\subsection{The positive mean of the long sum}\label{lf:section}
+
+Taking the length slightly beyond $Y^{2/3}$ makes the dual sum
+short enough for the average over twists. We use the coefficients
+and period $c_0$ from Section~\ref{sec:formal-coefficients},
+retaining uniformity in the twisting prime.
+
+Let $w\in C_c^\infty(\mathbb R^2)$ be nonnegative and not identically
+zero. Set $A\asymp Y^{1/3}$, $B\asymp Y^{1/2}$ with fixed positive
+constants, and write $w_Y(a,b)=w(a/A,b/B)$.
+
+\begin{lemma}\label{lf:main}
+Let $U=Y^{2/3+1/1000}$.
+For a prime $d\equiv1\pmod {24}$, let $\chi_d$ be the quadratic
+character of conductor $d$. Uniformly in $d$,
+\begin{align}\label{lf:twisted-mean}
+ &\frac1{AB}\sum_{a,b}w_Y(a,b)\kappa(a,b)
+       \mathbf1_{d\nmid\Delta(a,b)}
+       \sum_{n\ge1}\frac{\lambda_{a,b}(n)\chi_d(n)}{\sqrt n}
+                    \mathrm{e}^{-2\pi n/U}\notag\\
+ &\hspace{35mm}=C_w(d)+O_w\left(d^{100}Y^{-1/10000}\right).
+\end{align}
+The constant is positive and satisfies
+\begin{equation}\label{lf:constant}
+ C_w(d)=C_w\bigl(1+O(d^{-1})\bigr),\qquad C_w>0.
+\end{equation}
+The untwisted formula also holds, with $\chi_d$ and the good reduction
+indicator omitted and $C_w(d)$ replaced by $C_w$; singular integer
+models are omitted in this version.
+\end{lemma}
+
+\subsubsection{The Fourier reduction and a preliminary bound}
+
+Let $c=c_0c_1$, where $c_1$ is squarefree and prime to $6$. Let $G$ have
+period $c$ in both variables and $|G|\le1$. For $b_r$ with a fixed divisor bound,
+supported on squarefree $r>1$, $(r,c)=1$, $r\asymp P$, consider
+\begin{equation}\label{lf:average}
+ \mathcal A_c(P)=\frac1{AB}\sum_{a,b}G(a,b)w_Y(a,b)
+          \sum_{r\asymp P}\frac{b_r\lambda_{a,b}(r)}{\sqrt r}.
+\end{equation}
+Poisson summation, as in \eqref{raw:poisson-normalization}, gives
+the dyadic sums
+\begin{equation}\label{lf:block}
+ P^{-3/2}\sum_{k\asymp K}\sum_{h\asymp H}\sum_{\substack{r\asymp P\\(r,k)=1}}
+       a_r B_c(h,k,r)\chi_r(ck)
+       \mathrm{e}_r(-\bar c h^3\bar k^2)W(h,k,r),
+\end{equation}
+with $B_c,W$ as in \eqref{raw:dyadic-sum} and $a_r$ denoting its
+arithmetic coefficient. By \eqref{raw:essential-lengths}, the weights decay as
+\begin{equation}\label{lf:lengths}
+ \left(1+\frac{AH}{cP}+\frac{BK}{cP}\right)^{-j}
+ \qquad\text{for every fixed }j\ge1.
+\end{equation}
+Apply reciprocity \eqref{raw:reciprocity} and define
+\begin{equation}\label{lf:gcd-data}
+ g=(h^3,ck^2),\quad q=ck^2/g,\quad
+ g_0=\prod_p p^{\lceil v_p(g)/3\rceil},\quad h=g_0u.
+\end{equation}
+The gcd condition gives $(u,q)=(g_0^3/g,q)=1$, and the first
+exponential has the character expansion
+\begin{equation}\label{lf:characters}
+ \frac1{\phi(q)}\sum_{\chi\bmod q}\tau(\chi)
+       \overline\chi(g_0^3/g)\overline\chi^{\,3}(u)\chi(r).
+\end{equation}
+A period of $B_c(g_0u,k,r)$ in $u$ is $c'=c/(c,g_0)$.
+Write $u=ez$, where $e=(u,c')$. For fixed $e$, expand the periodic
+factor in multiplicative characters $(\xi,\psi)$ on the unit residue
+classes modulo $c'/e$ and $c$, respectively.
+The terms with $(e,q)>1$ vanish. The character in $z$ is
+$\rho_\chi=\overline\chi^{\,3}\xi$, of modulus
+$\ell=\operatorname{lcm}(q,c'/e)\le c_0q$ by
+\eqref{raw:true-modulus}.
+
+Lemma~\ref{raw:periodic}, with $A\asymp Y^{1/3}$ and
+$B\asymp Y^{1/2}$, gives
+\begin{align}\label{lf:fallback}
+ |\mathcal A_c(P)|\ll_\eta(cYP)^\eta\bigl[
+ &c^{3/2}Y^{-2/3}P+c^{1/2}Y^{-1/3}P^{1/2}
+ +cY^{-1/2}P^{1/2}\notag\\
+ &+c^3Y^{-7/6}P^{3/2}\bigr].
+\end{align}
+The moment estimates of Lemma~\ref{lem:raw-character-moments} give
+\[
+ \sum_{\chi\bmod q}|D_\chi(1/2+it)|^2\ll_\eta(q+P)P^\eta.
+\]
+For the principal character $\mathbf1_\ell$, the classical second
+moment of $\zeta$ \cite{Montgomery} gives
+\[
+ L(s,\mathbf1_\ell)=\zeta(s)\prod_{p\mid\ell}(1-p^{-s}),\qquad
+ \int_{-T}^{T}|L(1/2+it,\mathbf1_\ell)|^2\,\mathrm{d}t
+ \ll_\eta\ell^\eta(T+1)\log(2T+2).
+\]
+Including its at most $3^{\omega(q)}$ preimages therefore gives
+\begin{equation}\label{lf:L-moment}
+ \sum_{\chi\bmod q}\int_{-T}^T
+     |L(1/2+it,\rho_\chi)|^2\,\mathrm{d}t
+       \ll_{\eta,c_0}(q(T+1))^{1+\eta}.
+\end{equation}
+The cubic Mellin estimate \eqref{raw:mellin-kernel}, originating in
+\cite[Appendix~A]{YoungDensity}, then bounds the sum on the
+critical line by
+\begin{equation}\label{lf:old-critical-block}
+ (cPHK)^\eta\frac{\sqrt H}{P}K\sqrt{cK^2+P}
+       \left(1+\frac{H^3}{cPK^2}\right)^{1/2},
+\end{equation}
+as in \eqref{raw:generic-block}. The residues and the terms with $hk=0$ are bounded by
+\eqref{raw:principal-denominators}--\eqref{raw:h-zero}.
+
+Retaining the factor $g_0^{-1/2}$ from $h=g_0ez$ on the critical
+line, the contribution from $g_0>J$ is
+\begin{equation}\label{lf:large-g}
+ (cYP)^\eta J^{-1/2}
+       [c^{3/2}Y^{-2/3}P+c^3Y^{-7/6}P^{3/2}].
+\end{equation}
+\subsubsection{Applying the hybrid large sieve}
+
+Motivated by the gcd splitting proposed by Baier and Zhao
+\cite[Section~12]{BaierZhao}, we use \eqref{lf:large-g} for $g_0>J$.
+For $g_0\le J$, we average the Dirichlet polynomials in $r$ over
+$k$ and the characters.
+
+The primitive multiplicative large sieve \cite[Lemma~3]{Gallagher}
+states that, on any interval of $N$ consecutive integers,
+\begin{equation}\label{lf:ordinary-LS}
+ \sum_{f\le Q}\sum_{\omega\bmod f}^{*}
+       \left|\sum_n b_n\omega(n)\right|^2
+       \ll(Q^2+N)\sum_n|b_n|^2.
+\end{equation}
+Its hybrid form \cite[Theorem~3]{Gallagher} gives
+\begin{equation}\label{lf:hybrid-LS}
+ \sum_{f\le Q}\sum_{\omega\bmod f}^{*}\int_{-T}^{T}
+       \left|\sum_{r\asymp P}a_r\omega(r)r^{-1/2-it}\right|^2\,\mathrm{d}t
+       \ll_\eta(Q^2T+P)(QTP)^\eta,\qquad Q,T\ge1.
+\end{equation}
+Here the coefficient norm satisfies
+$\sum_{r\asymp P}|a_r|^2/r\ll_\eta P^\eta$ by the divisor bound.
+Vertical translation of the integration interval only multiplies
+the coefficients by unimodular factors.
+
+Fix $g,e,\xi,\psi$ in \eqref{lf:gcd-data}--\eqref{lf:characters}.
+After quadratic reciprocity, the character in $r$ is $\chi$ times
+characters modulo $c$ and the quadratic character associated with $ck$.
+If the local modulus and conductor of $\chi_p$ are $p^a$ and $p^b$,
+the Gauss sum formula \eqref{raw:imprimitive-gauss} gives
+\[
+ \tau(\chi_p)\ne0
+ \quad\Longrightarrow\quad a=b\ \text{or}\ (a,b)=(1,0).
+\]
+For $p>3$ the additional characters have conductor exponent at most
+one, so they preserve every conductor exponent at least two. In particular,
+\[
+ p\nmid cg,\quad p\mid k
+ \quad\Longrightarrow\quad v_p(q)=2v_p(k)\ge2.
+\]
+Thus only primes dividing $cg$ can change the conductor, apart from
+bounded factors at $2,3$. The conductor $f$ of the primitive character in $r$ satisfies
+\begin{equation}\label{lf:conductor-fiber}
+ f/q=a/b,\qquad a,b\mid C_0\rad(cg),\qquad f\ll cK^2.
+\end{equation}
+Here $C_0$ is a fixed positive integer depending only on $c_0$.
+For fixed $f,a,b$, the identity
+\[
+ k^2=\frac{gfb}{ca}
+\]
+determines $k$ once its sign is fixed. The primitive character and
+the known twist then determine $\chi$. The choices of $a,b$ and the
+coprimality conditions at primes dividing $cg$ cost $O_\eta((cg)^\eta)$;
+the latter are retained by splitting into fixed coefficient sequences.
+We may therefore apply \eqref{lf:hybrid-LS} jointly over $k,\chi$,
+with $Q\ll cK^2$.
+
+Since $h=g_0ez$, the cubic phase coefficient has absolute value
+$(g_0e)^3/(ck^2)$. Thus
+\begin{equation}\label{lf:phase-size}
+ |z|\asymp\frac{H}{g_0e},\qquad
+ \frac{|\alpha|}{P}\left(\frac{H}{g_0e}\right)^3
+ =\frac{H^3}{cPk^2}\asymp\frac{H^3}{cPK^2}.
+\end{equation}
+The proof of \eqref{raw:mellin-kernel}, with arbitrarily many
+integrations in its $b$ variable, gives arbitrary decay in
+$t_1/3+t_2$. After extracting this decay, the double Mellin kernel
+on the critical line is bounded by
+\[
+ \sqrt{\frac{HP}{g_0e}}\begin{cases}
+ O\!\left((1+H^3/(cPK^2))^{-1/2}\right),
+   &|t_1|\le C(1+H^3/(cPK^2)),\\
+ O_j(T^{-j}),&|t_1|\asymp T>C(1+H^3/(cPK^2)),
+ \end{cases}
+\]
+where $C$ depends only on the fixed support and $j$ can be any
+fixed positive integer.
+
+Shift the $z$ Mellin line to $1/2$, retaining the residues from principal characters
+for Section~\ref{sec:principal-residues}. On the main range, take
+$T\asymp1+H^3/(cPK^2)$ and fix $t_1/3+t_2$. Since
+$q\asymp cK^2/g$, equations \eqref{lf:L-moment} and
+\eqref{lf:hybrid-LS} give respectively
+\[
+ O\!\left((cK^3T/g)^{1+\eta}\right),\qquad
+ O\!\left((c^2K^4T+P)(cgPHK)^\eta\right)
+\]
+for the two moments. The factor $|\tau(\chi)|/\phi(q)$ is
+$O((cK^2/g)^{-1/2+\eta})$. Cauchy's inequality in $k,\chi,t_1$
+therefore gives, before summing over $\xi,\psi$,
+\[
+ \begin{aligned}
+ &\frac{\sqrt{HP/(g_0e)}}{P^{3/2}}
+ \sqrt{\frac{g}{cK^2T}}\sqrt{\frac{cK^3T}{g}}
+ \sqrt{c^2K^4T+P}\\
+ &\qquad=\frac{\sqrt{HK}}{P\sqrt{g_0e}}\sqrt{c^2K^4T+P},
+ \end{aligned}
+\]
+up to an arbitrarily small power of the parameters.
+There are at most $c^2$ pairs $(\xi,\psi)$. Using $e\ge1$ gives
+\begin{equation}\label{lf:joint-block}
+ \ll_\eta(cgPHK)^\eta c^2
+       \frac{\sqrt{HK}}{P\sqrt{g_0}}
+       \sqrt{c^2K^4\left(1+\frac{H^3}{cPK^2}\right)+P}.
+\end{equation}
+For fixed $t_1/3+t_2$, absorb $r^{-i(t_1/3+t_2)}$ into the
+common coefficients $a_r$. The integral in $t_1/3+t_2$ converges
+absolutely. For
+$|t_1|\asymp T>C(1+H^3/(cPK^2))$, the same Cauchy argument gives a factor
+$T^{1/2-j}(c^2K^4T+P)^{1/2}$; choosing $j$ large and summing
+dyadically bounds it by the main range.
+
+For each $g_0$, the exponent of any prime in $g$ is one of
+$3v_p(g_0)-2,3v_p(g_0)-1,3v_p(g_0)$. Therefore
+\begin{equation}\label{lf:g-sum}
+ \sum_{g:g_0\le J}g_0^{-1/2}\ll_\eta J^{1/2+\eta}.
+\end{equation}
+The factor in \eqref{lf:joint-block} apart from $g_0^{-1/2}$ and
+the small power is at most
+\[
+ \frac{c^3\sqrt H K^{5/2}}P
+ +\frac{c^{5/2}H^2K^{3/2}}{P^{3/2}}
+ +\frac{c^2\sqrt{HK}}{\sqrt P}.
+\]
+Summing over dyadic $H,K$ using the decay in \eqref{lf:lengths}
+replaces $H,K$ in these bounds by $cP/A,cP/B$, respectively,
+even when either length is below one. The three terms become
+\[
+ c^6P^2\left(\frac1{A^{1/2}B^{5/2}}+
+                   \frac1{A^2B^{3/2}}\right)
+ +\frac{c^3P^{1/2}}{\sqrt{AB}}
+ \ll c^7P^2Y^{-17/12}+c^3P^{1/2}Y^{-5/12}.
+\]
+Summing $g$ by \eqref{lf:g-sum} gives
+\begin{equation}\label{lf:small-g}
+ (cYP)^\eta J^{1/2}
+       [c^7P^2Y^{-17/12}+c^3P^{1/2}Y^{-5/12}]
+\end{equation}
+for $g_0\le J$.
+
+\subsubsection{Residues from principal characters}\label{sec:principal-residues}
+
+Fix $\xi$ and $\psi$. At $p>3$, the relation
+$\overline\chi^{\,3}\xi=1$ implies that the conductor of $\chi$ is
+at most $p$; cubing is an automorphism on the wild $p$-part.
+The imprimitive Gauss sum formula then forces $v_p(q)\le1$.
+At $2,3$ the conductor exponents are bounded in terms of $c_0$.
+Let $\omega$ denote the primitive character inducing the character in $r$.
+Outside primes dividing $c$, the primitive character inducing
+$\omega^3$ is the quadratic character associated with $k$.
+Consequently a fixed $\omega$ determines the squarefree part of $k$
+outside $c$. The remaining possibilities divide $\rad(c)$.
+Also the conductor of $\omega$ is $O(c\rad(k))\ll cK$.
+
+Define the multiplicative weight $f$ by
+\begin{equation}\label{lf:denominator-weight}
+ f(p^{3a})=p^{-2a},\qquad
+ f(p^{3a+1})=p^{-2a-1},\qquad
+ f(p^{3a+2})=p^{-2a-3/2}.
+\end{equation}
+The factor $|\tau(\chi)|/(\phi(q)g_0)$ is bounded by
+$(cK)^\eta f(k)$ after summing over the alternatives, whose number
+satisfies a divisor bound.
+At $p\mid c_1$, the corresponding exponents are
+$2a+1/2,2a+1,2a+2$, all at least the denominator exponents in
+\eqref{lf:denominator-weight}. Fixed factors at 2 and 3 are harmless.
+Rankin's bound gives $\sum_{k\asymp K}f(k)\ll_\eta K^\eta$.
+
+To sum the weights over the triples $(k,g,\chi)$ inducing a fixed
+$\omega$, write $k=t l^2$ with
+$t$ squarefree.
+For every $\eta>0$, the local sums are
+\[
+ \sum_{a\ge0}f(p^{2a})p^{a(1/2-\eta)}
+ =\frac{1+p^{-1-\eta}+p^{-2-2\eta}}{1-p^{-5/2-3\eta}},
+\]
+and
+\[
+ \sum_{a\ge0}f(p^{2a+1})p^{a(1/2-\eta)}
+ =\frac{p^{-1}(1+p^{-1/2-\eta}+p^{-3/2-2\eta})}
+        {1-p^{-5/2-3\eta}}.
+\]
+The product of the first factors converges, while the second factors
+over $p\mid t$ contribute $O_\eta(t^{-1+\eta})$. Hence
+\begin{equation}\label{lf:square-fiber-series}
+ \sum_{l\ge1}f(tl^2)l^{1/2-\eta}\ll_\eta t^{-1+\eta}.
+\end{equation}
+Restricting $l\asymp\sqrt{K/t}$ in
+\eqref{lf:square-fiber-series} gives
+\[
+ \sum_{l\asymp\sqrt{K/t}}f(tl^2)
+ \ll_\eta (K/t)^{-1/4+\eta}t^{-1+\eta}
+ \ll_\eta K^{-1/4+2\eta},
+\]
+since $t\le2K$. The squarefree parts at primes dividing $c$ and the
+imprimitive moduli have divisor multiplicity, so
+\begin{equation}\label{lf:fiber}
+ \sum_{\substack{k,g,\chi\mapsto\omega\\k\asymp K}}
+       \frac{|\tau(\chi)|}{\phi(q)g_0}
+       \ll_\eta(cK)^\eta K^{-1/4}.
+\end{equation}
+The primitive character $\omega$ need not vanish at every prime
+dividing $ck$. We therefore retain $(r,ck)=1$ in the polynomial
+\[
+ D_{k,\chi}(s)=\sum_{\substack{r\asymp P\\(r,ck)=1}}
+                 a_r\omega(r)r^{-s}.
+\]
+M\"obius inversion gives
+\[
+ \mathbf1_{(r,ck)=1}
+   =\sum_{\substack{z\mid\rad(ck)\\z\mid r}}\mu(z).
+\]
+Apply Cauchy's inequality to this divisor sum, with the factor
+$\tau(ck)\ll_\eta(cK)^\eta$.
+For fixed $z$, writing $r=zn$ produces a common Dirichlet polynomial
+of length $P/z$ with squared coefficient norm
+\[
+ \sum_{n\asymp P/z}\frac{|a_{zn}|^2}{zn}
+ \ll_\eta P^\eta/z.
+\]
+The factor $\omega(z)z^{-it}$ has absolute value at most one and
+can be included in the coefficient outside that polynomial.
+The large sieve \eqref{lf:ordinary-LS}, summed over conductors
+$\ll cK$, therefore contributes
+\[
+ \ll_\eta(cKP)^\eta\frac{c^2K^2+P/z}{z}.
+\]
+Applying \eqref{lf:fiber} before the large sieve and summing over
+$z\ll cK$, with $\sum z^{-1}\ll\log(2cK)$ and $\sum z^{-2}\ll1$, gives
+\[
+ \sum_{k,g,\chi}\frac{|\tau(\chi)|}{\phi(q)g_0}
+       |D_{k,\chi}(1/2+it)|^2
+ \ll_\eta(cKP)^\eta K^{-1/4}(c^2K^2+P).
+\]
+Cauchy's inequality and the total weight $O((cK)^\eta)$ give
+\[
+ \begin{aligned}
+ \left|\sum_{k,g,\chi}
+       \frac{\tau(\chi)}{\phi(q)g_0}D_{k,\chi}(1/2+it)\right|^2
+ &\le\left(\sum_{k,g,\chi}\frac{|\tau(\chi)|}{\phi(q)g_0}\right)\\
+ &\quad\times\left(\sum_{k,g,\chi}\frac{|\tau(\chi)|}{\phi(q)g_0}
+                   |D_{k,\chi}(1/2+it)|^2\right).
+ \end{aligned}
+\]
+Thus
+\begin{equation}\label{lf:pole-polynomial}
+ \left|\sum_{k,g,\chi}
+       \frac{\tau(\chi)}{\phi(q)g_0}
+       D_{k,\chi}(1/2+it)\right|
+       \ll_\eta(cKP)^\eta K^{-1/8}(c^2K^2+P)^{1/2}.
+\end{equation}
+The same argument bounds sums with additional bounded coefficients
+depending on $k,g,\chi$.
+
+At $s_1=1$, the residue is an integral over a variable of length
+$H/(g_0e)$. Its cubic phase has no stationary point on the dyadic
+support. Repeated integration therefore gives arbitrary decay in
+$H^3/(cPK^2)$, including after any fixed number of rescaled
+$r$ derivatives. Also
+\[
+ \mathop{\rm Res}_{s=1}L(s,\rho_\chi)
+ =\prod_{p\mid\ell}(1-p^{-1})\le1.
+\]
+The residue's Mellin transform in $r$ is consequently bounded by
+\[
+ \ll_j \frac{H}{g_0e}P^{1/2}
+             \left(1+\frac{H^3}{cPK^2}\right)^{-j}(1+|t|)^{-j},
+ \qquad j\ge1.
+\]
+Thus \eqref{lf:pole-polynomial} applies with common arithmetic
+coefficients and bounded Mellin weights. The factor $g_0^{-1}$ in
+this bound is already included in $|\tau(\chi)|/(\phi(q)g_0)$
+in \eqref{lf:pole-polynomial}.
+Combining this decay with the Fourier decay in $h$ gives
+\begin{equation}\label{lf:effective-H}
+ \begin{aligned}
+ &\sum_{\substack{H\ge1/2\\H\ {\rm dyadic}}}H
+ \left(1+\frac{AH}{cP}\right)^{-j}
+ \left(1+\frac{H^3}{cPK^2}\right)^{-j}\\
+ &\qquad\ll_j\min\{cP/A,(cPK^2)^{1/3}\},\qquad j\ge2.
+ \end{aligned}
+\end{equation}
+After summing over the $c^2$ pairs $(\xi,\psi)$, the residue contribution
+is bounded, apart from $(cYPK)^\eta$, by
+\[
+ \frac{c^2}P\min\{cP/A,(cPK^2)^{1/3}\}
+ K^{-1/8}(cK+\sqrt P)
+ \ll \frac{c^{7/3}K^{13/24}}{P^{1/6}}
+       +\frac{c^4K^{7/8}}A.
+\]
+Both powers of $K$ are positive. Summing over dyadic $K$ using
+the decay in \eqref{lf:lengths} gives
+\begin{equation}\label{lf:pole-bound}
+ \ll_\eta(cYP)^\eta
+       [c^{23/8}P^{3/8}Y^{-13/48}
+          +c^{39/8}P^{7/8}Y^{-37/48}].
+\end{equation}
+The same decay applies when $cP/B<1$.
+
+\subsubsection{Powerful integers and the arithmetic constant}
+
+For every $p>3$,
+\begin{equation}\label{lf:row-identity}
+ \sum_{b\bmod p}\lambda_{a,b}(p^2)
+       =\chi_p(-3)(p\mathbf1_{p\mid a}-1).
+\end{equation}
+All counts below are over $\mathbb F_p$. Factoring
+$x^3+ax-y^3-ay=(x-y)(x^2+xy+y^2+a)$ gives
+\begin{align*}
+ \#\{(x,y):x^3+ax=y^3+ay\}
+ &=p+\#\{(x,y):x^2+xy+y^2=-a\}\\
+ &\quad-\#\{x:3x^2=-a\},\\
+ \#\{b:p\nmid\Delta(a,b)\}&=p-\#\{x:3x^2=-a\}.
+\end{align*}
+Character orthogonality and the local recurrence therefore give
+\begin{align*}
+ \sum_{b\bmod p}\lambda_{a,b}(p)^2
+ &=\#\{(x,y):x^3+ax=y^3+ay\}-p,\\
+ \sum_{b\bmod p}\lambda_{a,b}(p^2)
+ &=\#\{(x,y):x^2+xy+y^2=-a\}-p\\
+ &=\sum_{x\bmod p}\chi_p(-3x^2-4a)
+ =\chi_p(-3)(p\mathbf1_{p\mid a}-1).
+\end{align*}
+This proves \eqref{lf:row-identity}, including nodes and cusps.
+
+Write a powerful integer prime to $6$ as $s=m^2t$, where
+$m=\prod_{p^2\Vert s}p$ is squarefree, $(m,t)=1$, and every prime
+exponent of $t$ is at least three. Complete the $b$ variable first.
+Its period is $c_0\rad(s)$. By \eqref{lf:row-identity}, the Chinese
+remainder theorem and Hasse's bound, the complete mean in $b$ has
+absolute value at most
+$s^\eta\prod_{p\mid m}(\mathbf1_{p\mid a}+1/p)$.
+Expanding over divisors gives
+\[
+ \prod_{p\mid m}(\mathbf1_{p\mid a}+1/p)
+ =\sum_{z\mid m}\frac zm\mathbf1_{z\mid a},\qquad
+ \frac1A\sum_{|a|\ll A}\mathbf1_{z\mid a}\ll\frac1z+\frac1A.
+\]
+Consequently
+\begin{equation}\label{lf:row-average}
+ \frac1A\sum_{|a|\ll A}
+       \prod_{p\mid m}(\mathbf1_{p\mid a}+1/p)
+       \ll_\eta m^\eta(1/m+1/A).
+\end{equation}
+Choose $0<\delta<1/6$ and then $\eta>0$ sufficiently small.
+The restrictions on $m,t$ give the convergent Euler product
+\[
+ \sum_{m,t}\frac{(m^2t)^{\delta+\eta}}{m^2\sqrt t}
+ =\prod_{p>3}\left(1+p^{-2+2\delta+2\eta}
+           +\sum_{j\ge3}p^{-j(1/2-\delta-\eta)}\right)<\infty.
+\]
+Thus, after inserting the weight $s^{-1/2}$, the contribution
+of the first term in \eqref{lf:row-average} from $s>S$
+is $O(S^{-\delta})$.
+The second term in \eqref{lf:row-average} contributes
+$O_\eta(A^{-1}U^\eta)$, after decreasing the initial small
+exponents. Completing $b$ costs at most
+\[
+ B^{-1}\sum_{s\le U}^{\rm powerful}s^{-1/2+\eta}\rad(s)
+       \ll_\eta B^{-1}U^{1/2+\eta},
+\]
+because $\rad(s)\le\sqrt s$ and there are $O(\sqrt U)$ powerful
+integers at most $U$. Therefore the contribution from powerful
+$s$ with $S<s\le U$ is
+\begin{equation}\label{lf:powerful-tail}
+ \ll_{\eta,\delta}S^{-\delta}+A^{-1}U^\eta+B^{-1}U^{1/2+\eta},
+       \qquad\delta<1/6.
+\end{equation}
+For $s\le S$, completing the sums in both $a$ and $b$ has error
+\[
+ O_\eta\left(\frac{S^{1/2+\eta}}A+
+             \frac{S^{1/2+\eta}}B+\frac{S^{1+\eta}}{AB}\right)
+ =O_\eta(A^{-1}S^{1/2+\eta}),
+\]
+where $A\ll B$ and $S^{1/2}\le B$, as holds for our choice
+\eqref{lf:parameters}. The index supported on $2,3$ has a
+convergent geometric sum throughout.
+
+Quadratic twisting of $(a,b)$ and \eqref{lf:row-identity} give
+\[
+ \frac1{p^2}\sum_{a,b\bmod p}\lambda_{a,b}(p^j)=0
+ \quad\text{if $j$ is odd or $j=2$.}
+\]
+Hasse's bound therefore yields
+\[
+ \frac1{p^2}\sum_{a,b\bmod p}
+ \frac1{1-\lambda_{a,b}(p)p^{-1/2}
+             +\mathbf1_{p\nmid\Delta(a,b)}p^{-1}}
+ =1+O(p^{-2}).
+\]
+Each local factor is positive: its reciprocal is
+$1-\lambda(p)p^{-1/2}+p^{-1}>0$ at good reduction,
+$1\mp p^{-1}>0$ at a node, and $1$ at a cusp.
+The averaged Euler product, including the factors at $2,3$
+with $\kappa$, thus converges positively. Multiplication by
+$\int w>0$ gives $C_w>0$.
+
+\subsubsection{Summation, parameters, and uniformity in the twisting prime}
+
+First omit the twisting prime and use the cutoff $n\le U$.
+Write each index as $n=k_0sr$, where
+$k_0$ is supported on $2,3$, $s$ is powerful and prime to $6$, and
+$r$ is squarefree and prime to $6s$. For fixed $k_0,s$, the other
+local factors form a periodic weight with a divisor bound and period
+$c=c_0\rad(s)$. Normalize its supremum, apply the preceding estimates,
+and restore the factor $(k_0s)^{-1/2}$. The $k_0$ sums converge.
+For $s\le S$ and $P\le U/(k_0s)$, the necessary Rankin estimates are
+\begin{align}\label{lf:powerful-head-series}
+ \sum_{s\le S}\frac{\rad(s)^7}{s^{5/2}}&\ll_\eta S^{3/2+\eta},&
+ \sum_{s\le S}\frac{\rad(s)^3}{s}&\ll_\eta S^{1+\eta},\notag\\
+ \sum_{s\le S}\frac{\rad(s)^{23/8}}{s^{7/8}}&\ll_\eta S^{17/16+\eta},&
+ \sum_{s\le S}\frac{\rad(s)^{39/8}}{s^{11/8}}&\ll_\eta S^{25/16+\eta}.
+\end{align}
+All sums are over powerful integers. The first bound follows from
+\[
+ \sum_s\frac{\rad(s)^7}{s^{4+\eta}}
+ =\prod_{p>3}\left(1+\sum_{j\ge2}p^{7-j(4+\eta)}\right)<\infty
+\]
+by multiplying by $S^{3/2+\eta}$. The other three use the same
+calculation with denominator exponents $2+\eta$,
+$31/16+\eta$ and $47/16+\eta$, respectively.
+For $s>S$, use \eqref{lf:fallback} and
+\begin{equation}\label{lf:powerful-fallback-series}
+ \sum_{s>S}\frac{\rad(s)^{3/2}}{s^{3/2}}
+ +\sum_{s>S}\frac{\rad(s)^{1/2}}s\ll_\eta S^{-1/4+\eta},
+ \qquad \sum_{s\le U}\frac{\rad(s)^3}{s^2}\ll_\eta U^\eta.
+\end{equation}
+
+Equations \eqref{lf:large-g}, \eqref{lf:small-g},
+\eqref{lf:pole-bound}, and
+\eqref{lf:powerful-head-series}--\eqref{lf:powerful-fallback-series}
+bound the normalized $r>1$ contribution by $(YU)^\eta$ times
+\begin{align}\label{lf:total-error}
+ &Y^{-17/12}U^2J^{1/2}S^{3/2}
+ +Y^{-5/12}U^{1/2}J^{1/2}S\notag\\
+ &\quad+Y^{-2/3}UJ^{-1/2}+Y^{-7/6}U^{3/2}J^{-1/2}\notag\\
+ &\quad+Y^{-13/48}U^{3/8}S^{17/16}
+       +Y^{-37/48}U^{7/8}S^{25/16}\notag\\
+ &\quad+Y^{-2/3}US^{-1/4}+Y^{-1/3}U^{1/2}S^{-1/4}
+       +Y^{-7/6}U^{3/2}+Y^{-1/2}U^{1/2}.
+\end{align}
+The last term includes the $h=0$ axis. Choose
+\begin{equation}\label{lf:parameters}
+ U=Y^{2/3+1/1000},\qquad S=Y^{1/100},\qquad J=Y^{1/200}.
+\end{equation}
+The limiting terms in \eqref{lf:total-error} satisfy
+\[
+ Y^{-2/3}UJ^{-1/2}=Y^{-2/3}US^{-1/4}=Y^{-3/2000}.
+\]
+Every other term has a smaller exponent, so the normalized
+contribution with $r>1$ is $O(Y^{-3/2000+o(1)})$.
+The contribution in \eqref{lf:powerful-tail}, with $\delta=1/7$,
+has error $O(Y^{-1/700+o(1)})$. Taking the auxiliary exponents small
+gives a total error $O(Y^{-1/10000})$.
+
+Now insert the prime $d$ in Lemma~\ref{lf:main}. Since
+$\chi_d(n)=0$ when $d\mid n$, the preceding factorization has
+$(sr,d)=1$. The extra indicator of good reduction has period $d$.
+Thus $c=c_0d\rad(s)$, with $c/c_0$ squarefree and prime to $6$.
+The fixed character $\chi_d(r)$ has modulus dividing $c$ and is
+absorbed into the character permutation preceding
+\eqref{lf:conductor-fiber}. Thus it introduces no varying coefficient
+in the large sieve. Each term in \eqref{lf:total-error} gains at
+most $d^{7+\eta}$. In the powerful calculation, completing $b$
+costs at most $dU^{1/2+\eta}/B$, and completing both coordinates
+costs at most
+$dS^{1/2+\eta}/A+d^2S^{1+\eta}/(AB)$.
+The convergent tail is unchanged, and these errors are bounded by
+$O_w(d^{100}Y^{-1/10000})$ uniformly in $d$.
+
+At the prime $d$, only the coefficient of $d^0$ remains, with probability $1-1/d$
+of good reduction over the complete residue system. At every other prime the quadratic twist leaves
+the averaged local Euler factor unchanged, since the averages of the
+coefficients at odd prime power exponents vanish.
+Also $\chi_d(2)=\chi_d(3)=1$. This proves
+\eqref{lf:constant}, including its positivity.
+The good reduction indicator excludes singular integer models.
+In the untwisted case the singular models number $O(Y^{1/6})$;
+their removal costs $O(Y^{-2/3}U^{1/2+\eta})$ in the normalized mean,
+which is smaller than the stated error.
+
+For exponential smoothing, truncate at
+$n\le UY^{1/100000}$; the coefficient bound gives
+an exponentially small omitted tail. The error bounds in
+\eqref{lf:total-error} remain valid at this slightly longer length.
+Partial summation bounds the nonconstant terms. Let $a_d(n)$ denote
+the average of the coefficient over a complete residue system.
+The vanishing of the local means at odd exponents and at exponent two gives
+\[
+ \sum_n|a_d(n)|n^{\theta-1/2}\ll_{\theta,w}1,
+ \qquad 0<\theta<1/4,
+\]
+uniformly in the twisting prime. Hence
+\[
+ \sum_n\frac{|a_d(n)|}{\sqrt n}
+       |\mathrm{e}^{-2\pi n/U}-1|
+ \ll U^{-\theta}\sum_n|a_d(n)|n^{\theta-1/2}
+ \ll_{\theta,w}U^{-\theta}.
+\]
+This proves Lemma~\ref{lf:main}.
+
+
+
+
+
+\subsection{A second moment over quadratic twists}\label{sec:covariance}
+
+We average the short Dirichlet polynomials over twisting primes.
+The factor $\chi_d(\Delta(a,b))$ accounts for the change in root
+number when the squarefree part of $|\Delta(a,b)|/N_{E_{a,b}}$ is fixed.
+
+Let $A\asymp Y^{1/3}$, $B\asymp Y^{1/2}$, and fix a nonnegative
+smooth compactly supported weight $w(a/A,b/B)$. Let $\mathcal D$ be a set
+of primes $D<d\le2D$ with $d\equiv1\pmod{24}$.
+Write $K=|\mathcal D|$.
+The primitive quadratic character of conductor $d$ is denoted by
+$\chi_d$; in particular $\chi_d(2)=\chi_d(3)=1$.
+
+\begin{lemma}\label{cov:hybrid}
+Let $Y,M,D\ge2$ and $|a_n|,|b_d|\le1$, where the coefficients are
+independent of the model and $a_n$ is independent of $d$.
+For every $\eta>0$,
+\begin{align}\label{cov:estimate}
+ &\sum_{a,b}w(a/A,b/B)
+ \left|\sum_{d\in\mathcal D}b_d\chi_d(\Delta(a,b))
+ \sum_{n\le M}\frac{a_n\lambda^0_{a,b}(n)\chi_d(n)}{\sqrt n}\right|^2
+ \notag\\
+ &\quad\ll_{\eta,w}Y^{5/6}\left[K\log(2M)+(YDM)^\eta D^8\left(
+      MY^{-1/3}+M^2Y^{-2/3}+M^3Y^{-7/6}\right)\right].
+\end{align}
+\end{lemma}
+
+\begin{proof}
+Expand the square and fix $d_1,d_2$. Let
+$g=(d_1,d_2)$, $q=d_1d_2/g^2$, and $\ell=[d_1,d_2]$.
+Apart from $a_m\overline{a_n}$, of absolute value at most one,
+the factor to average over models is
+\begin{equation}\label{cov:local-product}
+ \chi_q(\Delta)\mathbf1_{(g,\Delta)=1}
+ \lambda^0(m)\lambda^0(n)\chi_{d_1}(m)\chi_{d_2}(n).
+\end{equation}
+For $p>3$ and a nonsquare $u\bmod p$, the permutation
+\[
+ (a,b)\mapsto(u^2a,u^3b),\qquad
+ \Delta\mapsto u^6\Delta,\qquad
+ \lambda(p^j)\mapsto(-1)^j\lambda(p^j)
+\]
+shows that all local means of odd total degree vanish.
+
+If $p\mid q$, one of $m,n$ is prime to $p$. Moreover,
+\begin{equation}\label{cov:discriminant-average}
+ \sum_{a,b\bmod p}\chi_p(4a^3+27b^2)
+ =\chi_p(27)\bigl((p-1)-(p-1)\bigr)=0,
+\end{equation}
+since the sum over $b$ is $(p-1)\chi_p(27)$ for $a=0$ and
+$-\chi_p(27)$ otherwise. Thus a nonzero complete average requires
+$q^2\mid mn$. Its local factor at $p\mid q$ is
+\[
+ O\left(\sum_{\substack{j\ge2\\j\ {\rm even}}}
+                  (j+1)p^{-j/2}\right)=O(p^{-1}).
+\]
+At $p\mid g$, both indices are prime to $p$, and the local factor
+is the probability of good reduction, at most one.
+
+For $p>3$, $p\nmid\ell$, the local factor is
+$1+p^{-1}+O(p^{-2})$ by \eqref{log:local-second}; the factors
+at 2 and 3 converge absolutely. Since $q=1$ or
+$q=d_1d_2$, the absolute value of the complete average for this pair is
+\begin{equation}\label{cov:complete-main}
+ \ll\frac1q\prod_{5\le p\le M}(1+p^{-1}+O(p^{-2}))
+ \ll\begin{cases}
+ \log(2M),&d_1=d_2,\\
+ \log(2M)/(d_1d_2),&d_1\ne d_2.
+ \end{cases}
+\end{equation}
+Consequently
+\begin{equation}\label{cov:twist-sum}
+ \sum_{d_1,d_2\in\mathcal D}\left|\text{complete average}\right|
+ \ll\left(K+\Bigl(\sum_{d\in\mathcal D}d^{-1}\Bigr)^2\right)
+       \log(2M)\ll K\log(2M).
+\end{equation}
+
+For the completion error, write $mn=k_0sr$, where $k_0$ is supported on 2 and 3,
+$s$ is powerful and prime to 6, and $r$ is squarefree and prime
+to $6s$. Move $(r,\ell)$ into the periodic factor. Fix all allocations
+of the prime powers in $k_0s(r,\ell)$ between $m,n$. The remaining
+local product is $\lambda(r/(r,\ell))$, with period coprime to
+\[
+ c=c_0[\ell,\rad(s)].
+\]
+The fixed local factors in \eqref{cov:local-product} have period $c$
+and a divisor bound. The remaining allocations with $m,n\le M$
+give coefficients in the squarefree variable with a divisor bound.
+Their factors $a_m\overline{a_n}\chi_{d_1}(m)\chi_{d_2}(n)$ are
+independent of $(a,b)$, as required by Lemma~\ref{raw:periodic}.
+
+For the remaining squarefree variable greater than one, that lemma
+and the sums over powerful integers in \eqref{raw:powerful-series} give error
+\begin{align}\label{cov:off-diagonal-error}
+ \ll (YM\ell)^\eta\bigl[
+ &\ell^{3/2}Y^{-2/3}M^2+\ell^{1/2}Y^{-1/3}M
+ +\ell Y^{-1/2}M\notag\\
+ &+\ell^3Y^{-7/6}M^3\bigr].
+\end{align}
+Moving $(r,\ell)$ contributes $(r,\ell)^{-1/2}$ and restricts
+the remaining variable to
+\[
+ \frac r{(r,\ell)}\le\frac{M^2}{k_0s(r,\ell)}.
+\]
+There are at most $\tau(\ell)\ll_\eta\ell^\eta$ choices.
+
+When the remaining squarefree variable is one, elementary completion
+of the smooth box for a bounded function of period $c$ has normalized
+error $O(c/A+c/B+c^2/(AB))$. The sums over powerful integers in the proof of
+Lemma~\ref{log:short-second}, with $c\ll\ell\rad(s)$, give
+\begin{equation}\label{cov:powerful-error}
+ \ll (YM\ell)^\eta
+ [\ell M/A+\ell M/B+\ell^2M^2/(AB)].
+\end{equation}
+
+Since $\ell\ll D^2$, the sum of
+\eqref{cov:off-diagonal-error} and \eqref{cov:powerful-error}
+is bounded by
+\[
+ (YDM)^\eta D^6
+ [MY^{-1/3}+M^2Y^{-2/3}+M^3Y^{-7/6}]
+\]
+for each pair of twists. Sum over $O(D^2)$ pairs and combine with
+\eqref{cov:complete-main}--\eqref{cov:twist-sum}. This proves
+\eqref{cov:estimate}.
+\end{proof}
+
+\subsubsection{Smoothing with varying conductor}
+Here $E$ is represented by its primitive short Weierstrass equation.
+For fixed $k$, the dual lengths are $N_Ed^2k/U\le V$.
+Truncate at $M=\max(2,VY^\xi)$, where
+$\xi>0$ is fixed; Hasse's bound makes the omitted exponential tail
+negligible. If $VY^\xi<1$, the whole sum is already exponentially
+small. In the remaining case Mellin inversion gives
+\begin{align}\label{cov:mellin-smoothing}
+ &\sum_d b_d\chi_d(\Delta_E)
+ \sum_{n\le M}\frac{\lambda_E(n)\chi_d(n)}{\sqrt n}
+             \mathrm{e}^{-2\pi nU/(N_Ed^2k)}\notag\\
+ &\quad=\frac1{2\pi i}\int_{(\sigma_0)}
+ \Gamma(s)\left(\frac{N_Ek}{2\pi U}\right)^s
+ \sum_d b_dd^{2s}\chi_d(\Delta_E)
+ \sum_{n\le M}\frac{\lambda_E(n)\chi_d(n)}{n^{1/2+s}}\,\mathrm{d}s.
+\end{align}
+Take $\sigma_0=1/\log(2Y_0)$, where $Y_0$ is the height parameter
+of the original integral equations, before passing to their
+primitive representatives. All parameters have polynomial size in $Y_0$,
+so the real powers in \eqref{cov:mellin-smoothing} are bounded.
+Also $|N_E^{it}|=1$, and
+\begin{equation}\label{eq:gamma-integral}
+ \int_{\mathbb R}|\Gamma(\sigma_0+it)|\,\mathrm{d}t
+ \ll 1+\int_0^1\frac{\mathrm{d}t}{\sqrt{\sigma_0^2+t^2}}
+ \ll\log(2/\sigma_0)\ll\log\log(3Y_0).
+\end{equation}
+Here Stirling's formula bounds the tails. Minkowski's inequality
+and Lemma~\ref{cov:hybrid}, with $a_n=n^{-\sigma_0-it}$, now give
+\begin{align}\label{cov:smoothed-bound}
+ &\sum_Ew_Y(E)\left|
+   \sum_{d\in\mathcal D}b_d\chi_d(\Delta_E)
+       S_{N_Ed^2k/U}(E^{(d)})\right|^2\notag\\
+ &\quad\ll_{\eta,w}Y^{5/6}(\log\log(3Y_0))^2
+ \biggl[K\log(2M)\notag\\
+ &\hspace{30mm}+(YDM)^\eta D^8
+ \left(MY^{-1/3}+M^2Y^{-2/3}+M^3Y^{-7/6}\right)\biggr].
+\end{align}
+The exponentially small truncation error is absorbed in this bound.
+The sum over $E$ is over primitive equations: after Mellin inversion,
+only the squared polynomial sum is enlarged to all integer models.
+
+\subsection{A count involving the discriminant and conductor}\label{sec:conductor-tail}
+
+The conductor divides the minimal discriminant
+\cite[Proposition~C.16.2]{Silverman}, hence also $|\Delta(a,b)|$,
+even if the equation is nonminimal.
+Let $R(a,b)$ be the squarefree part of the positive integer
+$|\Delta(a,b)|/N_{E_{a,b}}$.
+
+\begin{lemma}\label{tail:ratio}
+Let $A\asymp Y^{1/3}$ and $B\asymp Y^{1/2}$, with fixed comparison
+constants, and let $Y\ge2$, $T\ge1$. Then
+\begin{equation}\label{tail:ratio-bound}
+\begin{aligned}
+ &\#\{(a,b)\in\mathbb Z^2:|a|\le A,\ |b|\le B,\
+       \Delta(a,b)\ne0,\ R(a,b)>T\}\\
+ &\qquad\ll \frac{Y^{5/6}}{T}(\log(2T))^3+Y^{2/3}(\log(2Y))^4.
+\end{aligned}
+\end{equation}
+No primitivity condition is required.
+\end{lemma}
+
+\begin{proof}
+Write $F(a,b)=4a^3+27b^2$ and first count pairs with
+$r^2\mid F(a,b)$ for some squarefree $r>T$, $(r,6)=1$.
+The pairs with $a=0$ contribute $O(B)$.
+
+For $a\ne0$, define
+$\rho(r^2;a)=\#\{b\bmod r^2:F(a,b)\equiv0\pmod{r^2}\}$.
+Hensel lifting and the Chinese remainder theorem give
+\[
+ \rho(p^2;a)\le
+ \begin{cases}2,&p\nmid a,\\p,&p\mid a,\end{cases}
+ \qquad
+ \rho(r^2;a)\le2^{\omega(r)}(a,r).
+\]
+Since
+\[
+ \sum_{0<|a|\le A}(a,r)
+ =2\sum_{g\mid r}\varphi(g)\lfloor A/g\rfloor
+ \le2A\tau(r),
+\]
+the number of pairs for a fixed $r$ is
+\[
+ \ll (1+B/r^2)\sum_{0<|a|\le A}\rho(r^2;a)
+ \ll A4^{\omega(r)}(1+B/r^2).
+\]
+Thus, for $1\le T<Z$, comparison with the fourfold divisor
+function $\tau_4$ gives
+\begin{align}\label{tail:small-divisor}
+ &\sum_{\substack{T<r\le Z\\r\ {\rm squarefree}\\(r,6)=1}}
+ \#\{(a,b):0<|a|\le A,\ |b|\le B,\ r^2\mid F(a,b)\}\notag\\
+ &\qquad\ll AB\sum_{r>T}\frac{\tau_4(r)}{r^2}
+            +A\sum_{r\le Z}\tau_4(r)\notag\\
+ &\qquad\ll \frac{AB}{T}(\log(2T))^3+AZ(\log(2Z))^3.
+\end{align}
+For $T\ge Z$ the sum is empty.
+
+To count the pairs with $r>Z$ and $F(a,b)\ne0$, write uniquely
+\[
+ F(a,b)=\ell q^2,\qquad q>0,\qquad \ell\text{ signed squarefree}.
+\]
+Then $r>Z$ and $r^2\mid F(a,b)$ imply
+$q>Z$ and $0<|\ell|\ll Y/Z^2$. For fixed $a\ne0$ and $\ell$,
+\begin{equation}\label{tail:norm-equation}
+ (27b)^2-3\ell(3q)^2=-108a^3.
+\end{equation}
+If $\ell=3$, factor $(27b-9q)(27b+9q)=-108a^3$.
+Otherwise, in $K=\mathbb Q(\sqrt{3\ell})$, let
+\[
+ \alpha=27b+3q\sqrt{3\ell}\in\mathcal O_K,
+ \qquad N_{K/\mathbb Q}(\alpha)=-108a^3.
+\]
+The possible principal ideals satisfy
+\[
+ \#\{\mathfrak a\subset\mathcal O_K:
+          N\mathfrak a=108|a|^3\}
+ \le\prod_{p^j\parallel108|a|^3}(j+1)
+ =\tau(108|a|^3).
+\]
+An imaginary quadratic field has at most six generators for each
+principal ideal. In a real quadratic field,
+\[
+ |\ell|q^2\ll Y,\quad |N(\alpha)|\ge1
+ \quad\Longrightarrow\quad
+ Y^{-1/2}\ll|\alpha^{(i)}|\ll Y^{1/2}\quad(i=1,2).
+\]
+Generators differ by $\pm\varepsilon_K^j$, where
+$\varepsilon_K\ge(1+\sqrt5)/2$. Hence the number in this box is
+\[
+ \ll 1+\frac{\log(2Y)}{\log\varepsilon_K}\ll\log(2Y).
+\]
+In all cases the number of $(b,q)$ is
+$O(\tau(108|a|^3)\log(2Y))$, uniformly in $\ell$.
+Using $\tau(108|a|^3)\ll\tau_4(|a|)$, we obtain
+\begin{align}\label{tail:large-divisor}
+ &\#\{(a,b):0<|a|\le A,\ |b|\le B,\ F(a,b)\ne0,
+                    \ \exists r>Z,\ r^2\mid F(a,b)\}\notag\\
+ &\qquad\ll \frac{Y}{Z^2}\log(2Y)
+       \sum_{0<|a|\le A}\tau_4(|a|)
+ \ll A(Y/Z^2)(\log(2Y))^4.
+\end{align}
+Taking $Z=Y^{1/3}$ in
+\eqref{tail:small-divisor}--\eqref{tail:large-divisor}, and adding
+the $O(B)$ pairs with $a=0$, gives
+\begin{equation}\label{tail:square-divisor}
+\begin{aligned}
+ &\#\{(a,b):\Delta(a,b)\ne0,\
+       \exists r>T,\ r\ {\rm squarefree},\
+       (r,6)=1,\ r^2\mid F(a,b)\}\\
+ &\qquad\ll \frac{Y^{5/6}}{T}(\log(2T))^3
+              +Y^{2/3}(\log(2Y))^4.
+\end{aligned}
+\end{equation}
+
+To apply \eqref{tail:square-divisor} to $R(a,b)$, recall that at
+$p>3$ the conductor exponents for good, multiplicative and
+additive reduction are $0,1,2$, respectively
+\cite[Appendix~C, \S16, p.~450]{Silverman}. Write $\Delta_{\min}$
+for the minimal discriminant. Then $p\mid R(a,b)$ excludes good
+reduction and implies
+\[
+ v_p(\Delta_{\min})\in
+ \begin{cases}
+ \{2,4,6,\ldots\},&\text{multiplicative reduction},\\
+ \{3,5,7,\ldots\},&\text{additive reduction}.
+ \end{cases}
+\]
+Replacing a minimal integral equation by another integral equation
+for the same curve increases the discriminant valuation by a
+nonnegative multiple of twelve
+\cite[Table~III.3.1]{Silverman}, so
+\[
+ p\mid R(a,b),\ p>3\quad\Longrightarrow\quad p^2\mid F(a,b).
+\]
+Consequently
+\[
+ \left(\frac{R(a,b)}{(R(a,b),6)}\right)^2\mid F(a,b),
+ \qquad \frac{R(a,b)}{(R(a,b),6)}\ge\frac{R(a,b)}6.
+\]
+Apply \eqref{tail:square-divisor} with $T/6$; bounded $T$ is trivial.
+\end{proof}
+
+\subsection{Completion of the lower bound}\label{sec:lower-bridge}
+
+\begin{proof}[Proof of the lower bound in Theorem~\ref{thm:first-moment}]
+Fix a nonnegative smooth weight $w$, of positive integral,
+supported in a compact rectangle in the positive quadrant, and write
+$w_Y(a,b)=w(a/Y^{1/3},b/Y^{1/2})$.
+Let $\delta=\min(\varepsilon/10,1/100)$ and choose
+\begin{equation}\label{bridge:parameters}
+ \sigma=1/1000,\qquad U=Y^{2/3+\sigma},\qquad
+ D=(\log Y)^{1+\delta}.
+\end{equation}
+Let $\mathcal P_D$ be the primes $D<d\le2D$ with
+$d\equiv1\pmod{24}$, and let $K=|\mathcal P_D|$.
+The prime number theorem gives $K\asymp D/\log D$.
+Lemma~\ref{lf:main} gives
+\begin{equation}\label{bridge:unsigned}
+ \sum_{a,b}w_Y(a,b)
+ \sum_{\substack{d\in\mathcal P_D\\(d,\Delta(a,b))=1}}
+ \sum_{n\ge1}\frac{\lambda^0_{a,b}(n)\chi_d(n)}{\sqrt n}\mathrm{e}^{-2\pi n/U}\gg Y^{5/6}K.
+\end{equation}
+Here $D^{-1}+D^{100}Y^{-1/10000}=o(1)$, so the error in
+Lemma~\ref{lf:main} is smaller than its positive main term.
+
+For $\kappa(a,b)=1$, write uniquely
+\begin{equation}\label{bridge:raw-scale}
+ (a,b)=(v^4a_0,v^6b_0),\qquad (v,6)=1,
+ \qquad E=E_{a_0,b_0},\qquad Y_v=Y/v^{12}.
+\end{equation}
+Here $(a_0,b_0)$ gives the primitive representative of $E$.
+The weight becomes $w_{Y_v}(E)$ and $N_E\ll_wY_v$.
+For $(d,\Delta(a,b))=1$, twisting gives
+\begin{equation}\label{bridge:twist-identities}
+ \lambda_{E^{(d)}}(n)=\lambda_E(n)\chi_d(n),\qquad
+ N_{E^{(d)}}=N_Ed^2,\qquad
+ \epsilon_{E^{(d)}}=\epsilon_E\chi_d(-N_E).
+\end{equation}
+Indeed, the twisted equation has
+\[
+ \Delta_{E^{(d)}}=d^6\Delta_E,\qquad
+ c_4(E^{(d)})=d^2c_4(E).
+\]
+It is primitive, with additive reduction at $d$ and unchanged
+reduction type at $p>3$, $p\ne d$. At 2 and 3 the curves are
+locally isomorphic, since $d\equiv1\pmod{24}$ is a local square.
+Thus the conductor exponents satisfy
+\[
+ v_p(N_{E^{(d)}})=\begin{cases}2,&p=d,\\v_p(N_E),&p\ne d,\end{cases}
+\]
+by \cite[Remark~VII.1.1, Proposition~VII.5.1, and Appendix~C, \S16]{Silverman}.
+The root number identity is \cite[equation~(1.1)]{HeathBrownRank}.
+Define
+\begin{equation}\label{bridge:formal-positive}
+ L^0_{a,b;d}(1/2):=P_{E^{(d)},v}(1/2)L(1/2,E^{(d)})\ge0,
+\end{equation}
+and set this value to zero when $\kappa(a,b)=0$.
+For the pairs with $\kappa(a,b)=1$, applying \eqref{eq:deleted-AFE}
+after twisting gives
+\begin{align}\label{bridge:afe}
+ L^0_{a,b;d}(1/2)
+ ={}&\sum_{n\ge1}\frac{\lambda^0_{a,b}(n)\chi_d(n)}{\sqrt n}
+                   \mathrm{e}^{-2\pi n/U}\notag\\
+ &+\epsilon_E\chi_d(-N_E)
+ \sum_{k\mid\rad(v)^2}\frac{\rho_{E,v}(k)\chi_d(k)}{\sqrt k}
+ S_{N_Ed^2k/U}(E^{(d)}).
+\end{align}
+
+We show that the total dual contribution in \eqref{bridge:afe}
+is $o(Y^{5/6}K)$. By \eqref{eq:rho-bound},
+\begin{equation}\label{bridge:rho}
+ \sum_{k\mid\rad(v)^2}\sup_E\frac{|\rho_{E,v}(k)|}{\sqrt k}
+ \le F(v).
+\end{equation}
+The dual lengths and cutoffs are
+\[
+ N_Ed^2k/U\le V_v:=C_wY^{1/3-\sigma}D^2v^{-10},
+ \qquad M_v=\max(2,V_vY^{\sigma/4}).
+\]
+The range $V_vY^{\sigma/4}<1$ is exponentially small. In the remaining
+range,
+\[
+ M_v\le2V_vY^{\sigma/4},\qquad
+ Y_v\gg_wY^{3/5+9\sigma/10}D^{-12/5}\longrightarrow\infty.
+\]
+At height $Y_v$, the three terms inside parentheses in
+\eqref{cov:estimate} satisfy
+\begin{align}\label{bridge:covariance-ratios}
+ M_vY_v^{-1/3}&\ll Y^{-3\sigma/4}D^2v^{-6},\notag\\
+ M_v^2Y_v^{-2/3}&\ll Y^{-3\sigma/2}D^4v^{-12},\\
+ M_v^3Y_v^{-7/6}&\ll
+ Y^{-1/6-9\sigma/4}D^6v^{-16}.\notag
+\end{align}
+For $0<\eta<\sigma/8$, their total contribution to
+\eqref{cov:estimate} is
+\[
+ \ll Y^{2\eta-3\sigma/4}D^{14}\ll Y^{-\sigma/3}.
+\]
+Equations \eqref{cov:smoothed-bound} and
+\eqref{log:short-second-bound}, with the gamma bound
+\eqref{eq:gamma-integral}, therefore give
+\begin{align}\label{bridge:dual-second-moments}
+ &\sum_Ew_{Y_v}(E)\left|
+    \sum_{d\in\mathcal P_D}b_d\chi_d(\Delta_E)
+       S_{N_Ed^2k/U}(E^{(d)})\right|^2
+     \ll_wY_v^{5/6}K(\log Y)(\log\log Y)^2,\notag\\
+ &\sum_{\substack{E\\d\nmid\Delta_E}}w_{Y_v}(E)
+       |S_{N_Ed^2k/U}(E^{(d)})|^2
+     \ll_wY_v^{5/6}(\log Y)(\log\log Y)^2.
+\end{align}
+These estimates are uniform for $|b_d|\le1$, $d\in\mathcal P_D$
+and $k\mid\rad(v)^2$.
+
+Let $W=(\log Y)^{11/18+\delta/2}$ and first take $v\le W$.
+The squarefree part $R(E)$ of $|\Delta_E|/N_E$ satisfies
+\begin{equation}\label{bridge:root-correction}
+ \chi_d(-N_E)=\chi_d(\Delta_E)\chi_d(R(E)),
+\end{equation}
+because $\Delta_E<0$ on the support.
+For $R(E)=r\le D$, absorb $\chi_d(kr)$ and $(d,v)=1$
+into the coefficients $b_d$ in \eqref{bridge:dual-second-moments}.
+Let
+\[
+ F_{v,r}=\sum_{\substack{E\ {\rm primitive}\\R(E)=r}}w_{Y_v}(E).
+\]
+Let $m=r/(r,6)$. Since $m^2\mid4a_0^3+27b_0^2$ and $m\ge r/6$,
+the congruence count in Lemma~\ref{tail:ratio} gives
+\begin{align}\label{bridge:individual-squareclass}
+ F_{v,r}
+ &\ll_w(1+Y_v^{1/2}/m^2)
+       2^{\omega(m)}\sum_{1\le a_0\le C_wY_v^{1/3}}(a_0,m)\notag\\
+ &\ll_w4^{\omega(r)}
+       \left(Y_v^{5/6}r^{-2}+Y_v^{1/3}\right).
+\end{align}
+Thus
+\[
+ \sum_{r\le D}F_{v,r}^{1/2}
+ \ll_wY_v^{5/12}\sum_{r\le D}\frac{\tau(r)}r
+       +Y_v^{1/6}\sum_{r\le D}\tau(r)
+ \ll_wY_v^{5/12}(\log(2D))^2+Y_v^{1/6}D\log(2D).
+\]
+For fixed $v,k$, Cauchy's inequality and the first bound in
+\eqref{bridge:dual-second-moments} bound the contribution from
+$R(E)\le D$ by
+\begin{align*}
+ &\ll_w\bigl(Y_v^{5/6}K\log Y\bigr)^{1/2}\log\log Y
+             \sum_{r\le D}F_{v,r}^{1/2}\\
+ &\ll_wY_v^{5/6}(K\log Y)^{1/2}\log\log Y
+       \left((\log(2D))^2+Y_v^{-1/4}D\log(2D)\right).
+\end{align*}
+For $R(E)>D$, use \eqref{tail:ratio-bound} with $T=D$ and the second bound in
+\eqref{bridge:dual-second-moments}. After summing over $d$,
+\begin{align*}
+ &\ll_wK\left(\frac{Y_v^{5/6}}D(\log(2D))^3
+                      +Y_v^{2/3}(\log Y)^4\right)^{1/2}
+           (Y_v^{5/6}\log Y)^{1/2}\log\log Y\\
+ &\ll_wY_v^{5/6}K (\log Y)^{1/2}\log\log Y
+       \left(D^{-1/2}(\log(2D))^{3/2}+Y_v^{-1/12}(\log Y)^2\right).
+\end{align*}
+Sum the coefficient majorants using \eqref{bridge:rho}.
+The two error terms are summable because
+\[
+ Y_v^{5/6}Y_v^{-1/4}=Y^{7/12}v^{-7},\qquad
+ Y_v^{5/6}Y_v^{-1/12}=Y^{3/4}v^{-9},\qquad
+ \sum_v\frac{F(v)}{v^j}<\infty\quad(j=7,9).
+\]
+Summing over $v\le W$ gives
+\begin{align}\label{bridge:small-v-dual}
+ \ll_w Y^{5/6}K\biggl[
+ &\left(\frac{\log Y}{K}\right)^{1/2}\log\log Y
+       \left((\log(2D))^2+Y^{-1/4}D\log(2D)\right)\notag\\
+ &+\left(\frac{\log Y}{D}\right)^{1/2}(\log(2D))^{3/2}\log\log Y
+ +Y^{-1/12}(\log Y)^{5/2}\log\log Y\biggr]
+ =o(Y^{5/6}K).
+\end{align}
+The first two relative errors are
+$O_\delta((\log Y)^{-\delta/2}(\log\log Y)^{7/2})$.
+For $v>W$, the second bound in \eqref{bridge:dual-second-moments} and
+\eqref{eq:deletion-average} give
+\begin{align}\label{bridge:large-v-dual}
+ &\ll_wY^{5/6}K (\log Y)^{1/2}\log\log Y
+ \sum_{v>W}F(v)v^{-10}\notag\\
+ &\ll_wY^{5/6}K (\log Y)^{1/2}\log\log Y\,W^{-9}
+ =o(Y^{5/6}K).
+\end{align}
+Combining
+\eqref{bridge:unsigned}, \eqref{bridge:afe},
+\eqref{bridge:small-v-dual} and \eqref{bridge:large-v-dual} gives
+\begin{equation}\label{bridge:raw-lower}
+ \sum_{a,b}w_Y(a,b)
+ \sum_{\substack{d\in\mathcal P_D\\(d,\Delta(a,b))=1}}
+       L^0_{a,b;d}(1/2)\gg_wY^{5/6}K.
+\end{equation}
+
+To pass from \eqref{bridge:raw-lower} to a sum over distinct curves,
+we bound the total weight with which each curve is counted.
+Let $X=C_0YD^6$, where $C_0$ is a sufficiently large fixed
+constant depending on the support of $w$.
+For $G=E^{(d)}$ arising from $(a,b)=(v^4a_0,v^6b_0)$,
+\[
+ a_G=d^2a_0>0,\qquad b_G=d^3b_0,\qquad
+ h(G)=d^6h(E)\le X/v^{12}.
+\]
+For a fixed $G$, the squares of its possible twisting primes all
+divide $a_G$, so
+\begin{equation}\label{bridge:twist-multiplicity}
+ \#\{\text{such }d\in\mathcal P_D\}
+ \le\frac{\log a_G}{2\log D}\ll_w\frac{\log Y}{\log D}.
+\end{equation}
+Each such $d$ determines $(a_0,b_0)=(a_G/d^2,b_G/d^3)$.
+
+For each fixed $v$, we bound the sum of central values over these curves using
+\eqref{eq:first-moment-upper}, which is deduced from
+Lemmas~\ref{lf:main} and~\ref{log:short-second} in
+Section~\ref{sec:upper-bound}.
+By \eqref{bridge:rho}, \eqref{eq:deletion-average} and
+\eqref{bridge:twist-multiplicity}, the central contribution
+of $v>W$ is
+\begin{align}\label{bridge:large-v-central}
+ &\ll_w\frac{\log Y}{\log D}\sum_{v>W}F(v)
+          \sum_{h(G)\le X/v^{12}}L(1/2,G)\notag\\
+ &\ll_w\frac{X^{5/6}(\log Y)^{3/2}\log\log Y}{\log D}\,W^{-9}
+ \ll_wY^{5/6}K D^4(\log Y)^{3/2}\log\log Y\,W^{-9}
+ =o(Y^{5/6}K).
+\end{align}
+Here $D^4(\log Y)^{3/2}W^{-9}=(\log Y)^{-\delta/2}$.
+For bounded heights the upper estimate is understood with
+$\log(3H)$ in place of $\log H$; this only changes its constant.
+By positivity, the contribution with $v\le W$ still satisfies
+\eqref{bridge:raw-lower}.
+
+For a fixed curve $G$, the total weight of its representations
+with $v\le W$ is at most
+\[
+ \ll_w\frac{\log Y}{\log D}\sum_{v\le W}F(v)
+ \ll_w\frac{W(\log Y)}{\log D},
+\]
+by \eqref{bridge:twist-multiplicity} and \eqref{eq:deletion-average}.
+Hence
+\begin{equation}\label{bridge:primitive-transfer}
+ \sum_{h(G)\le X}L(1/2,G)
+ \gg_w \frac{Y^{5/6}K\log D}{W(\log Y)}
+ \asymp_w\frac{X^{5/6}}{D^4W(\log Y)}.
+\end{equation}
+Finally,
+\[
+ D^4W(\log Y)=(\log Y)^{101/18+(9/2)\delta},\qquad
+ \log X=\log Y+6(1+\delta)\log\log Y+O_w(1)\asymp\log Y.
+\]
+Since $(9/2)\delta<\varepsilon$, \eqref{bridge:primitive-transfer}
+gives the lower bound in \eqref{eq:first-moment-bounds}.
+Since $Y\mapsto C_0Y(\log Y)^{6(1+\delta)}$ is continuous
+and increasing for large $Y$, the bound holds for every
+sufficiently large $X$.
+\end{proof}
+
+\section{The upper bound}\label{sec:upper-bound}
+\label{sec:upper-completion}
+
+\begin{proof}[Proof of the upper bound in Theorem~\ref{thm:first-moment}]
+We prove
+\begin{equation}\label{eq:first-moment-upper}
+ \sum_{E\in\cE(X)}L(1/2,E)
+ \ll X^{5/6}(\log X)^{1/2}\log\log(3X).
+\end{equation}
+Choose the nonnegative smooth weight $w\ge1$ on $[-1,1]^2$
+and take
+\[
+ \sigma=\frac1{1000},
+ \qquad U=X^{2/3+\sigma}.
+\]
+The untwisted case of Lemma~\ref{lf:main} gives
+\begin{equation}\label{log:upper-unsigned}
+ \left|\sum_{\Delta(a,b)\ne0}w_X(a,b)S_U^0(a,b)\right|
+ \ll_w X^{5/6}.
+\end{equation}
+It remains to bound the dual term in \eqref{eq:deleted-AFE}.
+For fixed $v$, let $Y_v=X/v^{12}$. For every
+$k\mid\rad(v)^2$, its length is at most
+$V_v=C_wX^{1/3-\sigma}v^{-10}$, by \eqref{eq:dual-length}.
+If $V_vX^{\sigma/4}<1$, the exponential kernel makes this contribution
+smaller than every fixed negative power of $X$.
+Otherwise, truncate at $M_v=\max(2,V_vX^{\sigma/4})$; by
+$|\lambda_E(n)|\le\tau(n)$, the omitted tail has the same property,
+uniformly in $E$ and $k$. Here $M_v\le2V_vX^{\sigma/4}$, and
+$Y_v\gg_wX^{3/5+9\sigma/10}$ tends to infinity.
+The three terms inside parentheses in \eqref{log:short-second-bound} are
+\begin{align*}
+ M_vY_v^{-1/3}&\ll X^{-3\sigma/4}v^{-6},\\
+ M_v^2Y_v^{-2/3}&\ll X^{-3\sigma/2}v^{-12},\\
+ M_v^3Y_v^{-7/6}&\ll X^{-1/6-9\sigma/4}v^{-16}.
+\end{align*}
+With $0<\eta<\sigma/8$ and $Y_vM_v\ll_wX^2$, the error in
+\eqref{log:short-second-bound} is
+\[
+ \ll_wX^{2\eta-3\sigma/4}=O_w(1),
+\]
+uniformly in $v$.
+
+Apply Mellin inversion as in \eqref{cov:mellin-smoothing}, with
+one polynomial and no twist, on $\Re s=1/\log X$.
+The real powers are bounded and $|N_E^{it}|=1$.
+Minkowski's inequality, \eqref{eq:gamma-integral}, and
+Lemma~\ref{log:short-second} with $a_n=n^{-1/\log X-it}$ give
+\begin{equation}\label{log:upper-dual-norm}
+ \left(\sum_Ew_{Y_v}(E)|S_{N_Ek/U}(E)|^2\right)^{1/2}
+ \ll_w Y_v^{5/12}(\log X)^{1/2}\log\log(3X).
+\end{equation}
+Here only the squared polynomial sum is enlarged to integer models.
+
+By Cauchy's inequality, \eqref{eq:rho-bound} and
+$\sum_Ew_{Y_v}(E)\ll_wY_v^{5/6}$, the dual contribution is
+\begin{align*}
+ &\le\sum_vF(v)\left(\sum_Ew_{Y_v}(E)\right)^{1/2}
+       \sup_{k\mid\rad(v)^2}
+       \left(\sum_Ew_{Y_v}(E)|S_{N_Ek/U}(E)|^2\right)^{1/2}\\
+ &\ll_wX^{5/6}(\log X)^{1/2}\log\log(3X)
+       \sum_{v\ge1}\frac{F(v)}{v^{10}}
+ \ll_wX^{5/6}(\log X)^{1/2}\log\log(3X).
+\end{align*}
+Combine this with \eqref{eq:positive-enlargement},
+\eqref{eq:deleted-AFE} and \eqref{log:upper-unsigned} to obtain
+\eqref{eq:first-moment-upper}.
+\end{proof}
+
+\section{Application to Tate--Shafarevich groups}\label{sec:applications}
+
+\begin{proof}[Proof of Corollary~\ref{cor:sha-average}]
+Theorem~\ref{thm:first-moment} and \eqref{eq:count-conductor} give
+\[
+ \frac1{|\cE(X)|}\sum_{E\in\cE(X)}L(1/2,E)=X^{o(1)}.
+\]
+This is \cite[Conjecture~6.3.2]{PPVW}, since their $L(E,1)$ is
+our $L(1/2,E)$. Under BSD, \cite[Theorem~6.4.2(c)]{PPVW}
+now gives \eqref{eq:sha-average}.
+\end{proof}
+
+
+
+
+\begingroup
+\renewcommand{\addcontentsline}[3]{}
+\section*{Declaration of AI use}
+The author selected the research problem and contributed to the
+development of the proof strategies. Codex was used,
+under the author's direction, to develop arguments,
+check calculations, and draft and revise the manuscript.
+The author is responsible for the final content.
+\endgroup
+
+\begin{thebibliography}{99}
+\bibitem{BaierZhao}
+S. Baier and L. Zhao, \emph{On the low-lying zeros of Hasse--Weil
+$L$-functions for elliptic curves}, Adv. Math. 219 (2008), no.~3, 952--985.
+\bibitem{BM}
+E. M. Baruch and Z. Mao, \emph{Central value of automorphic $L$-functions},
+Geom. Funct. Anal. 17 (2007), no.~2, 333--384.
+\bibitem{BhargavaShankar}
+M. Bhargava and A. Shankar, \emph{Ternary cubic forms having bounded
+invariants, and the existence of a positive proportion of elliptic
+curves having rank $0$}, Ann. of Math. (2) 181 (2015), no.~2, 587--621.
+\bibitem{BSD}
+B. J. Birch and H. P. F. Swinnerton-Dyer,
+\emph{Notes on elliptic curves. II}, J. Reine Angew. Math. 218 (1965),
+79--108.
+\bibitem{BCDT}
+C. Breuil, B. Conrad, F. Diamond and R. Taylor,
+\emph{On the modularity of elliptic curves over $\mathbb Q$:
+wild $3$-adic exercises}, J. Amer. Math. Soc. 14 (2001), no.~4, 843--939.
+\bibitem{Brumer}
+A. Brumer, \emph{The average rank of elliptic curves. I},
+Invent. Math. 109 (1992), 445--472.
+\bibitem{Chandee}
+V. Chandee, \emph{Explicit upper bounds for $L$-functions on the
+critical line}, Proc. Amer. Math. Soc. 137 (2009), no.~12, 4049--4063.
+\bibitem{CFKRS}
+J. B. Conrey, D. W. Farmer, J. P. Keating, M. O. Rubinstein and N. C. Snaith,
+\emph{Integral moments of $L$-functions}, Proc. London Math. Soc. (3)
+91 (2005), no.~1, 33--104.
+\bibitem{Gallagher}
+P. X. Gallagher, \emph{A large sieve density estimate near $\sigma=1$},
+Invent. Math. 11 (1970), 329--339.
+\bibitem{Harper}
+A. J. Harper, \emph{Sharp conditional bounds for moments of the
+Riemann zeta function}, arXiv:1305.4618 (2013).
+\bibitem{HeathBrownRank}
+D. R. Heath-Brown, \emph{The average analytic rank of elliptic curves},
+Duke Math. J. 122 (2004), no.~3, 591--623.
+\bibitem{Li}
+X. Li, \emph{Moments of quadratic twists of modular $L$-functions},
+Invent. Math. 237 (2024), no.~2, 697--733.
+\bibitem{Montgomery}
+H. L. Montgomery, \emph{Topics in Multiplicative Number Theory},
+Lecture Notes in Mathematics 227, Springer, 1971.
+\bibitem{OpenAILowCorank}
+OpenAI,
+\href{https://github.com/openai/math/blob/main/preprints/Exact-Birch-Swinnerton-Dyer-Formula-from-Low-Selmer-Corank-October-7-2026/exact-bsd-low-selmer-corank.pdf}{\emph{Exact Birch--Swinnerton-Dyer Formula from Low Selmer Corank}},
+OpenAI Math Release preprint, October~7, 2026.
+\bibitem{OpenAISha}
+OpenAI,
+\href{https://github.com/openai/math/blob/main/preprints/Finiteness-of-Tate-Shafarevich-groups-of-abelian-varieties-over-number-fields-December-19-2026/paper.pdf}{\emph{Finiteness of Tate--Shafarevich groups of abelian varieties
+over number fields}},
+OpenAI Math Release preprint, December~19, 2026.
+\bibitem{OpenAIBSD}
+OpenAI,
+\href{https://github.com/openai/math/blob/main/preprints/On-the-Birch-and-Swinnerton-Dyer-Conjecture-for-elliptic-curves-over-Q-December-19-2026/paper.pdf}{\emph{On the Birch and Swinnerton-Dyer Conjecture for elliptic curves
+over $\mathbb Q$}},
+OpenAI Math Release preprint, December~19, 2026.
+\bibitem{OpenAIRH}
+OpenAI,
+\href{https://github.com/openai/math/blob/main/preprints/The-Riemann-hypothesis-for-elliptic-curves-over-Q-and-their-symmetric-powers-December-19-2026/paper.pdf}{\emph{The Riemann hypothesis for elliptic curves over
+$\mathbb Q$ and their symmetric powers}},
+OpenAI Math Release preprint, December~19, 2026.
+\bibitem{PPVW}
+J. Park, B. Poonen, J. Voight and M. M. Wood,
+\emph{A heuristic for boundedness of ranks of elliptic curves},
+J. Eur. Math. Soc. 21 (2019), no.~9, 2859--2903.
+\bibitem{Shen}
+Q. Shen, \emph{The first moment of quadratic twists of modular $L$-functions},
+Acta Arith. 206 (2022), no.~4, 313--337.
+\bibitem{Silverman}
+J. H. Silverman, \emph{The Arithmetic of Elliptic Curves}, 2nd ed.,
+Graduate Texts in Mathematics 106, Springer, Dordrecht, 2009.
+\bibitem{Soundararajan}
+K. Soundararajan, \emph{Moments of the Riemann zeta function},
+Ann. of Math. (2) 170 (2009), no.~2, 981--993.
+\bibitem{YoungDensity}
+M. P. Young, \emph{Low-lying zeros of families of elliptic curves},
+J. Amer. Math. Soc. 19 (2006), no.~1, 205--250.
+\bibitem{Young}
+M. P. Young, \emph{On the non-vanishing of elliptic curve $L$-functions
+at the central point}, Proc. London Math. Soc. (3) 93 (2006), no.~1, 1--42.
+\bibitem{YoungMoments}
+M. P. Young, \emph{Moments of the critical values of families of
+elliptic curves, with applications}, Canad. J. Math. 62 (2010),
+no.~5, 1155--1181.
+\end{thebibliography}
+\end{document}

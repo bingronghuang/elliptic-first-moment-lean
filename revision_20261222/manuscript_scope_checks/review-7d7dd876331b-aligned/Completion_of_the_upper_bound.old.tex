@@ -1,0 +1,76 @@
+\subsection{Completion of the upper bound}
+\label{sec:upper-completion}
+We prove
+\begin{equation}\label{eq:first-moment-upper}
+ \sum_{E\in\cE(X)}L(1/2,E)
+ \ll X^{5/6}(\log X)^{1/2}\log\log(3X).
+\end{equation}
+Take
+\[
+ \sigma=\frac1{1000},\qquad \xi=\frac\sigma4,
+ \qquad U=X^{2/3+\sigma}.
+\]
+The untwisted case of Lemma~\ref{lf:main} gives
+\begin{equation}\label{log:upper-unsigned}
+ \left|\sum_{\Delta(a,b)\ne0}w_X(a,b)S_U^0(a,b)\right|
+ \ll_w X^{5/6}.
+\end{equation}
+It remains to bound the dual term in \eqref{eq:deleted-AFE}.
+For fixed $v$, let $Y_v=X/v^{12}$. For every
+$k\mid\rad(v)^2$, its length is at most
+$V_v=C_wX^{1/3-\sigma}v^{-10}$, by \eqref{eq:dual-length}.
+If $V_vX^\xi<1$, the exponential kernel makes this contribution
+smaller than every fixed negative power of $X$.
+Otherwise, truncate at $M_v=\max(2,V_vX^\xi)$; by
+$|\lambda_E(n)|\le\tau(n)$, the omitted tail has the same property,
+uniformly in $E$ and $k$. Here $M_v\le2V_vX^\xi$, and
+$Y_v\gg_wX^{1-(6/5)(1/3-\sigma+\xi)}$ tends to infinity.
+The three error ratios in \eqref{log:short-second-bound} are
+\begin{align*}
+ M_vY_v^{-1/3}&\ll X^{-\sigma+\xi}v^{-6},\\
+ M_v^2Y_v^{-2/3}&\ll X^{-2\sigma+2\xi}v^{-12},\\
+ M_v^3Y_v^{-7/6}&\ll X^{-1/6-3\sigma+3\xi}v^{-16}.
+\end{align*}
+Choose the fixed $\eta$ in that lemma sufficiently small compared
+with $\sigma$. Since $Y_vM_v\ll_w X^2$, its error term is then
+$O_w(1)$, uniformly in $v$.
+
+Apply Mellin inversion on $\Re s=1/\log X$:
+\[
+ S_{N_Ek/U}(E)
+ =\frac1{2\pi i}\int_{(1/\log X)}
+ \Gamma(s)\left(\frac{N_Ek}{2\pi U}\right)^s
+ \sum_{n\le M_v}\frac{\lambda_E(n)}{n^{1/2+s}}\,ds
+ +O(X^{-100}).
+\]
+All real powers in this integral are bounded. The factor
+$N_E^{it}$ has modulus one, and
+\begin{equation}\label{eq:gamma-integral}
+ \int_{\mathbb R}|\Gamma(1/\log X+it)|\,dt
+ \ll\log\log(3X).
+\end{equation}
+Minkowski's inequality, followed by
+\eqref{log:short-second-bound} with $a_n=n^{-1/\log X-it}$,
+therefore gives
+\begin{equation}\label{log:upper-dual-norm}
+ \left(\sum_Ew_{Y_v}(E)|S_{N_Ek/U}(E)|^2\right)^{1/2}
+ \ll_w Y_v^{5/12}(\log X)^{1/2}\log\log(3X).
+\end{equation}
+Only the squared polynomial sum is enlarged from primitive curves
+to all integer models, where the formal coefficients are available.
+The conductor itself is never assigned to an enlarged model.
+
+There are $O_w(Y_v^{5/6})$ primitive curves on this scale.
+Cauchy's inequality and the coefficient majorants in
+\eqref{eq:rho-bound} bound the sum of the dual terms by
+\[
+ \ll_w X^{5/6}(\log X)^{1/2}\log\log(3X)
+ \sum_{v\ge1}v^{-10}
+          \prod_{p\mid v}(1+2p^{-1/2}+p^{-1}).
+\]
+The last series converges, since its local factors are
+$1+O(p^{-10})$. Combining this with
+\eqref{eq:positive-enlargement}, \eqref{eq:deleted-AFE} and
+\eqref{log:upper-unsigned} proves
+\eqref{eq:first-moment-upper}.
+

@@ -1,0 +1,732 @@
+--- raw:section (certified)
++++ raw:section (latest)
+@@ -1,5 +1,8 @@
+ \subsection{The periodic coefficient estimate}\label{raw:section}
+-We use the coefficients of Section~\ref{sec:formal-coefficients}.
++Using the coefficients of Section~\ref{sec:formal-coefficients}, we
++bound the errors from Poisson summation in the mean of the long sum
++and the correlations of the short twisted sums.
++The dependence on $c$ allows extra twisting primes.
+ 
+ \begin{lemma}[Periodic coefficient estimate]\label{raw:periodic}
+ Let $c=c_0c_1$, where $c_0$ is the fixed period at 2 and 3,
+@@ -22,294 +25,457 @@
+ The implied constant also depends on the fixed divisor bound for $b_r$.
+ \end{lemma}
+ 
++We first bound the character moments and Mellin kernel, then the
++sums over nonzero Fourier frequencies. Poisson summation will give
++Lemma~\ref{raw:periodic} from these bounds.
++
++\begin{lemma}[Dirichlet character moments]\label{lem:raw-character-moments}
++Let $q,\ell\ge1$ satisfy $q\mid\ell$ and $\ell\le c_0q$.
++Fix a character $\xi$ modulo $\ell$, and define
++$\rho_\chi=\overline\chi^{\,3}\xi$ after lifting $\chi\bmod q$
++to modulus $\ell$.
++For $P\ge1$, let
++\[
++ D_\chi(s)=\sum_{P<r\le2P}a_r\chi(r)r^{-s},
++\]
++where the coefficients $a_r$ have a fixed divisor bound and are
++independent of $\chi$.
++For every $\eta>0$, uniformly in $t\in\mathbb R$,
++\begin{equation}\label{raw:finite-dp-moment}
++ \sum_{\chi\bmod q}|D_\chi(1/2+it)|^2
++ \ll_\eta(q+P)P^\eta.
++\end{equation}
++For every $T\ge0$,
++\begin{equation}\label{raw:dirichlet-L-moment}
++ \sum_{\substack{\chi\bmod q\\\rho_\chi\ne1}}
++ \int_{-T}^{T}|L(1/2+it,\rho_\chi)|^2\,\mathrm{d}t
++ \ll_{\eta,c_0}(q(T+1))^{1+\eta}.
++\end{equation}
++Here $\rho_\chi\ne1$ means nonprincipal modulo $\ell$.
++The constant in \eqref{raw:finite-dp-moment} also depends on the
++fixed divisor bound.
++\end{lemma}
++
+ \begin{proof}
++Character orthogonality and Cauchy's inequality give
++\begin{align*}
++ \sum_{\chi\bmod q}|D_\chi(1/2+it)|^2
++ &=\phi(q)\sum_{\substack{u\bmod q\\(u,q)=1}}
++ \left|\sum_{\substack{P<r\le2P\\r\equiv u\bmod q}}
++ \frac{a_r}{r^{1/2+it}}\right|^2\\
++ &\le\phi(q)(1+P/q)\sum_{P<r\le2P}\frac{|a_r|^2}{r}
++ \ll_\eta(q+P)P^\eta.
++\end{align*}
++
++For the integral bound, it suffices to treat $T\ge2$.
++Montgomery's fourth moment bound \cite[Theorem~10.1]{Montgomery}
++and Cauchy's inequality imply, for $f>1$,
++\begin{align*}
++ &\sum_{\psi\bmod f}^{*}\int_{-T}^{T}
++       |L(1/2+it,\psi)|^2\,\mathrm{d}t\\
++ &\quad\le(2T\phi(f))^{1/2}
++ \left(\sum_{\psi\bmod f}^{*}\int_{-T}^{T}
++       |L(1/2+it,\psi)|^4\,\mathrm{d}t\right)^{1/2}
++ \ll\phi(f)T\bigl(\log(2fT)\bigr)^2,
++\end{align*}
++where the stars restrict the sums to primitive characters.
++If $\rho\bmod\ell$ is induced by $\rho^*$ of conductor $f$, then
++\[
++ L(s,\rho)=L(s,\rho^*)
++ \prod_{\substack{p\mid\ell\\p\nmid f}}(1-\rho^*(p)p^{-s}),
++ \qquad
++ \prod_{p\mid\ell}(1+p^{-1/2})^2\ll_\delta\ell^\delta.
++\]
++Lifting characters from $q$ to $\ell$ is injective, so
++\[
++ \#\{\chi\bmod q:\overline\chi^{\,3}\xi=\rho\}
++ \le\#\{\chi\bmod q:\chi^3=1\}
++ \le3^{\omega(q)}\ll_\delta q^\delta.
++\]
++Consequently, for $0<\delta<\eta/4$,
++\begin{align*}
++ &\sum_{\substack{\chi\bmod q\\\rho_\chi\ne1}}
++ \int_{-T}^{T}|L(1/2+it,\rho_\chi)|^2\,\mathrm{d}t\\
++ &\quad\ll_\delta q^\delta\ell^\delta T
++       \bigl(\log(2\ell T)\bigr)^2\sum_{f\mid\ell}\phi(f)\\
++ &\quad=q^\delta\ell^{1+\delta}T\bigl(\log(2\ell T)\bigr)^2
++ \ll_{\eta,c_0}(q(T+1))^{1+\eta},
++\end{align*}
++using $\ell\le c_0q$.
++\end{proof}
++
++\begin{lemma}[A cubic Mellin kernel]\label{lem:raw-cubic-mellin}
++Let $H,P>0$, $\alpha\in\mathbb R$, and let $F$ be smooth and
++supported on $u\asymp H$, $v\asymp P$ in the positive quadrant,
++with bounded rescaled derivatives. Define
++\[
++ \mathcal H(s_1,s_2)=\int_0^\infty\!\int_0^\infty
++ F(u,v)\mathrm{e}(-\alpha u^3/v)
++ u^{s_1}v^{s_2}\,\frac{\mathrm{d}u}{u}\frac{\mathrm{d}v}{v}.
++\]
++For $s_j=1/2+it_j$ and every $\eta>0$,
++\begin{equation}\label{raw:mellin-kernel}
++ |\mathcal H(s_1,s_2)|\ll_{\eta}
++ \frac{(HP)^{1/2}
++       (1+|\alpha|H^3/P)^{1/2+\eta}}
++ {(1+|t_1/3+t_2|)^2(1+|t_1|)^{1+\eta}}.
++\end{equation}
++The constant depends on the fixed support and finitely many
++rescaled derivative bounds.
++\end{lemma}
++
++\begin{proof}
++We use the argument of \cite[Appendix~A]{YoungDensity}; see also
++\cite[Lemma~2]{BaierZhao}. Substitute
++\[
++ u=H\mathrm{e}^{(a+b)/3},\qquad v=P\mathrm{e}^{b},\qquad
++ \Phi(a)=-2\pi\alpha H^3P^{-1}\mathrm{e}^{a}+t_1a/3.
++\]
++Then
++\begin{align*}
++ \mathcal H(s_1,s_2)
++ =\frac{H^{s_1}P^{s_2}}3\int_{\mathbb R^2}
++ &F(H\mathrm{e}^{(a+b)/3},P\mathrm{e}^{b})
++       \mathrm{e}^{a/6+2b/3}\\
++ &\times\exp\bigl(i\Phi(a)+i(t_1/3+t_2)b\bigr)
++       \,\mathrm{d}a\,\mathrm{d}b.
++\end{align*}
++The amplitude has fixed compact support and bounded derivatives.
++Two integrations by parts in $b$ give
++$(1+|t_1/3+t_2|)^{-2}$, with the same bound for the required
++derivatives in $a$. On the support,
++\[
++ |\Phi''(a)|=2\pi|\alpha|H^3P^{-1}\mathrm{e}^{a},\qquad
++ |\Phi'(a)|\asymp|t_1|\quad
++ \bigl(|t_1|>C(1+|\alpha|H^3/P)\bigr).
++\]
++The second derivative estimate, the trivial bound for
++$|\alpha|H^3/P<1$, and integration by parts in the last range give
++\[
++ |\mathcal H(s_1,s_2)|
++ \ll_J\frac{\sqrt{HP}}{(1+|t_1/3+t_2|)^2}
++ \begin{cases}
++ (1+|\alpha|H^3/P)^{-1/2},&|t_1|\le C(1+|\alpha|H^3/P),\\
++ (1+|t_1|)^{-J},&|t_1|>C(1+|\alpha|H^3/P).
++ \end{cases}
++\]
++Taking $J>1+\eta$ gives \eqref{raw:mellin-kernel}.
++\end{proof}
++
++For $c$ and $G$ as in Lemma~\ref{raw:periodic}, define
++\[
++ \widehat G_c(u,v)=\sum_{a,b\bmod c}G(a,b)\mathrm{e}_c(ua+vb),
++ \qquad B_c(h,k,r)=c^{-2}\widehat G_c(h\bar r,k\bar r).
++\]
++Here $(r,c)=1$ and $\bar r$ is taken modulo $c$.
++We write $\chi_r$ for the Jacobi character modulo $r$; in exponential
++phases, bars denote inverses in the displayed modulus.
++Parseval gives
++\begin{equation}\label{raw:additive-parseval}
++ \sum_{u,v\bmod c}|c^{-2}\widehat G_c(u,v)|^2
++ =c^{-2}\sum_{a,b\bmod c}|G(a,b)|^2\le1.
++\end{equation}
++
++
++\begin{lemma}[A dyadic exponential sum]\label{lem:raw-fourier-block}
++Let $H,K\ge1/2$ and $P\ge1$. Fix the signs of $h,k\ne0$, and
++let $W(h,k,r)$ be smooth on $|h|\asymp H$, $|k|\asymp K$,
++$r\asymp P$, with compact support and bounded rescaled derivatives.
++Let $b'_r$ have a fixed divisor bound and be supported on squarefree
++$r>1$ with $(r,c)=1$. For every $\eta>0$, the sum
++\begin{equation}\label{raw:dyadic-sum}
++ P^{-3/2}\sum_{k\asymp K}\sum_{h\asymp H}\sum_{\substack{r\asymp P\\(r,k)=1}}
++ b'_r B_c(h,k,r)\chi_r(ck)
++ \mathrm{e}_r(-\bar c h^3\bar k^2)W(h,k,r)
++\end{equation}
++has absolute value
++\[
++ \ll_{\eta,c_0}(cPHK)^\eta\left[
++ \frac{\sqrt H}{P}K\sqrt{cK^2+P}
++ \left(1+\frac{H^3}{cPK^2}\right)^{1/2}
++ +\frac{H}{\sqrt{cP}}\right].
++\]
++The constant also depends on the fixed divisor bound and finitely
++many rescaled derivative bounds for $W$.
++\end{lemma}
++
++\begin{proof}
++Reciprocity gives
++\begin{equation}\label{raw:reciprocity}
++ \mathrm{e}_r(-\overline{ck^2}h^3)
++ =\mathrm{e}_{ck^2}(h^3\bar r)
++       \mathrm{e}\!\left(-\frac{h^3}{crk^2}\right).
++\end{equation}
++For fixed $k$, write
++\[
++ d=(h^3,ck^2),\qquad q=ck^2/d,\qquad
++ d_0=\prod_p p^{\lceil v_p(d)/3\rceil}.
++\]
++The exact change of variables is
++\[
++ (h^3,ck^2)=d
++ \quad\Longleftrightarrow\quad
++ h=d_0u,\qquad (u,q)=(d_0^3/d,q)=1.
++\]
++With $\tau(\chi)=\sum_{x\bmod q}\chi(x)\mathrm{e}_q(x)$,
++\begin{align}\label{raw:character-expansion}
++ \mathrm{e}_{ck^2}(h^3\bar r)
++ &=\mathrm{e}_q((d_0^3/d)u^3\bar r)\notag\\
++ &=\frac1{\phi(q)}\sum_{\chi\bmod q}\tau(\chi)
++       \overline\chi(d_0^3/d)\overline\chi^{\,3}(u)\chi(r).
++\end{align}
++After separating signs and the classes at $2$, quadratic reciprocity
++makes $\chi_r(ck)$ a bounded factor depending on $r$ and independent of $\chi$.
++
++To separate the periodic factor, write
++\[
++ c'=c/(c,d_0),\qquad e=(u,c'),\qquad u=ez,\qquad (z,c'/e)=1.
++\]
++On these unit groups, multiplicative Fourier inversion gives
++\[
++ B_c(d_0ez,k,r)
++ =\sum_{\xi\bmod c'/e}\sum_{\psi\bmod c}
++       a_{\xi,\psi}\xi(z)\psi(r).
++\]
++For fixed $r$, the $z$ map in $\widehat G_c$ is injective; the map
++$r\mapsto k\bar r\bmod c$ has fibers of size at most $(k,c)$.
++Thus Parseval and \eqref{raw:additive-parseval} give
++\begin{align}\label{raw:fourier-l1}
++ \sum_{\xi,\psi}|a_{\xi,\psi}|
++ &\le\left(\phi(c'/e)\phi(c)
++       \sum_{\xi,\psi}|a_{\xi,\psi}|^2\right)^{1/2}\notag\\
++ &=\left(\sum_{\substack{z\bmod c'/e\\(z,c'/e)=1}}
++       \sum_{\substack{r\bmod c\\(r,c)=1}}
++       |B_c(d_0ez,k,r)|^2\right)^{1/2}
++ \le\sqrt{(k,c)}.
++\end{align}
++The terms with $(e,q)>1$ vanish. The remaining character and modulus are
++\[
++ \rho_\chi=\overline\chi^{\,3}\xi,\qquad
++ \ell=\operatorname{lcm}(q,c'/e).
++\]
++Since $c_1$ is squarefree,
++\[
++ p>3,\ p\mid c'\quad\Longrightarrow\quad
++ p\nmid d_0\quad\Longrightarrow\quad p\nmid d,\ p\mid q.
++\]
++Consequently
++\begin{equation}\label{raw:true-modulus}
++ \frac{\ell}{q}=\frac{c'/e}{(q,c'/e)}\mid c_0,
++ \qquad \ell\le c_0q.
++\end{equation}
++
++We first estimate the contribution with $\rho_\chi\ne1$.
++Fix $k,d,e,\xi,\psi$ and take $0<\delta<\eta/100$.
++Absorb the condition $(r,k)=1$ and these bounded factors into the coefficients
++of $D_\chi$; they remain independent of $\chi$ and retain their
++divisor bound.
++By \eqref{raw:finite-dp-moment},
++\[
++ \sum_{\chi\bmod q}|D_\chi(1/2+it_2)|^2
++ \ll_\delta(q+P)P^{2\delta}.
++\]
++By \eqref{raw:dirichlet-L-moment} and Cauchy's inequality,
++\begin{align*}
++ &\int_{\mathbb R}
++ \frac{\left(\sum_{\rho_\chi\ne1}
++       |L(1/2+it,\rho_\chi)|^2\right)^{1/2}}
++      {(1+|t|)^{1+2\delta}}\,\mathrm{d}t\\
++ &\quad\ll_{\delta,c_0}
++ \sum_{j\ge0}2^{-j(1+2\delta)}2^{j/2}(q2^j)^{1/2+\delta}
++ =q^{1/2+\delta}\sum_{j\ge0}2^{-j\delta}
++ \ll_{\delta,c_0}q^{1/2+\delta}.
++\end{align*}
++Here $j=0$ also covers $|t|\le2$.
++
++Mellin inversion produces
++$L(s_1,\rho_\chi)D_\chi(s_2)\mathcal H(s_1,s_2)$.
++For $\rho_\chi\ne1$, the $s_1$ line moves to $1/2$ without a pole.
++Apply Lemma~\ref{lem:raw-cubic-mellin} at the scales
++$H/(d_0e)$ and $P$, with $\alpha=\pm(d_0e)^3/(ck^2)$.
++Since
++\[
++ \frac{|\tau(\chi)|}{\phi(q)}\ll_\delta q^{-1/2+\delta},\qquad
++ \int_{\mathbb R}(1+|t_1/3+t_2|)^{-2}\,\mathrm{d}t_2\ll1,
++\]
++Cauchy's inequality over $\chi$ bounds this contribution by
++\begin{align}\label{raw:one-k-generic}
++ &\ll_{\delta,c_0}P^{-3/2}q^{-1/2+\delta}
++ \left(\frac{HP}{d_0e}\right)^{1/2}(q+P)^{1/2}P^\delta
++ \left(1+\frac{H^3}{cPk^2}\right)^{1/2+2\delta}
++ q^{1/2+\delta}\notag\\
++ &\ll_{\eta,c_0}(cPHK)^{\eta/2}
++ \frac{\sqrt H}{P}\sqrt{q+P}
++ \left(1+\frac{H^3}{cPK^2}\right)^{1/2},
++\end{align}
++using $q\le ck^2$, $|k|\asymp K$, and $d_0e\ge1$.
++The divisor sums in $d,e$ cost $(cK)^\delta$, and
++\[
++ \sum_{k\asymp K}\sqrt{(k,c)}
++ \le\sum_{\substack{a\mid c\\a\le2K}}\sqrt a
++       \sum_{\substack{k\asymp K\\a\mid k}}1
++ \ll K\sum_{a\mid c}a^{-1/2}\ll_\delta Kc^\delta.
++\]
++Together with \eqref{raw:fourier-l1} and \eqref{raw:one-k-generic},
++this gives the nonprincipal contribution
++\begin{equation}\label{raw:generic-block}
++ \ll_\eta(cPHK)^\eta\frac{\sqrt H}{P}K\sqrt{cK^2+P}
++       \left(1+\frac{H^3}{cPK^2}\right)^{1/2}.
++\end{equation}
++
++It remains to treat $\rho_\chi=1$.
++Let $f$ be the conductor of $\chi$.
++For $p>3$, cubing is bijective on the wild character group, so
++$\chi_p^3=\xi_p$ implies $v_p(f)\le1$.
++If $\chi^*$ induces $\chi$, then
++\begin{equation}\label{raw:imprimitive-gauss}
++ \tau(\chi)=\mu(q/f)\chi^*(q/f)\tau(\chi^*).
++\end{equation}
++Hence, for $p>3$,
++\[
++ \tau(\chi)\ne0
++ \quad\Longrightarrow\quad
++ \mu(q/f)\ne0,\ (q/f,f)=1
++ \quad\Longrightarrow\quad v_p(q)\le1.
++\]
++For $a=v_p(k)$ and $b=v_p(c)\in\{0,1\}$, the least possible
++exponent of $p$ in $d_0\sqrt q$ is
++\[
++ \min_{\substack{w=0,1\\w\le2a+b}}
++       \left(\left\lceil\frac{2a+b-w}{3}\right\rceil+\frac w2\right).
++\]
++Its values are
++\begin{equation}\label{raw:local-denominator-table}
++ \begin{array}{c|ccc}
++ &a=3j&a=3j+1&a=3j+2\\\hline
++ b=0&2j&2j+1&2j+3/2\\
++ b=1&2j+1/2&2j+1&2j+2.
++ \end{array}
++\end{equation}
++Including $\sqrt{(k,c)}$ and the Rankin weight $k^{-\delta}$,
++the local sums are
++\[
++ \begin{cases}
++ \displaystyle
++ \frac{1+p^{-1-\delta}+p^{-3/2-2\delta}}{1-p^{-2-3\delta}}
++ =1+O(p^{-1-\delta}),&p\nmid c,\\[6pt]
++ \displaystyle
++ p^{-1/2}+\frac{p^{-1/2-\delta}+p^{-3/2-2\delta}+p^{-2-3\delta}}
++                    {1-p^{-2-3\delta}}
++ \ll p^{-1/2},&p\mid c_1.
++ \end{cases}
++\]
++At $p=2,3$, use
++\[
++ \left\lceil\frac{2a+b-w}{3}\right\rceil+\frac w2
++ \ge\frac{2a+b}{3},\qquad
++ \sum_{a\ge0}p^{-(2/3+\delta)a}\ll1;
++\]
++the factors involving $b=v_p(c_0)$ enter the constant.
++Divisor counts, character multiplicities, and $q/\phi(q)$ cost
++$(cK)^\delta$. Uniformly in $\xi$, Rankin's bound therefore gives
++\begin{align}\label{raw:principal-denominators}
++ &\sum_{k\asymp K}\sqrt{(k,c)}\sum_{d\mid ck^2}
++   \sum_{\substack{\chi\bmod q\\\rho_\chi=1}}
++       \frac{|\tau(\chi)|}{\phi(q)d_0}\notag\\
++ &\quad\ll_{\delta,c_0}(cK)^\delta(2K)^\delta
++   \prod_{\substack{p>3\\p\nmid c}}(1+O(p^{-1-\delta}))
++   \prod_{p\mid c_1}Cp^{-1/2}\notag\\
++ &\quad\ll_{\delta,c_0}c^{-1/2}(cK)^{2\delta}
++ \ll_{\eta,c_0}c^{-1/2}(cK)^\eta.
++\end{align}
++The absolute $h,r$ sums contribute $H/\sqrt P$, so the
++principal contribution is
++\begin{equation}\label{raw:principal-block}
++ \ll_\eta(cPHK)^\eta c^{-1/2}H/\sqrt P.
++\end{equation}
++Combining \eqref{raw:generic-block} and \eqref{raw:principal-block}
++proves the lemma.
++\end{proof}
++
++\begin{proof}[Proof of Lemma~\ref{raw:periodic}]
+ We use the Fourier calculation of Young \cite[Section~5.2]{YoungDensity}
+-and Baier--Zhao \cite[Sections~2 and~6]{BaierZhao}, keeping the
+-dependence on the additional period $c$ explicit.
+-Define
+-\[
+- \widehat G_c(u,v)=\sum_{a,b\bmod c}G(a,b)e_c(ua+vb).
+-\]
+-Let $\chi_r$ be the Jacobi character and $\tau_r$ its Gauss sum.
++and Baier--Zhao \cite[Sections~2 and~6]{BaierZhao}, with the
++additional period $c$ retained.
++Let $\tau_r$ be the Gauss sum of $\chi_r$.
+ Summing first over $b$ and then over $a$ in
+ \eqref{raw:local-trace}, and applying the Chinese remainder theorem,
+ gives
+ \begin{align}\label{raw:finite-transform}
+- &\sum_{a,b\bmod cr}G(a,b)\lambda_{a,b}(r)e_{cr}(ha+kb)\notag\\
++ &\sum_{a,b\bmod cr}G(a,b)\lambda_{a,b}(r)\mathrm{e}_{cr}(ha+kb)\notag\\
+  &\qquad=
+  \widehat G_c(h\bar r,k\bar r)\,
+  \mu(r)\sqrt r\,\tau_r\chi_r(ck)
+- e_r(-\bar c\,h^3\bar k^2),\qquad (k,r)=1.
+-\end{align}
+-The transform vanishes if $(k,r)>1$; bars denote inversion modulo
+-the displayed modulus. Parseval gives
+-\begin{equation}\label{raw:additive-parseval}
+- \sum_{u,v\bmod c}|c^{-2}\widehat G_c(u,v)|^2
+- =c^{-2}\sum_{a,b\bmod c}|G(a,b)|^2\le1.
+-\end{equation}
+-
+-Let $B_c(h,k,r)=c^{-2}\widehat G_c(h\bar r,k\bar r)$.
++ \mathrm{e}_r(-\bar c\,h^3\bar k^2),\qquad (k,r)=1.
++\end{align}
++The transform vanishes if $(k,r)>1$. With
++\[
++ \widehat w(u,v)=\int_{\mathbb R^2}w(x,y)\mathrm{e}(-ux-vy)
++                          \,\mathrm{d}x\,\mathrm{d}y,
++\]
+ Poisson summation and \eqref{raw:finite-transform} give
+ \begin{align}\label{raw:poisson-normalization}
+  \mathcal A_c
+  &=\sum_{r\asymp P}\frac{b_r\mu(r)\tau_r}{r^2}
+    \sum_{\substack{h,k\in\mathbb Z\\(k,r)=1}}
+-   B_c(h,k,r)\chi_r(ck)e_r(-\bar c h^3\bar k^2)\notag\\
++   B_c(h,k,r)\chi_r(ck)\mathrm{e}_r(-\bar c h^3\bar k^2)\notag\\
+  &\qquad{}\times
+    \widehat w\!\left(\frac{Ah}{cr},\frac{Bk}{cr}\right).
+ \end{align}
+ Here $(cr)^{-2}r^{-1/2}\sqrt r\,\tau_r=c^{-2}\tau_r/r^2$,
+ and $|\mu(r)\tau_r/r^2|=r^{-3/2}$.
+-After dyadic subdivision of $h,k,r$, the
+-contribution of $h,k\ne0$, $|h|\asymp H$, $|k|\asymp K$, has the form
+-\begin{equation}\label{raw:dyadic-sum}
+- P^{-3/2}\sum_{k\asymp K}\sum_{h\asymp H}\sum_{r\asymp P}
+- b'_r B_c(h,k,r)\chi_r(ck)
+- e_r(-\bar c h^3\bar k^2)W(h,k,r).
+-\end{equation}
++After dyadic subdivision of $h,k,r$, the terms with $h,k\ne0$
++have the form \eqref{raw:dyadic-sum}.
+ Signs of $h,k$ are treated separately, and the factor
+ $\mu(r)\tau_r/\sqrt r$, of absolute value one, is in $b'_r$.
+-The smooth weight has essential lengths
++
++The weight is $(P/r)^{3/2}\widehat w(Ah/(cr),Bk/(cr))$ times
++smooth dyadic cutoffs. For fixed nonnegative $i,j,m$ and every $J$,
+ \begin{equation}\label{raw:essential-lengths}
+- H_0=cP/A,\qquad K_0=cP/B.
+-\end{equation}
+-It is $(P/r)^{3/2}\widehat w(Ah/(cr),Bk/(cr))$ times smooth
+-dyadic cutoffs in $h,k$ and a fixed smooth cutoff equal to one on
+-$1\le r/P\le2$. Its rescaled derivatives decrease faster than any
+-power of $1+H/H_0+K/K_0$. The sharp $r$ endpoints, $(r,k)=1$,
+-and $b_r$ remain in the finite coefficient sequence and are not differentiated.
+-
+-For $h,k\ne0$, reciprocity gives
+-\begin{equation}\label{raw:reciprocity}
+- e_r(-\overline{ck^2}h^3)
+- =e_{ck^2}(h^3\bar r)e\!\left(-\frac{h^3}{crk^2}\right).
+-\end{equation}
+-Let $d=(h^3,ck^2)$, $q=ck^2/d$, and
+-$d_0=\prod_p p^{\lceil v_p(d)/3\rceil}$. Write $h=d_0u$.
+-The exact gcd condition is $(u,q)=(d_0^3/d,q)=1$:
+-at $p\mid q$ it requires $v_p(d)=3v_p(h)$, and at the remaining
+-primes dividing $ck^2$, $d_0$ supplies the required divisibility.
+-For a character $\chi$ modulo $q$, write
+-$\tau(\chi)=\sum_{x\bmod q}\chi(x)e_q(x)$.
+-The first factor on the right of \eqref{raw:reciprocity} is
+-\begin{equation}\label{raw:character-expansion}
+- \frac1{\phi(q)}\sum_{\chi\bmod q}\tau(\chi)
+- \overline\chi(d_0^3/d)\overline\chi^{\,3}(u)\chi(r).
+-\end{equation}
+-After separating the finitely many sign and $2$-adic classes,
+-quadratic reciprocity makes $\chi_r(ck)$ a fixed character twist
+-in $r$, whose modulus need not be $q$.
+-
+-A period of $B_c(d_0u,k,r)$ in $u$ is
+-$c'=c/(c,d_0)$. Partition $u$ by $e=(u,c')\mid c'$ and write $u=ez$.
+-Expand $B_c(d_0ez,k,r)$ in multiplicative characters
+-$(\xi,\psi)$ modulo $c'/e$ and $c$, using normalized Fourier
+-coefficients $a_{\xi,\psi}$. For each fixed $r\bmod c$, the map
+-$z\mapsto d_0ez\bar r\bmod c$ is injective on the invertible
+-residue classes modulo $c'/e$.
+-The map $r\mapsto k\bar r\bmod c$ has fibers of size at most $(k,c)$.
+-Consequently \eqref{raw:additive-parseval} implies
+-\[
+- \sum_{\substack{z\bmod c'/e\\(z,c'/e)=1}}
+- \sum_{\substack{r\bmod c\\(r,c)=1}}
+-       |B_c(d_0ez,k,r)|^2\le(k,c).
+-\]
+-Multiplicative Parseval and Cauchy's inequality now give
+-\begin{equation}\label{raw:fourier-l1}
+- \sum_{\xi,\psi}|a_{\xi,\psi}|\le\sqrt{(k,c)}.
+-\end{equation}
+-The divisors $e$ cost $c^\eta$. Branches with $(e,q)>1$ vanish.
+-
+-The character in $z$ is $\rho_\chi=\overline\chi^{\,3}\xi$.
+-Its natural modulus is $\ell=\operatorname{lcm}(q,c'/e)$.
+-If $p>3$ divides $c'$, squarefreeness of $c_1$ implies $p\nmid d_0$,
+-hence $p\nmid d$ and $p\mid q$. Therefore
+-\begin{equation}\label{raw:true-modulus}
+- \ell\le c_0q.
+-\end{equation}
+-We first treat the characters for which $\rho_\chi$ is nonprincipal.
+-Keep the $r$ sum as the finite Dirichlet polynomial
+-\[
+- D_\chi(s)=\sum_{r\asymp P}a_r\chi(r)\psi_0(r)r^{-s},
+- \qquad |a_r|\ll_\eta P^\eta,
+-\]
+-where the fixed bounded twist $\psi_0$ includes all other factors in $r$.
+-Ordinary character orthogonality gives, uniformly in $t$,
+-\begin{equation}\label{raw:finite-dp-moment}
+- \sum_{\chi\bmod q}|D_\chi(1/2+it)|^2
+- \ll_\eta(q+P)P^\eta.
+-\end{equation}
+-Indeed, each residue class contains $O(1+P/q)$ indices, so Cauchy's
+-inequality within each class bounds the left side by
+-$\phi(q)(1+P/q)\sum_{r\asymp P}|a_r|^2/r$.
+-For fixed $\xi$, the map $\chi\mapsto\rho_\chi$ has at most
+-$3^{\omega(q)}$ preimages. The ordinary Dirichlet $L$-function
+-second moment, including imprimitive characters, therefore gives
+-\begin{equation}\label{raw:dirichlet-L-moment}
+- \sum_{\substack{\chi\bmod q\\\rho_\chi\ne1}}
+- \int_{-T}^{T}|L(1/2+it,\rho_\chi)|^2\,dt
+- \ll_{\eta,c_0}(q(T+1))^{1+\eta}.
+-\end{equation}
+-Here \eqref{raw:true-modulus} was used. Montgomery's fourth moment
+-bound for primitive characters \cite[Theorem~10.1]{Montgomery},
+-followed by Cauchy's inequality, gives the second moment at each
+-primitive conductor. Summing over conductors dividing the modulus
+-treats imprimitive characters, since $\sum_{f\mid\ell}\phi(f)=\ell$.
+-Their omitted Euler factors and
+-the multiplicity $3^{\omega(q)}\ll_\eta q^\eta$ of the cube map
+-are absorbed in the arbitrary small power. For bounded $T$,
+-enlarge the integral to $[-2,2]$.
+-
+-We use the following cubic Mellin kernel estimate. If $F(u,v)$ is smooth on
+-$u\asymp H'$, $v\asymp P$ with bounded rescaled derivatives, the
+-double Mellin transform of $F(u,v)e(-\alpha u^3/v)$, on
+-$\Re s_1=\Re s_2=1/2$, satisfies
+-\begin{equation}\label{raw:mellin-kernel}
+- |\mathcal H(s_1,s_2)|\ll_{\eta}
+- \frac{(H'P)^{1/2}
+-       (1+|\alpha|H'^3/P)^{1/2+\eta}}
+- {(1+|t_1/3+t_2|)^2(1+|t_1|)^{1+\eta}}.
+-\end{equation}
+-The constant depends on finitely many rescaled derivatives.
+-This is a compactly supported variant of Young's Mellin estimate
+-\cite[Appendix~A]{YoungDensity}; see also
+-\cite[Lemma~2]{BaierZhao}. We give the argument to specify the
+-dependence on the phase ratio.
+-For our compact dyadic weights, substitute $u=H'e^x$, $v=Pe^y$, and then
+-$a=3x-y$, $b=y$. Apart from the factor $(H'P)^{1/2}$, the phase is
+-$\pm2\pi R e^a+(t_1/3)a+(t_1/3+t_2)b$, where
+-$R=|\alpha|H'^3/P$. The amplitude has fixed compact support and
+-uniformly bounded derivatives. Integrating twice in $b$ gives
+-$(1+|t_1/3+t_2|)^{-2}$, with the same bound for its derivatives in $a$.
+-For $R\ge1$ and $|t_1|\le C(R+1)$, the second derivative of the
+-remaining phase has size $R$, so the second derivative estimate
+-gives $R^{-1/2}$. This is at most a constant times
+-$(1+R)^{1/2+\eta}(1+|t_1|)^{-1-\eta}$.
+-For $|t_1|>C(R+1)$, repeated integration in $a$ gives arbitrary
+-decay in $|t_1|$; the remaining region with bounded parameters is immediate.
+-Choosing $C$ from the fixed support proves \eqref{raw:mellin-kernel}.
+-For the present phase, $H'=H/(d_0e)$ and
+-$|\alpha|H'^3/P=H^3/(cPk^2)\asymp H^3/(cPK^2)$.
+-
+-Mellin inversion expresses the $z,r$ sum through
+-$L(s_1,\rho_\chi)D_\chi(s_2)\mathcal H(s_1,s_2)$.
+-Move the $z$ line to $1/2$; neither the nonprincipal $L$-function
+-nor the finite $r$ series contributes a pole.
+-Cauchy's inequality over $\chi$,
+-\eqref{raw:finite-dp-moment}--\eqref{raw:mellin-kernel}, and
+-$|\tau(\chi)|/\phi(q)\ll_\eta q^{-1/2+\eta}$ bound this integral by
+-\begin{equation}\label{raw:one-k-generic}
+- (cPHK)^\eta\frac{\sqrt H}{P}\sqrt{q+P}
+- \left(1+\frac{H^3}{cPK^2}\right)^{1/2}.
+-\end{equation}
+-For the vertical integration, take $0<\delta$ sufficiently small
+-relative to $\eta$, and use $2\delta$ in
+-\eqref{raw:dirichlet-L-moment} and \eqref{raw:mellin-kernel}.
+-Integrate first against $(1+|t_1/3+t_2|)^{-2}$ and use the uniform
+-bound \eqref{raw:finite-dp-moment}. For $T\ge1$, Cauchy's inequality gives
+-\[
+- \int_{|t_1|\asymp T}
+- \left(\sum_{\substack{\chi\bmod q\\\rho_\chi\ne1}}
+- |L(1/2+it_1,\rho_\chi)|^2\right)^{1/2}dt_1
+- \ll_{\delta,c_0}q^{1/2+\delta}T^{1+\delta}.
+-\]
+-The factor $T^{-1-2\delta}$ from the Mellin kernel leaves
+-$T^{-\delta}$, so the dyadic sum converges. Its $q^{1/2}$ cancels
+-the Gauss weight, and the extra small powers are absorbed into
+-$(cPHK)^\eta$, since $q\ll cK^2$.
+-Factors $(d_0e)^{-1/2}\le1$ have been discarded in
+-\eqref{raw:one-k-generic}. The small power of the phase ratio is absorbed
+-in $(cPHK)^\eta$.
+-
+-Sum over the divisors $d,e$, and use \eqref{raw:fourier-l1} and
+-\[
+- \sum_{k\asymp K}\sqrt{(k,c)}
+- \le\sum_{\substack{a\mid c\\a\le2K}}\sqrt a\,O(K/a)
+- \ll_\eta Kc^\eta.
+-\]
+-Since $q\le ck^2$, the nonprincipal contribution is
+-\begin{equation}\label{raw:generic-block}
+- \ll_\eta(cPHK)^\eta
+- \frac{\sqrt H}{P}K\sqrt{cK^2+P}
+- \left(1+\frac{H^3}{cPK^2}\right)^{1/2}.
+-\end{equation}
+-
+-It remains to treat $\rho_\chi=1$. At a prime $p>3$,
+-$\chi_p^3=\xi_p$ has conductor exponent at most one. Cubing is
+-an automorphism on the wild $p$-part, so $\chi_p$ also has conductor
+-exponent at most one. If $\chi$ is induced by a primitive character
+-$\chi^*$ of conductor $f\mid q$, M\"obius inversion in the Gauss
+-sum gives
+-\begin{equation}\label{raw:imprimitive-gauss}
+- \tau(\chi)=\mu(q/f)\chi^*(q/f)\tau(\chi^*).
+-\end{equation}
+-Here $\chi^*(q/f)=0$ when $(q/f,f)>1$. Thus
+-$v_p(q)\le1$ whenever $\tau(\chi)\ne0$.
+-For fixed $\xi$ there are at most $3^{\omega(q)}$ such characters.
+-The absolute $h,r$ sums in \eqref{raw:dyadic-sum} are therefore
+-bounded by $H/\sqrt P$ times the following weighted denominator sum:
+-\begin{equation}\label{raw:principal-denominators}
+- \sum_{k\asymp K}\sqrt{(k,c)}
+- \sum_{d\mid ck^2}\ 
+- \sum_{\substack{\chi\bmod q\\\rho_\chi=1}}
+-       \frac{|\tau(\chi)|}{\phi(q)d_0}
+- \ll_{\eta,c_0}c^{-1/2}(cK)^\eta.
+-\end{equation}
+-For each $d$ this is uniform in $\xi$, so its maximum may be taken
+-before summing over $d$. Divisor counts and multiplicities of the
+-cube map enter the small power. To verify the saving in $c$, write $a=v_p(k)$ and
+-$b=v_p(c)\in\{0,1\}$ for $p>3$. The smallest denominator exponent
+-in $d_0\sqrt q$ is
+-\[
+- \min_{\substack{w=0,1\\w\le2a+b}}
+-       \left(\left\lceil\frac{2a+b-w}{3}\right\rceil+\frac w2\right).
+-\]
+-For $a=3j,3j+1,3j+2$, respectively, these minima are
+-\begin{equation}\label{raw:local-denominator-table}
+- \begin{array}{c|ccc}
+- b=0&2j&2j+1&2j+3/2\\
+- b=1&2j+1/2&2j+1&2j+2.
+- \end{array}
+-\end{equation}
+-Use Rankin's bound with an arbitrarily small factor $k^{-\eta}$.
+-For $p\nmid c$ the first nontrivial local term is $O(p^{-1-\eta})$.
+-For $p\mid c_1$, the extra factor $\sqrt{(k,c)}$ equals $p^{1/2}$
+-only when $a\ge1$. The $a=0,1$ terms are then both at most a
+-constant times $p^{-1/2}$, and the later terms form a smaller
+-geometric tail. This extracts $c_1^{-1/2}$; the bounded constants
+-over its prime divisors are $O_\eta(c_1^\eta)$. At $2,3$ the
+-conductor of $\chi$ is bounded in terms of $c_0$, and the remaining
+-valuation sums converge. This proves
+-\eqref{raw:principal-denominators}. Thus the principal contribution is
+-\begin{equation}\label{raw:principal-block}
+- \ll_\eta(cPHK)^\eta c^{-1/2}H/\sqrt P.
+-\end{equation}
+-
+-To sum the dual dyadic blocks, bound \eqref{raw:generic-block} by the sum of
++ |(H\partial_h)^i(K\partial_k)^j(P\partial_r)^mW|
++ \ll_{i,j,m,J}\left(1+\frac{AH}{cP}+\frac{BK}{cP}\right)^{-J}.
++\end{equation}
++The restriction on $r$ and the condition $(r,k)=1$ remain in the coefficients.
++The first term in Lemma~\ref{lem:raw-fourier-block} is bounded by
++the sum of
+ \begin{equation}\label{raw:four-monomials}
+  \frac{\sqrt c\sqrt H K^2}{P},\qquad
+  \frac{\sqrt H K}{\sqrt P},\qquad
+  \frac{H^2K}{P^{3/2}},\qquad
+- \frac{H^2}{\sqrt c P},
+-\end{equation}
+-up to the small power. All exponents of $H,K$ are nonnegative.
+-Retain a factor $(1+H/H_0+K/K_0)^{-J}$ from the Schwartz decay,
+-with $J$ sufficiently large. Summing $H,K\ge1/2$ then permits
+-substitution of $H_0,K_0$ in \eqref{raw:four-monomials}, with only
+-logarithmic losses when an exponent is zero. This remains valid
+-when either $H_0$ or $K_0$ is less than one: the same decay supplies
+-any required small power of that length. The identical argument
+-applies to \eqref{raw:principal-block}.
+-
+-The axis $k=0$ is zero because $r>1$. On the axis $h=0$, use
+-$|B_c|\le1$ in \eqref{raw:dyadic-sum}; after summing over $r$ and then
+-over $k$ with the Schwartz weight, its contribution is
++ \frac{H^2}{\sqrt c P}.
++\end{equation}
++For every $\delta>0$, fixed $\alpha,\beta\ge0$, and sufficiently large $J$,
++\begin{align*}
++ &\sum_{\substack{H,K\ge1/2\\H,K\ {\rm dyadic}}}
++ (cPHK)^\delta H^\alpha K^\beta
++ \left(1+\frac{AH}{cP}+\frac{BK}{cP}\right)^{-J}\\
++ &\qquad\ll_\delta(cP)^{3\delta}
++       \left(\frac{cP}{A}\right)^\alpha
++       \left(\frac{cP}{B}\right)^\beta.
++\end{align*}
++This holds also when either effective length is less than one.
++Take $3\delta<\eta$ and apply it to \eqref{raw:four-monomials}
++and the principal term. Substitution gives
++\begin{align*}
++ \frac{\sqrt c\sqrt{cP/A}(cP/B)^2}{P}
++ &=\frac{c^3P^{3/2}}{\sqrt A B^2},&
++ \frac{\sqrt{cP/A}(cP/B)}{\sqrt P}
++ &=\frac{c^{3/2}P}{\sqrt A B},\\
++ \frac{(cP/A)^2(cP/B)}{P^{3/2}}
++ &=\frac{c^3P^{3/2}}{A^2B},&
++ \frac{(cP/A)^2}{\sqrt c P}
++ &=\frac{c^{3/2}P}{A^2},\\
++ \frac{cP/A}{\sqrt{cP}}
++ &=\frac{\sqrt c\sqrt P}{A}.
++\end{align*}
++The axis $k=0$ vanishes since $(0,r)>1$. For $h=0$, use
++$|B_c|\le1$ in \eqref{raw:poisson-normalization}:
+ \begin{equation}\label{raw:h-zero}
+- \ll_\eta P^{-1/2+\eta}K_0=cP^{1/2+\eta}/B.
+-\end{equation}
+-Substituting
+-\eqref{raw:essential-lengths} into the four monomials and the
+-principal bound, then adding \eqref{raw:h-zero}, gives exactly
+-\eqref{raw:periodic-bound}.
++ \ll_\delta P^{-1/2+\delta}
++ \sum_{k\ne0}\left(1+\frac{B|k|}{cP}\right)^{-2}
++ \ll_\delta P^{-1/2+\delta}\frac{cP}{B}
++ =\frac{cP^{1/2+\delta}}{B}.
++\end{equation}
++These six terms give \eqref{raw:periodic-bound}.
+ \end{proof}
+ 

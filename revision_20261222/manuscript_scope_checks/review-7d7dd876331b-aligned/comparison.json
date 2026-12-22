@@ -1,0 +1,158 @@
+{
+  "captured_utc": "2026-12-22T12:55:19.658698+00:00",
+  "old_sha256": "ecf949d30c51925347ea938d716bca12219f2966903be9ffb73713c17d9e362f",
+  "latest_sha256": "7d7dd876331bc9d555a314e7d04054410cf75b7a604cc5e17bd4fec896e26192",
+  "current_source_stable": true,
+  "certificate": "revision-main-017",
+  "status": "prepared_for_mathematical_review",
+  "directory": "/mnt/c/Users/Bingrong/Documents/ChatGPT/L-functions/research/elliptic_height_20261217/lean_verification_20261220/revision_20261222/manuscript_scope_checks/review-7d7dd876331b-aligned",
+  "sections": [
+    {
+      "key": "Completion of the upper bound",
+      "file_prefix": "Completion_of_the_upper_bound",
+      "old_lines": 76,
+      "new_lines": 0,
+      "exactly_equal": false
+    },
+    {
+      "key": "Ideas of the proof",
+      "file_prefix": "Ideas_of_the_proof",
+      "old_lines": 74,
+      "new_lines": 55,
+      "exactly_equal": false
+    },
+    {
+      "key": "Previous results and conjectures",
+      "file_prefix": "Previous_results_and_conjectures",
+      "old_lines": 54,
+      "new_lines": 54,
+      "exactly_equal": true
+    },
+    {
+      "key": "The family and the main results",
+      "file_prefix": "The_family_and_the_main_results",
+      "old_lines": 97,
+      "new_lines": 108,
+      "exactly_equal": false
+    },
+    {
+      "key": "lf:section",
+      "file_prefix": "lf_section",
+      "old_lines": 517,
+      "new_lines": 619,
+      "exactly_equal": false
+    },
+    {
+      "key": "preamble",
+      "file_prefix": "preamble",
+      "old_lines": 54,
+      "new_lines": 56,
+      "exactly_equal": false
+    },
+    {
+      "key": "raw:section",
+      "file_prefix": "raw_section",
+      "old_lines": 315,
+      "new_lines": 481,
+      "exactly_equal": false
+    },
+    {
+      "key": "sec:applications",
+      "file_prefix": "sec_applications",
+      "old_lines": 110,
+      "new_lines": 113,
+      "exactly_equal": false
+    },
+    {
+      "key": "sec:conductor-tail",
+      "file_prefix": "sec_conductor-tail",
+      "old_lines": 136,
+      "new_lines": 142,
+      "exactly_equal": false
+    },
+    {
+      "key": "sec:covariance",
+      "file_prefix": "sec_covariance",
+      "old_lines": 179,
+      "new_lines": 168,
+      "exactly_equal": false
+    },
+    {
+      "key": "sec:formal-coefficients",
+      "file_prefix": "sec_formal-coefficients",
+      "old_lines": 68,
+      "new_lines": 55,
+      "exactly_equal": false
+    },
+    {
+      "key": "sec:functional-equation",
+      "file_prefix": "sec_functional-equation",
+      "old_lines": 96,
+      "new_lines": 137,
+      "exactly_equal": false
+    },
+    {
+      "key": "sec:grh-comparison",
+      "file_prefix": "sec_grh-comparison",
+      "old_lines": 115,
+      "new_lines": 0,
+      "exactly_equal": false
+    },
+    {
+      "key": "sec:introduction",
+      "file_prefix": "sec_introduction",
+      "old_lines": 10,
+      "new_lines": 10,
+      "exactly_equal": true
+    },
+    {
+      "key": "sec:lower-bound",
+      "file_prefix": "sec_lower-bound",
+      "old_lines": 2,
+      "new_lines": 11,
+      "exactly_equal": false
+    },
+    {
+      "key": "sec:lower-bridge",
+      "file_prefix": "sec_lower-bridge",
+      "old_lines": 233,
+      "new_lines": 254,
+      "exactly_equal": false
+    },
+    {
+      "key": "sec:notation",
+      "file_prefix": "sec_notation",
+      "old_lines": 0,
+      "new_lines": 15,
+      "exactly_equal": false
+    },
+    {
+      "key": "sec:polynomial-moments",
+      "file_prefix": "sec_polynomial-moments",
+      "old_lines": 160,
+      "new_lines": 126,
+      "exactly_equal": false
+    },
+    {
+      "key": "sec:preliminaries",
+      "file_prefix": "sec_preliminaries",
+      "old_lines": 2,
+      "new_lines": 2,
+      "exactly_equal": true
+    },
+    {
+      "key": "sec:small-primes",
+      "file_prefix": "sec_small-primes",
+      "old_lines": 43,
+      "new_lines": 60,
+      "exactly_equal": false
+    },
+    {
+      "key": "sec:upper-bound",
+      "file_prefix": "sec_upper-bound",
+      "old_lines": 2,
+      "new_lines": 69,
+      "exactly_equal": false
+    }
+  ]
+}

@@ -1,0 +1,115 @@
+\subsection{A conditional comparison}\label{sec:grh-comparison}
+
+We justify Remark~\ref{rem:rh-upper} under its stated GRH assumptions.
+We may suppose that $X$ is sufficiently large.
+For $p>3$, let $g_E(p)$ be the indicator of good
+reduction and let
+$b_E(p^2)=\lambda_E(p)^2-2g_E(p)$, so the degree two term in
+$\log L(s,E)$ is $b_E(p^2)/(2p^{2s})$. Write $\langle\cdot\rangle_p$
+for the average over all pairs $(a,b)\bmod p$, using the formal
+coefficients of Section~\ref{sec:formal-coefficients}. For $p\le x$,
+set
+\[
+ t_p=\frac{\log p}{\log x},\qquad
+ u_p=e^{-t_p}(1-t_p),\qquad
+ v_p=e^{-2t_p}(1-2t_p)\mathbf1_{p\le\sqrt x}.
+\]
+The GRH majorant \cite[Theorem~2.1 and its proof]{Chandee} gives,
+uniformly for $10\le x\le X$,
+\begin{equation}\label{eq:grh-joint-majorant}
+ \log L(1/2,E)
+ \le \sum_{5\le p\le x}
+ \left(\frac{u_p\lambda_E(p)}{\sqrt p}
+       +\frac{v_pb_E(p^2)}{2p}\right)
+       +C\frac{\log X}{\log x}+C.
+\end{equation}
+A zero central value is interpreted as having logarithm $-\infty$.
+The primes 2 and 3 and all higher prime powers contribute $O(1)$.
+
+The local calculation in Lemma~\ref{log:short-second} gives
+$\langle\lambda(p)^2\rangle_p=\langle g(p)\rangle_p=1-1/p$;
+odd terms vanish under a nonsquare quadratic twist. Thus
+\begin{equation}\label{eq:grh-local-exponential}
+ \left\langle\exp\left(\frac{u_p\lambda(p)}{\sqrt p}
+                  +\frac{v_pb(p^2)}{2p}\right)\right\rangle_p
+ =1+\frac{(1-1/p)(u_p^2-v_p)}{2p}+O(p^{-2}).
+\end{equation}
+For $p\le\sqrt x$, $u_p^2-v_p=e^{-2t_p}t_p^2$, and
+$\sum_{\sqrt x<p\le x}p^{-1}\ll1$. Consequently
+$\sum_{5\le p\le x}(u_p^2-v_p)/p\ll1$, so the product of
+\eqref{eq:grh-local-exponential} over $p\le x$ is bounded uniformly.
+
+We apply the expansion and decomposition into exceptional sets in
+\cite[Sections~3 and~4]{Harper} to the joint summand in
+\eqref{eq:grh-joint-majorant}. Here are the length and error
+estimates needed for this application. Let $\ell=\log\log X$,
+$\beta_0=0$, $\beta_i=20^{i-1}\ell^{-2}$, and stop at the largest
+$J$ for which $\beta_J\le\beta_*$, where $\beta_*>0$ is a sufficiently
+small fixed constant. At terminal scale $x=X^{\beta_j}$, split the
+sum into the prime intervals $(X^{\beta_{i-1}},X^{\beta_i}]$,
+$1\le i\le j$. On blocks bounded by $\beta_i^{-3/4}$ in absolute
+value, truncate the half exponential after
+$K_i=\lceil100\beta_i^{-3/4}\rceil$ terms and square it.
+The resulting polynomial bounds the exponential on that block
+after multiplication by $1+O(e^{-cK_i})$. These factors have
+bounded product, and the squared polynomials are nonnegative. Their
+total modulus is at most
+\[
+ X^{O(\sum_{i\le J}\beta_i^{1/4})}
+ =X^{O(\beta_*^{1/4})}.
+\]
+They may therefore be enlarged from primitive curves to all integer
+models. Elementary completion in the height box has a fixed power
+saving, on taking $\beta_*$ small enough: the sum of the absolute
+coefficients is at most $X^{O(\beta_*^{1/4})+o(1)}$.
+The complete averages factor over primes, and
+\eqref{eq:grh-local-exponential} bounds the resulting products.
+To check the Taylor remainders, let $B$ be a block in the product
+of the complete local probability spaces, let $m=\mathbb E B$ and
+$V=\sum_{p\text{ in the block}}p^{-1}$, and write
+$T_K(B)=\sum_{n\le K}(B/2)^n/n!$. Bounded independent local variables give
+$\|B\|_{2n}\ll |m|+\sqrt{nV}$, whence
+\[
+ \|e^{B/2}-T_K(B)\|_2
+ \le\sum_{n>K}\left(\frac{C(|m|+\sqrt{nV})}{n}\right)^n
+ \ll e^{-cK}.
+\]
+Indeed, $|m|+V\ll\ell$ and $K\asymp\ell^{3/2}$ in the first
+block; in the others $|m|+V\ll1$ and $K$ is large.
+The errors sum to a bounded quantity over the blocks.
+Each $\mathbb E e^B$ is bounded below by a positive constant by
+\eqref{eq:grh-local-exponential}, so the product of
+$\mathbb E T_K(B)^2$ is bounded as well.
+Together with the bounded cost $\exp(C/\beta_J)$ in
+\eqref{eq:grh-joint-majorant}, this proves the required
+$O(X^{5/6})$ bound on the good set.
+
+For completeness, consider curves whose first exceptional block is
+$j+1$, allowing every later terminal scale as in Harper's
+decomposition. If $j\ge1$, detect that block by its $2r$th power,
+where $r=\lfloor c/\beta_{j+1}\rfloor$ and $c>0$ is a sufficiently
+small fixed constant. Its complete moment is at most $(Cr)^r$,
+and the detection factor is $\beta_{j+1}^{3r/2}$. The extra modulus
+is at most $X^{2c}$, so completion still saves a power. The
+earlier good blocks involve disjoint primes, so their complete
+averages factor from this detecting moment. The
+contribution from this layer is therefore
+\[
+ \ll X^{5/6}
+ \exp\left(\frac C{\beta_j}
+       -\frac{c_1}{\beta_{j+1}}\log\frac1{\beta_{j+1}}\right)
+       +O(X^{5/6-c_2}),
+\]
+for fixed $c_1,c_2>0$. The union over later terminal scales costs
+at most $J-j\ll\log(1/\beta_{j+1})$, which is absorbed by decreasing
+$c_1$. These bounds are summable after decreasing $\beta_*$.
+For the first block, take $r\asymp c\ell^2$; the
+exceptional set has size $O(X^{5/6}e^{-c_3\ell^2})$.
+The coarse estimate
+$\sum_E L(1/2,E)^2\ll X^{5/6}(\log X)^C$
+follows from Soundararajan's moment argument
+\cite[Sections~3 and~4]{Soundararajan}, using the same
+completed prime moments and the elementary bound $|b_E(p^2)|\le2$.
+Cauchy's inequality makes this last exceptional contribution
+$O(X^{5/6})$. This proves \eqref{eq:grh-first-moment}.
+

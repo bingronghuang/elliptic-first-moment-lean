@@ -1,0 +1,160 @@
+\subsection{Polynomial moments}\label{sec:polynomial-moments}
+\begin{lemma}[Polynomial moments for all lengths]\label{raw:polynomial-moments}\label{raw:bounds}\label{old:raw-bounds}
+For every $\eta>0$ and all $X,M\ge2$,
+\begin{align}\label{raw:first-polynomial}
+ \left|\frac1{AB}\sum_{a,b}w(a/A,b/B)D_M^0(a,b)\right|
+ &\ll_{\eta,w}(XM)^\eta
+ [1+X^{-2/3}M+X^{-1/3}M^{1/2}+X^{-7/6}M^{3/2}],\\
+ \frac1{AB}\sum_{a,b}w(a/A,b/B)|D_M^0(a,b)|^2
+ &\ll_{\eta,w}(XM)^\eta
+ [1+X^{-2/3}M^2+X^{-1/3}M+X^{-7/6}M^3].
+ \label{raw:second-polynomial}
+\end{align}
+The first bound holds with the singular pairs deleted. The second
+holds over any subset of the box and with the summands of $D_M^0$
+multiplied by arbitrary complex coefficients $|a_n|\le1$
+independent of the model.
+\end{lemma}
+
+\begin{proof}
+For a single index, write $n=k_0sr$, where $k_0$ is supported on
+$2,3$, $s$ is powerful and coprime to $6$, and $r$ is squarefree
+and coprime to $6s$. Here powerful means that $p\mid s$ implies
+$p^2\mid s$. Fix $k_0,s$. The local factors outside $r$,
+including $\kappa$, form a periodic function with a divisor bound and period
+$c=c_0\rad(s)$. Apply Lemma~\ref{raw:periodic} after normalizing
+that bound, and multiply by $(k_0s)^{-1/2}$.
+For $r\asymp P$ we have $P\le M/(k_0s)$.
+Since $A\asymp X^{1/3}$ and $B\asymp X^{1/2}$, the four resulting
+types of series over the powerful part are
+\begin{equation}\label{raw:powerful-series}
+ \sum_s\frac{\rad(s)^{3/2}}{s^{3/2}},\qquad
+ \sum_s\frac{\rad(s)^{1/2}}s,\qquad
+ \sum_{s\le M}\frac{\rad(s)^3}{s^2},\qquad
+ \sum_{s\le M}\frac{\rad(s)}s.
+\end{equation}
+The first two converge, since their terms at prime squares are
+$p^{-3/2}$. The last two are $O_\eta(M^\eta)$ by Rankin's bound:
+their terms at prime squares are $p^{-1}$, which become summable
+after any positive shift. Fixed divisor powers can be absorbed
+by choosing a smaller initial $\eta$. The $k_0$ sums converge
+geometrically, including their polynomial divisor factors.
+The terms $r=1$ contribute $O_\eta(M^\eta)$ because
+\[
+ \sum_{\substack{n\ge1\\n\text{ powerful away from }2,3}}
+       \frac{\tau(n)^C}{n^{1/2+\eta}}<\infty
+ \qquad(C\text{ fixed}).
+\]
+The axis term is $X^{-1/2}M^{1/2}$ and is absorbed by
+$X^{-1/3}M^{1/2}$. This proves \eqref{raw:first-polynomial}.
+
+For the square, factor $mn=k_0sr$ in the same way. Fix the
+allocation $m_0n_0=k_0s$ of these prime powers between $m$ and $n$;
+there are $\tau(k_0s)$ choices. The corresponding local
+product is a fixed periodic function modulo $c_0\rad(s)$.
+Every prime in $r$ occurs in exactly one of $m,n$, so the
+remaining local product is precisely $\lambda_{a,b}(r)$.
+Writing $m=m_0u$, $n=n_0v$, the coefficient of this local product is
+\[
+ b_r=\sum_{\substack{uv=r\\(u,v)=1}}
+       \mathbf 1_{m_0u\le M}\mathbf 1_{n_0v\le M},
+ \qquad 0\le b_r\le\tau(r).
+\]
+These coefficients retain both cutoffs and are independent of
+$(a,b)$, so Lemma~\ref{raw:periodic} applies. For the variant with
+$|a_n|\le1$, insert $a_{m_0u}\overline{a_{n_0v}}$ in this sum;
+the bound $|b_r|\le\tau(r)$ is unchanged.
+Now $P\le M^2/(k_0s)$, and the same series
+\eqref{raw:powerful-series}, truncated at $M^2$, give
+\eqref{raw:second-polynomial}. The identity $\kappa^2=\kappa$ ensures that
+the indicators at 2 and 3 have the asserted form after expansion.
+
+There are $O(X^{1/6})$ singular pairs in the support of $w$,
+parametrized by $(a,b)=(-3t^2,2t^3)$. Removing them in the first
+moment costs at most
+$O_\eta(X^{-2/3}M^{1/2+\eta})$, by the coefficient bound; this
+is absorbed by \eqref{raw:first-polynomial}. In the second moment
+their removal can only decrease the sum, since $w\ge0$.
+\end{proof}
+
+
+
+
+
+\begin{lemma}\label{log:short-second}
+Let $Y,M\ge2$, and let $a_n$ be arbitrary complex coefficients with
+$|a_n|\le1$, independent of the model. Then, for every $\eta>0$,
+\begin{align}\label{log:short-second-bound}
+ &\sum_{a,b}w_Y(a,b)
+ \left|\sum_{n\le M}\frac{a_n\lambda^0_{a,b}(n)}{\sqrt n}\right|^2
+ \notag\\
+ &\quad\ll_{\eta,w}Y^{5/6}\left\{
+ \log(2M)+(YM)^\eta
+ \left(MY^{-1/3}+M^2Y^{-2/3}+M^3Y^{-7/6}\right)\right\}.
+\end{align}
+\end{lemma}
+
+\begin{proof}
+Write $A\asymp Y^{1/3}$ and $B\asymp Y^{1/2}$ for the scales of $w_Y$.
+Expand the square and separate the complete averages of the periodic
+coefficients from the completion errors. For $p>3$, write
+$\langle f\rangle_p=p^{-2}\sum_{a,b\bmod p}f(a,b)$.
+The change $(a,b)\mapsto(u^2a,u^3b)$, with $u$ a nonsquare modulo $p$,
+shows that
+$\langle\lambda(p^i)\lambda(p^j)\rangle_p=0$ when $i+j$ is odd.
+Moreover,
+\[
+ \langle\lambda(p^2)\rangle_p=0,
+ \qquad \langle\lambda(p)^2\rangle_p=1-1/p.
+\]
+Indeed, $\sum_{a,b\bmod p}a_p(a,b)^2=p^2(p-1)$, and there are
+$p^2-p$ good residue pairs. The local recurrence in
+Section~\ref{sec:formal-coefficients} gives both identities.
+Since $|\lambda(p^j)|\le j+1$, it follows that
+\begin{equation}\label{log:local-second}
+ \sum_{i,j\ge0}
+ \frac{|\langle\lambda(p^i)\lambda(p^j)\rangle_p|}{p^{(i+j)/2}}
+ =1+\frac1p+O(p^{-2}).
+\end{equation}
+The analogous double series at 2 and 3 converge absolutely, including
+the indicator $\kappa$. The Chinese remainder theorem and
+$|a_m\overline{a_n}|\le1$ therefore bound the sum of the complete
+averages by
+\[
+ O_w\left(\prod_{5\le p\le M}(1+p^{-1}+O(p^{-2}))\right)
+ \ll_w\log(2M).
+\]
+
+For the remaining terms, factor $mn=k_0sr$ as in the proof of
+Lemma~\ref{raw:bounds}, keeping both cutoffs $m,n\le M$ in the
+allocation coefficients. When $r>1$, the complete mean vanishes,
+and Lemma~\ref{raw:periodic}, summed using
+\eqref{raw:powerful-series}, bounds their normalized contribution by
+\[
+ \ll_{\eta,w}(YM)^\eta
+ \left(MY^{-1/3}+M^2Y^{-2/3}+M^3Y^{-7/6}\right).
+\]
+When $r=1$, the remaining periodic factor has period
+$c=c_0\rad(s)$. Elementary completion has normalized error
+$O(c/A+c/B+c^2/(AB))$, apart from fixed divisor factors.
+Since $\rad(s)\le\sqrt s$ and there are $O(\sqrt Z)$ powerful
+integers at most $Z$,
+\[
+ \sum_{\substack{s\le M^2\\s\text{ powerful}}}
+       \frac{\rad(s)}{\sqrt s}\ll M,
+ \qquad
+ \sum_{\substack{s\le M^2\\s\text{ powerful}}}
+       \frac{\rad(s)^2}{\sqrt s}\ll M^2.
+\]
+The factors supported on 2 and 3 have convergent sums, and fixed
+divisor factors cost $(YM)^\eta$. These completion errors are therefore
+\[
+ \ll_{\eta,w}(YM)^\eta
+ \left(\frac M A+\frac M B+\frac{M^2}{AB}\right),
+\]
+which are absorbed by the preceding bound. Multiplying by the box
+volume and adding the complete means proves
+\eqref{log:short-second-bound}.
+\end{proof}
+
+

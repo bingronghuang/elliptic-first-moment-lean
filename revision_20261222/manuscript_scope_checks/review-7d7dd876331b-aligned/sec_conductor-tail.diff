@@ -1,0 +1,227 @@
+--- sec:conductor-tail (certified)
++++ sec:conductor-tail (latest)
+@@ -1,15 +1,10 @@
+-\subsection{The tail of the conductor square classes}\label{sec:conductor-tail}
++\subsection{A count involving the discriminant and conductor}\label{sec:conductor-tail}
+ 
+-For a nonsingular integral equation $y^2=x^3+ax+b$, let
+-$\Delta(a,b)=-16(4a^3+27b^2)$, and let $N_{a,b}$ be the conductor
+-of its elliptic curve. The conductor divides the minimal discriminant
++The conductor divides the minimal discriminant
+ \cite[Proposition~C.16.2]{Silverman}, hence also $|\Delta(a,b)|$,
+ even if the equation is nonminimal.
+-Let $R(a,b)$ be the unique positive squarefree integer such that
+-\[
+- \frac{|\Delta(a,b)|}{N_{a,b}}=R(a,b)s(a,b)^2,
+- \qquad s(a,b)\in\mathbb Z_{>0}.
+-\]
++Let $R(a,b)$ be the squarefree part of the positive integer
++$|\Delta(a,b)|/N_{E_{a,b}}$.
+ 
+ \begin{lemma}\label{tail:ratio}
+ Let $A\asymp Y^{1/3}$ and $B\asymp Y^{1/2}$, with fixed comparison
+@@ -25,112 +20,123 @@
+ \end{lemma}
+ 
+ \begin{proof}
+-Write $F(a,b)=4a^3+27b^2$.
+-We first prove the same bound for pairs for which some squarefree
+-$r>T$, coprime to $6$, satisfies $r^2\mid F(a,b)$.
+-Pairs with $a=0$ contribute $O(B)$, so assume $a\ne0$.
++Write $F(a,b)=4a^3+27b^2$ and first count pairs with
++$r^2\mid F(a,b)$ for some squarefree $r>T$, $(r,6)=1$.
++The pairs with $a=0$ contribute $O(B)$.
+ 
+-For squarefree $(r,6)=1$, let
++For $a\ne0$, define
++$\rho(r^2;a)=\#\{b\bmod r^2:F(a,b)\equiv0\pmod{r^2}\}$.
++Hensel lifting and the Chinese remainder theorem give
+ \[
+- \rho(r^2;a)=\#\{b\bmod r^2:F(a,b)\equiv0\pmod{r^2}\}.
+- \]
+-If $p\mid r$ and $p\nmid a$, the quadratic congruence has at most
+-two roots modulo $p^2$, by Hensel lifting. If $p\mid a$, it is
+-equivalent to $p\mid b$, and has $p$ roots modulo $p^2$.
+-The Chinese remainder theorem therefore gives
+-\[
+- \rho(r^2;a)\le 2^{\omega(r)}(a,r).
++ \rho(p^2;a)\le
++ \begin{cases}2,&p\nmid a,\\p,&p\mid a,\end{cases}
++ \qquad
++ \rho(r^2;a)\le2^{\omega(r)}(a,r).
+ \]
+-Furthermore,
++Since
+ \[
+  \sum_{0<|a|\le A}(a,r)
+- =2\sum_{g\mid r}\varphi(g)\left\lfloor A/g\right\rfloor
+- \le2A\tau(r).
++ =2\sum_{g\mid r}\varphi(g)\lfloor A/g\rfloor
++ \le2A\tau(r),
+ \]
+-Thus, for $1\le T<Z$,
+-\begin{equation}\label{tail:small-divisor}
+- \sum_{\substack{T<r\le Z\\r\ {\rm squarefree}\\(r,6)=1}}
+- \#\{(a,b):0<|a|\le A,\ |b|\le B,\ r^2\mid F(a,b)\}
+- \ll \frac{AB}{T}(\log(2T))^3+AZ(\log(2Z))^3.
+-\end{equation}
+-Here $2^{\omega(r)}\tau(r)=4^{\omega(r)}$ for squarefree $r$;
+-the bounds follow by comparison with the fourfold divisor function
+-and partial summation.
++the number of pairs for a fixed $r$ is
++\[
++ \ll (1+B/r^2)\sum_{0<|a|\le A}\rho(r^2;a)
++ \ll A4^{\omega(r)}(1+B/r^2).
++\]
++Thus, for $1\le T<Z$, comparison with the fourfold divisor
++function $\tau_4$ gives
++\begin{align}\label{tail:small-divisor}
++ &\sum_{\substack{T<r\le Z\\r\ {\rm squarefree}\\(r,6)=1}}
++ \#\{(a,b):0<|a|\le A,\ |b|\le B,\ r^2\mid F(a,b)\}\notag\\
++ &\qquad\ll AB\sum_{r>T}\frac{\tau_4(r)}{r^2}
++            +A\sum_{r\le Z}\tau_4(r)\notag\\
++ &\qquad\ll \frac{AB}{T}(\log(2T))^3+AZ(\log(2Z))^3.
++\end{align}
+ For $T\ge Z$ the sum is empty.
+ 
+-To treat $r>Z$, write the nonzero integer $F(a,b)$ uniquely as
++To count the pairs with $r>Z$ and $F(a,b)\ne0$, write uniquely
+ \[
+- F(a,b)=\ell q^2,\qquad q>0,\quad
+- \ell\ \hbox{a signed squarefree integer}.
++ F(a,b)=\ell q^2,\qquad q>0,\qquad \ell\text{ signed squarefree}.
+ \]
+-Since $r\mid q$, we have $q>Z$ and $0<|\ell|\ll Y/Z^2$.
+-For fixed $a\ne0$ and $\ell$, there are
+-$O(\tau(108|a|^3)\log(2Y))$ pairs $(b,q)$ in the box,
+-uniformly in $\ell$.
+-Indeed,
++Then $r>Z$ and $r^2\mid F(a,b)$ imply
++$q>Z$ and $0<|\ell|\ll Y/Z^2$. For fixed $a\ne0$ and $\ell$,
+ \begin{equation}\label{tail:norm-equation}
+  (27b)^2-3\ell(3q)^2=-108a^3.
+ \end{equation}
+-If $3\ell$ is a square, then $\ell=3$, and factoring the difference
+-of squares proves the claim by the divisor bound.
+-Otherwise, in the quadratic field $K=\mathbb Q(\sqrt{3\ell})$,
+-the element
++If $\ell=3$, factor $(27b-9q)(27b+9q)=-108a^3$.
++Otherwise, in $K=\mathbb Q(\sqrt{3\ell})$, let
+ \[
+- \alpha=27b+3q\sqrt{3\ell}\in\mathcal O_K
++ \alpha=27b+3q\sqrt{3\ell}\in\mathcal O_K,
++ \qquad N_{K/\mathbb Q}(\alpha)=-108a^3.
+ \]
+-has norm $-108a^3\ne0$.
+-There are at most $\tau(108|a|^3)$ integral ideals of norm
+-$108|a|^3$, uniformly in the field: a split prime of exponent $e$
+-gives $e+1$ possibilities, and an inert or ramified prime at most one.
+-
+-Generators of a fixed principal ideal differ by units.
+-An imaginary quadratic field has at most six units.
+-In a real quadratic field, both embeddings of $\alpha$ have
+-absolute value $O(Y^{1/2})$, since
+-$|\ell|q^2=|F(a,b)|\ll Y$. Their nonzero integral product implies
+-that both absolute values are also $\gg Y^{-1/2}$.
+-The allowed logarithmic interval has length $O(\log Y)$.
+-Every real quadratic fundamental unit has logarithm at least
+-$\log((1+\sqrt5)/2)$, as follows from its integral trace and
+-norm $\pm1$, so each ideal has $O(\log Y)$ allowed
+-generators, uniformly in $K$. Summing over $a$ and $\ell$ gives
+-\begin{equation}\label{tail:large-divisor}
+- \#\{(a,b):0<|a|\le A,\ |b|\le B,\
+-       \exists r>Z,\ r^2\mid F(a,b)\}
++The possible principal ideals satisfy
++\[
++ \#\{\mathfrak a\subset\mathcal O_K:
++          N\mathfrak a=108|a|^3\}
++ \le\prod_{p^j\parallel108|a|^3}(j+1)
++ =\tau(108|a|^3).
++\]
++An imaginary quadratic field has at most six generators for each
++principal ideal. In a real quadratic field,
++\[
++ |\ell|q^2\ll Y,\quad |N(\alpha)|\ge1
++ \quad\Longrightarrow\quad
++ Y^{-1/2}\ll|\alpha^{(i)}|\ll Y^{1/2}\quad(i=1,2).
++\]
++Generators differ by $\pm\varepsilon_K^j$, where
++$\varepsilon_K\ge(1+\sqrt5)/2$. Hence the number in this box is
++\[
++ \ll 1+\frac{\log(2Y)}{\log\varepsilon_K}\ll\log(2Y).
++\]
++In all cases the number of $(b,q)$ is
++$O(\tau(108|a|^3)\log(2Y))$, uniformly in $\ell$.
++Using $\tau(108|a|^3)\ll\tau_4(|a|)$, we obtain
++\begin{align}\label{tail:large-divisor}
++ &\#\{(a,b):0<|a|\le A,\ |b|\le B,\ F(a,b)\ne0,
++                    \ \exists r>Z,\ r^2\mid F(a,b)\}\notag\\
++ &\qquad\ll \frac{Y}{Z^2}\log(2Y)
++       \sum_{0<|a|\le A}\tau_4(|a|)
+  \ll A(Y/Z^2)(\log(2Y))^4.
+-\end{equation}
+-Here we use $\tau(a^3)\le\tau_4(a)$ and
+-\[
+- \sum_{a\le A}\tau_4(a)\ll A(\log(2A))^3,
+-\]
+-where $\tau_4$ is the fourfold divisor function.
+-Choose $Z=Y^{1/3}$ in
+-\eqref{tail:small-divisor}--\eqref{tail:large-divisor}.
+-Together with the $O(B)$ pairs previously removed, this gives
++\end{align}
++Taking $Z=Y^{1/3}$ in
++\eqref{tail:small-divisor}--\eqref{tail:large-divisor}, and adding
++the $O(B)$ pairs with $a=0$, gives
+ \begin{equation}\label{tail:square-divisor}
+ \begin{aligned}
+  &\#\{(a,b):\Delta(a,b)\ne0,\
+        \exists r>T,\ r\ {\rm squarefree},\
+        (r,6)=1,\ r^2\mid F(a,b)\}\\
+- &\qquad\ll \frac{Y^{5/6}}{T}(\log(2T))^3+Y^{2/3}(\log(2Y))^4.
++ &\qquad\ll \frac{Y^{5/6}}{T}(\log(2T))^3
++              +Y^{2/3}(\log(2Y))^4.
+ \end{aligned}
+ \end{equation}
+ 
+-At $p>3$, the conductor exponents for good, multiplicative and
+-additive reduction are respectively $0,1,2$
+-\cite[Appendix~C, \S16, p.~450]{Silverman}.
+-On a minimal model, $p\mid R$ therefore excludes good reduction
+-and requires discriminant valuation at least two: an even valuation
+-in the multiplicative case and an odd valuation at least three
+-in the additive case. Passing to an integral
+-nonminimal model adds a multiple of twelve to the discriminant
+-valuation \cite[Table~III.3.1]{Silverman}. It follows that
++To apply \eqref{tail:square-divisor} to $R(a,b)$, recall that at
++$p>3$ the conductor exponents for good, multiplicative and
++additive reduction are $0,1,2$, respectively
++\cite[Appendix~C, \S16, p.~450]{Silverman}. Write $\Delta_{\min}$
++for the minimal discriminant. Then $p\mid R(a,b)$ excludes good
++reduction and implies
+ \[
+- R_0=\prod_{\substack{p\mid R(a,b)\\p>3}}p
+- \quad\hbox{satisfies}\quad
+- R_0^2\mid F(a,b),\qquad R(a,b)\le6R_0.
++ v_p(\Delta_{\min})\in
++ \begin{cases}
++ \{2,4,6,\ldots\},&\text{multiplicative reduction},\\
++ \{3,5,7,\ldots\},&\text{additive reduction}.
++ \end{cases}
+ \]
+-Apply \eqref{tail:square-divisor} with $T/6$, treating bounded
+-$T$ trivially, to obtain \eqref{tail:ratio-bound}.
++Replacing a minimal integral equation by another integral equation
++for the same curve increases the discriminant valuation by a
++nonnegative multiple of twelve
++\cite[Table~III.3.1]{Silverman}, so
++\[
++ p\mid R(a,b),\ p>3\quad\Longrightarrow\quad p^2\mid F(a,b).
++\]
++Consequently
++\[
++ \left(\frac{R(a,b)}{(R(a,b),6)}\right)^2\mid F(a,b),
++ \qquad \frac{R(a,b)}{(R(a,b),6)}\ge\frac{R(a,b)}6.
++\]
++Apply \eqref{tail:square-divisor} with $T/6$; bounded $T$ is trivial.
+ \end{proof}
+ 

@@ -1,0 +1,43 @@
+\subsection{The local factors at 2 and 3}\label{sec:small-primes}
+We use the standard change of variables formulas and the integrality
+of changes to minimal models in
+\cite[Chapter~III, Table~3.1, and Proposition~VII.1.3(d)]{Silverman}.
+Let $p=2$ or $3$ and suppose the short model is primitive.
+Its invariants are $c_4=-48a$, $c_6=-864b$.
+A change to a minimal integral model with scaling valuation $e\ge2$
+would force $v_2(a)\ge4,v_2(b)\ge7$, or
+$v_3(a)\ge7,v_3(b)\ge9$, contradicting primitivity.
+Thus $e\le1$.
+
+For a possible division by $p$, write
+$x=p^2x'+r$, $y=p^3y'+p^2sx'+t$. The new coefficients are
+\begin{align*}
+ a_1'&=2s/p,&a_2'&=(3r-s^2)/p^2,&a_3'&=2t/p^3,\\
+ a_4'&=(3r^2+a-2st)/p^4,&
+ a_6'&=(r^3+ar+b-t^2)/p^6.
+\end{align*}
+The first and third formulas give $s\in\mathbb Z_2$,
+$t\in4\mathbb Z_2$ at $2$, and $s\in3\mathbb Z_3$,
+$t\in27\mathbb Z_3$ at $3$. The second formula then gives
+$r\in\mathbb Z_2$ and $r\in3\mathbb Z_3$, respectively.
+Existence of an integral change can be tested with $r,s,t\bmod p^7$.
+All divisibility conditions and resulting coefficients modulo $p$
+depend only on $a,b\bmod p^7$.
+A successful division is already minimal.
+
+For two congruent primitive pairs choose the same first successful
+triple in a fixed ordering, or the original equation if none succeeds.
+Their minimal reductions modulo $p$ coincide and determine $a_p$
+and the indicator $g_p$ of good reduction, including the splitness
+of a node. The recurrence
+$\lambda(p^j)=\lambda(p)\lambda(p^{j-1})-g_p\lambda(p^{j-2})$
+for $j\ge2$
+then proves the claimed period independently of $j$.
+The indicator $\kappa$ preserves the period.
+Singular residue representatives are extended using a nonsingular
+lift in the same class; the preceding construction makes the local
+factor independent of the lift.
+
+
+
+

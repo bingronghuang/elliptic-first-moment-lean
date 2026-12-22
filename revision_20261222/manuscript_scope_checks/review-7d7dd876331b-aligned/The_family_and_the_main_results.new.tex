@@ -1,0 +1,108 @@
+\subsection{The family and the main results}
+Let $\cE(X)$ consist of the nonsingular equations
+\begin{gather}
+ E_{a,b}:y^2=x^3+ax+b,\qquad
+ \max(4|a|^3,27b^2)\le X,\notag\\
+ a,b\in\mathbb Z,\qquad
+ p^4\nmid a\ \text{or}\ p^6\nmid b\quad(\text{every }p).\label{eq:family}
+\end{gather}
+The last condition means that the Weierstrass equation is primitive at every prime.
+These are unique representatives of rational isomorphism classes.
+For such a curve, write $h(E)=\max(4|a|^3,27b^2)$.
+We use the normalization
+\[
+ L(s,E)=\sum_{n\ge1}\lambda_E(n)n^{-s},\qquad
+ \lambda_E(n)=a_n(E)/\sqrt n,
+\]
+where $a_n(E)$ are the Fourier coefficients of the normalized
+weight two newform associated with $E$ by modularity
+\cite[Theorem~A]{BCDT}. The series converges for $\Re s>1$, and
+the central point is $1/2$.
+Let $N_E$ be the conductor and let $\epsilon_E\in\{\pm1\}$ be the
+root number, the sign in the functional equation. In particular,
+$\epsilon_E=-1$ forces $L(1/2,E)=0$. We have
+\begin{equation}\label{eq:count-conductor}
+ |\cE(X)|=\frac{2^{4/3}}{3\sqrt3\,\zeta(10)}X^{5/6}
+ +O(X^{1/2}),
+ \qquad N_E\le32X.
+\end{equation}
+The counting formula follows by M\"obius inversion, as in
+\cite[Lemma~4.3]{Brumer}, with fixed changes in the box dimensions.
+The conductor bound follows from the fact that the conductor divides
+the minimal discriminant \cite[Proposition~C.16.2]{Silverman}.
+Hasse's bound \cite[Theorem~V.1.1]{Silverman} and the Euler factors
+give $|\lambda_E(n)|\le\tau(n)$, where $\tau(n)$ is the divisor
+function. We also use the nonnegativity $L(1/2,E)\ge0$, which follows
+from the Waldspurger formula in the form of
+\cite[Theorem~4.1]{BM}.
+
+Our main result is the following.
+\begin{theorem}\label{thm:first-moment}
+For every $\varepsilon>0$ and all sufficiently large $X$,
+\begin{equation}\label{eq:first-moment-bounds}
+ \frac{X^{5/6}}{(\log X)^{101/18+\varepsilon}}
+ \ll_\varepsilon\sum_{E\in\cE(X)}L(1/2,E)
+ \ll X^{5/6}\sqrt{\log X}\log\log X.
+\end{equation}
+\end{theorem}
+
+\begin{remark}\label{rem:rh-upper}
+Assume the generalized Riemann hypothesis (GRH) for the standard
+and symmetric square $L$-functions of $E\in\cE(X)$.
+Adapting the logarithmic majorants of Soundararajan and
+Chandee \cite{Soundararajan,Chandee}, together with Harper's
+method of truncated exponential sums \cite[Sections~3 and~4]{Harper},
+to this height family gives
+\begin{equation}\label{eq:grh-first-moment}
+ \sum_{E\in\cE(X)}L(1/2,E)\ll X^{5/6}.
+\end{equation}
+For recent work on these GRH hypotheses, see
+\cite[Theorems~1.1 and~1.3]{OpenAIRH}.
+\end{remark}
+
+
+Let $\Sha(E)$ denote the Tate--Shafarevich group of $E/\mathbb Q$.
+Following \cite[Section~6.4]{PPVW}, define its rank zero part by
+\begin{equation}\label{eq:sha-zero}
+ \Sha_0(E)=
+ \begin{cases}
+  \#\Sha(E),&\operatorname{rank}E(\mathbb Q)=0,\\
+  0,&\operatorname{rank}E(\mathbb Q)>0.
+ \end{cases}
+\end{equation}
+We obtain the following consequence.
+
+\begin{corollary}\label{cor:sha-average}
+Assume BSD. Then
+\begin{equation}\label{eq:sha-average}
+ \frac1{|\cE(X)|}\sum_{E\in\cE(X)}\Sha_0(E)=X^{1/12+o(1)}
+ \qquad(X\to\infty).
+\end{equation}
+\end{corollary}
+
+\begin{remark}\label{rem:recent-bsd}
+OpenAI proves the rank equality in BSD
+\cite[Theorem~1.1]{OpenAIBSD} and the finiteness of
+$\Sha(E)$ \cite[Theorem~1.1]{OpenAISha}.
+Finiteness makes the Selmer corank equal to the Mordell--Weil
+rank, so the exact formula in
+\cite[Theorem~1.1]{OpenAILowCorank} applies to every rank zero
+curve. These results establish the BSD case used in
+Corollary~\ref{cor:sha-average}.
+\end{remark}
+
+\begin{remark}\label{rem:derivative-moment}
+The method also applies to the first central derivative.
+Assuming GRH for Dirichlet $L$-functions and for elliptic curve
+$L$-functions and their symmetric squares, we obtain, for every
+$\varepsilon>0$ and all sufficiently large $X$,
+\[
+ \frac{X^{5/6}}{(\log X)^{23}\log\log X}
+ \ll\sum_{\substack{E\in\cE(X)\\\epsilon_E=-1}}L'(1/2,E)
+ \ll_\varepsilon X^{5/6}(\log X)^{1+\varepsilon}.
+\]
+\end{remark}
+
+
+
+

@@ -1,0 +1,54 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[a4paper,margin=28mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs,mathrsfs}
+\usepackage[OT2,OT1]{fontenc}
+% Resizable Sha symbol from the PPVW source (arXiv:1602.01431v3).
+\DeclareSymbolFont{cyrletters}{OT2}{wncyr}{m}{n}
+\DeclareMathSymbol{\Sha}{\mathalpha}{cyrletters}{"58}
+\renewcommand{\rmdefault}{cmr}
+\renewcommand{\sfdefault}{cmss}
+\renewcommand{\ttdefault}{cmtt}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\hypersetup{bookmarksdepth=2,bookmarksopen=true,bookmarksopenlevel=2}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\newcommand{\cE}{\mathcal E}
+\newcommand{\rad}{\operatorname{rad}}
+\title[The first moment of elliptic curve $L$-functions]
+{The first moment of elliptic curve $L$-functions\\in the height family}
+\author{Bingrong Huang}
+\address{Data Science Institute \& School of Mathematics, Shandong University,
+Jinan, Shandong 250100, China}
+\curraddr{Department of Mathematics, Princeton University, Fine Hall,
+Washington Road, Princeton, NJ 08544, USA}
+\email{brhuang@sdu.edu.cn}
+\hypersetup{pdftitle={The first moment of elliptic curve L-functions in the height family},
+pdfauthor={Bingrong Huang}}
+\date{\today}
+\subjclass[2020]{11G05, 11G40, 11M41}
+\keywords{Elliptic curves, central values, first moments, height families,
+quadratic twists}
+\begin{document}
+\raggedbottom
+\begin{abstract}
+\emergencystretch=1em
+We give unconditional bounds for the first moment of central $L$-values
+over rational elliptic curves of naive height at most $X$.
+For every $\varepsilon>0$, we prove a lower bound of order
+$X^{5/6}/(\log X)^{101/18+\varepsilon}$ and an upper bound of order
+$X^{5/6}\sqrt{\log X}\log\log X$.
+This proves the first moment conjecture of
+Park, Poonen, Voight and Wood.
+Under the Birch and Swinnerton-Dyer conjecture, the average order of
+the Tate--Shafarevich group over the same family, counted as zero for
+curves of positive rank, is $X^{1/12+o(1)}$.
+\end{abstract}
+\maketitle
+\setcounter{tocdepth}{1}
+\tableofcontents
+

@@ -1,0 +1,18 @@
+--- sec:notation (certified)
++++ sec:notation (latest)
+@@ -0,0 +1,15 @@
++\subsection{Notation}\label{sec:notation}
++We write $\Delta(a,b)=-16(4a^3+27b^2)$ for the discriminant
++of $y^2=x^3+ax+b$, and $\Delta_E$ for the discriminant of the
++representative of $E$ chosen in \eqref{eq:family}.
++The symbols $N_E$ and $\epsilon_E\in\{\pm1\}$
++denote the arithmetic conductor and the root number, respectively;
++the latter is the sign in the functional equation.
++
++For a positive integer $n$, its radical is
++$\rad(n)=\prod_{p\mid n}p$, with $\rad(1)=1$, and its squarefree
++part is $\prod_{v_p(n)\text{ odd}}p$, where $v_p(n)$ is the exponent
++of $p$ in $n$. We use $\omega(n)$ for the number of distinct prime
++divisors, and write $\mathrm{e}(t)=\exp(2\pi i t)$ and
++$\mathrm{e}_m(t)=\mathrm{e}(t/m)$ for $m\ge1$.
++

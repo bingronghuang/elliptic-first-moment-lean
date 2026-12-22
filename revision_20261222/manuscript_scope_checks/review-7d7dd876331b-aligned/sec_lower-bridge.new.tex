@@ -1,0 +1,254 @@
+\subsection{Completion of the lower bound}\label{sec:lower-bridge}
+
+\begin{proof}[Proof of the lower bound in Theorem~\ref{thm:first-moment}]
+Fix a nonnegative smooth weight $w$, of positive integral,
+supported in a compact rectangle in the positive quadrant, and write
+$w_Y(a,b)=w(a/Y^{1/3},b/Y^{1/2})$.
+Let $\delta=\min(\varepsilon/10,1/100)$ and choose
+\begin{equation}\label{bridge:parameters}
+ \sigma=1/1000,\qquad U=Y^{2/3+\sigma},\qquad
+ D=(\log Y)^{1+\delta}.
+\end{equation}
+Let $\mathcal P_D$ be the primes $D<d\le2D$ with
+$d\equiv1\pmod{24}$, and let $K=|\mathcal P_D|$.
+The prime number theorem gives $K\asymp D/\log D$.
+Lemma~\ref{lf:main} gives
+\begin{equation}\label{bridge:unsigned}
+ \sum_{a,b}w_Y(a,b)
+ \sum_{\substack{d\in\mathcal P_D\\(d,\Delta(a,b))=1}}
+ \sum_{n\ge1}\frac{\lambda^0_{a,b}(n)\chi_d(n)}{\sqrt n}\mathrm{e}^{-2\pi n/U}\gg Y^{5/6}K.
+\end{equation}
+Here $D^{-1}+D^{100}Y^{-1/10000}=o(1)$, so the error in
+Lemma~\ref{lf:main} is smaller than its positive main term.
+
+For $\kappa(a,b)=1$, write uniquely
+\begin{equation}\label{bridge:raw-scale}
+ (a,b)=(v^4a_0,v^6b_0),\qquad (v,6)=1,
+ \qquad E=E_{a_0,b_0},\qquad Y_v=Y/v^{12}.
+\end{equation}
+Here $(a_0,b_0)$ gives the primitive representative of $E$.
+The weight becomes $w_{Y_v}(E)$ and $N_E\ll_wY_v$.
+For $(d,\Delta(a,b))=1$, twisting gives
+\begin{equation}\label{bridge:twist-identities}
+ \lambda_{E^{(d)}}(n)=\lambda_E(n)\chi_d(n),\qquad
+ N_{E^{(d)}}=N_Ed^2,\qquad
+ \epsilon_{E^{(d)}}=\epsilon_E\chi_d(-N_E).
+\end{equation}
+Indeed, the twisted equation has
+\[
+ \Delta_{E^{(d)}}=d^6\Delta_E,\qquad
+ c_4(E^{(d)})=d^2c_4(E).
+\]
+It is primitive, with additive reduction at $d$ and unchanged
+reduction type at $p>3$, $p\ne d$. At 2 and 3 the curves are
+locally isomorphic, since $d\equiv1\pmod{24}$ is a local square.
+Thus the conductor exponents satisfy
+\[
+ v_p(N_{E^{(d)}})=\begin{cases}2,&p=d,\\v_p(N_E),&p\ne d,\end{cases}
+\]
+by \cite[Remark~VII.1.1, Proposition~VII.5.1, and Appendix~C, \S16]{Silverman}.
+The root number identity is \cite[equation~(1.1)]{HeathBrownRank}.
+Define
+\begin{equation}\label{bridge:formal-positive}
+ L^0_{a,b;d}(1/2):=P_{E^{(d)},v}(1/2)L(1/2,E^{(d)})\ge0,
+\end{equation}
+and set this value to zero when $\kappa(a,b)=0$.
+For the pairs with $\kappa(a,b)=1$, applying \eqref{eq:deleted-AFE}
+after twisting gives
+\begin{align}\label{bridge:afe}
+ L^0_{a,b;d}(1/2)
+ ={}&\sum_{n\ge1}\frac{\lambda^0_{a,b}(n)\chi_d(n)}{\sqrt n}
+                   \mathrm{e}^{-2\pi n/U}\notag\\
+ &+\epsilon_E\chi_d(-N_E)
+ \sum_{k\mid\rad(v)^2}\frac{\rho_{E,v}(k)\chi_d(k)}{\sqrt k}
+ S_{N_Ed^2k/U}(E^{(d)}).
+\end{align}
+
+We show that the total dual contribution in \eqref{bridge:afe}
+is $o(Y^{5/6}K)$. By \eqref{eq:rho-bound},
+\begin{equation}\label{bridge:rho}
+ \sum_{k\mid\rad(v)^2}\sup_E\frac{|\rho_{E,v}(k)|}{\sqrt k}
+ \le F(v).
+\end{equation}
+The dual lengths and cutoffs are
+\[
+ N_Ed^2k/U\le V_v:=C_wY^{1/3-\sigma}D^2v^{-10},
+ \qquad M_v=\max(2,V_vY^{\sigma/4}).
+\]
+The range $V_vY^{\sigma/4}<1$ is exponentially small. In the remaining
+range,
+\[
+ M_v\le2V_vY^{\sigma/4},\qquad
+ Y_v\gg_wY^{3/5+9\sigma/10}D^{-12/5}\longrightarrow\infty.
+\]
+At height $Y_v$, the three terms inside parentheses in
+\eqref{cov:estimate} satisfy
+\begin{align}\label{bridge:covariance-ratios}
+ M_vY_v^{-1/3}&\ll Y^{-3\sigma/4}D^2v^{-6},\notag\\
+ M_v^2Y_v^{-2/3}&\ll Y^{-3\sigma/2}D^4v^{-12},\\
+ M_v^3Y_v^{-7/6}&\ll
+ Y^{-1/6-9\sigma/4}D^6v^{-16}.\notag
+\end{align}
+For $0<\eta<\sigma/8$, their total contribution to
+\eqref{cov:estimate} is
+\[
+ \ll Y^{2\eta-3\sigma/4}D^{14}\ll Y^{-\sigma/3}.
+\]
+Equations \eqref{cov:smoothed-bound} and
+\eqref{log:short-second-bound}, with the gamma bound
+\eqref{eq:gamma-integral}, therefore give
+\begin{align}\label{bridge:dual-second-moments}
+ &\sum_Ew_{Y_v}(E)\left|
+    \sum_{d\in\mathcal P_D}b_d\chi_d(\Delta_E)
+       S_{N_Ed^2k/U}(E^{(d)})\right|^2
+     \ll_wY_v^{5/6}K(\log Y)(\log\log Y)^2,\notag\\
+ &\sum_{\substack{E\\d\nmid\Delta_E}}w_{Y_v}(E)
+       |S_{N_Ed^2k/U}(E^{(d)})|^2
+     \ll_wY_v^{5/6}(\log Y)(\log\log Y)^2.
+\end{align}
+These estimates are uniform for $|b_d|\le1$, $d\in\mathcal P_D$
+and $k\mid\rad(v)^2$.
+
+Let $W=(\log Y)^{11/18+\delta/2}$ and first take $v\le W$.
+The squarefree part $R(E)$ of $|\Delta_E|/N_E$ satisfies
+\begin{equation}\label{bridge:root-correction}
+ \chi_d(-N_E)=\chi_d(\Delta_E)\chi_d(R(E)),
+\end{equation}
+because $\Delta_E<0$ on the support.
+For $R(E)=r\le D$, absorb $\chi_d(kr)$ and $(d,v)=1$
+into the coefficients $b_d$ in \eqref{bridge:dual-second-moments}.
+Let
+\[
+ F_{v,r}=\sum_{\substack{E\ {\rm primitive}\\R(E)=r}}w_{Y_v}(E).
+\]
+Let $m=r/(r,6)$. Since $m^2\mid4a_0^3+27b_0^2$ and $m\ge r/6$,
+the congruence count in Lemma~\ref{tail:ratio} gives
+\begin{align}\label{bridge:individual-squareclass}
+ F_{v,r}
+ &\ll_w(1+Y_v^{1/2}/m^2)
+       2^{\omega(m)}\sum_{1\le a_0\le C_wY_v^{1/3}}(a_0,m)\notag\\
+ &\ll_w4^{\omega(r)}
+       \left(Y_v^{5/6}r^{-2}+Y_v^{1/3}\right).
+\end{align}
+Thus
+\[
+ \sum_{r\le D}F_{v,r}^{1/2}
+ \ll_wY_v^{5/12}\sum_{r\le D}\frac{\tau(r)}r
+       +Y_v^{1/6}\sum_{r\le D}\tau(r)
+ \ll_wY_v^{5/12}(\log(2D))^2+Y_v^{1/6}D\log(2D).
+\]
+For fixed $v,k$, Cauchy's inequality and the first bound in
+\eqref{bridge:dual-second-moments} bound the contribution from
+$R(E)\le D$ by
+\begin{align*}
+ &\ll_w\bigl(Y_v^{5/6}K\log Y\bigr)^{1/2}\log\log Y
+             \sum_{r\le D}F_{v,r}^{1/2}\\
+ &\ll_wY_v^{5/6}(K\log Y)^{1/2}\log\log Y
+       \left((\log(2D))^2+Y_v^{-1/4}D\log(2D)\right).
+\end{align*}
+For $R(E)>D$, use \eqref{tail:ratio-bound} with $T=D$ and the second bound in
+\eqref{bridge:dual-second-moments}. After summing over $d$,
+\begin{align*}
+ &\ll_wK\left(\frac{Y_v^{5/6}}D(\log(2D))^3
+                      +Y_v^{2/3}(\log Y)^4\right)^{1/2}
+           (Y_v^{5/6}\log Y)^{1/2}\log\log Y\\
+ &\ll_wY_v^{5/6}K (\log Y)^{1/2}\log\log Y
+       \left(D^{-1/2}(\log(2D))^{3/2}+Y_v^{-1/12}(\log Y)^2\right).
+\end{align*}
+Sum the coefficient majorants using \eqref{bridge:rho}.
+The two error terms are summable because
+\[
+ Y_v^{5/6}Y_v^{-1/4}=Y^{7/12}v^{-7},\qquad
+ Y_v^{5/6}Y_v^{-1/12}=Y^{3/4}v^{-9},\qquad
+ \sum_v\frac{F(v)}{v^j}<\infty\quad(j=7,9).
+\]
+Summing over $v\le W$ gives
+\begin{align}\label{bridge:small-v-dual}
+ \ll_w Y^{5/6}K\biggl[
+ &\left(\frac{\log Y}{K}\right)^{1/2}\log\log Y
+       \left((\log(2D))^2+Y^{-1/4}D\log(2D)\right)\notag\\
+ &+\left(\frac{\log Y}{D}\right)^{1/2}(\log(2D))^{3/2}\log\log Y
+ +Y^{-1/12}(\log Y)^{5/2}\log\log Y\biggr]
+ =o(Y^{5/6}K).
+\end{align}
+The first two relative errors are
+$O_\delta((\log Y)^{-\delta/2}(\log\log Y)^{7/2})$.
+For $v>W$, the second bound in \eqref{bridge:dual-second-moments} and
+\eqref{eq:deletion-average} give
+\begin{align}\label{bridge:large-v-dual}
+ &\ll_wY^{5/6}K (\log Y)^{1/2}\log\log Y
+ \sum_{v>W}F(v)v^{-10}\notag\\
+ &\ll_wY^{5/6}K (\log Y)^{1/2}\log\log Y\,W^{-9}
+ =o(Y^{5/6}K).
+\end{align}
+Combining
+\eqref{bridge:unsigned}, \eqref{bridge:afe},
+\eqref{bridge:small-v-dual} and \eqref{bridge:large-v-dual} gives
+\begin{equation}\label{bridge:raw-lower}
+ \sum_{a,b}w_Y(a,b)
+ \sum_{\substack{d\in\mathcal P_D\\(d,\Delta(a,b))=1}}
+       L^0_{a,b;d}(1/2)\gg_wY^{5/6}K.
+\end{equation}
+
+To pass from \eqref{bridge:raw-lower} to a sum over distinct curves,
+we bound the total weight with which each curve is counted.
+Let $X=C_0YD^6$, where $C_0$ is a sufficiently large fixed
+constant depending on the support of $w$.
+For $G=E^{(d)}$ arising from $(a,b)=(v^4a_0,v^6b_0)$,
+\[
+ a_G=d^2a_0>0,\qquad b_G=d^3b_0,\qquad
+ h(G)=d^6h(E)\le X/v^{12}.
+\]
+For a fixed $G$, the squares of its possible twisting primes all
+divide $a_G$, so
+\begin{equation}\label{bridge:twist-multiplicity}
+ \#\{\text{such }d\in\mathcal P_D\}
+ \le\frac{\log a_G}{2\log D}\ll_w\frac{\log Y}{\log D}.
+\end{equation}
+Each such $d$ determines $(a_0,b_0)=(a_G/d^2,b_G/d^3)$.
+
+For each fixed $v$, we bound the sum of central values over these curves using
+\eqref{eq:first-moment-upper}, which is deduced from
+Lemmas~\ref{lf:main} and~\ref{log:short-second} in
+Section~\ref{sec:upper-bound}.
+By \eqref{bridge:rho}, \eqref{eq:deletion-average} and
+\eqref{bridge:twist-multiplicity}, the central contribution
+of $v>W$ is
+\begin{align}\label{bridge:large-v-central}
+ &\ll_w\frac{\log Y}{\log D}\sum_{v>W}F(v)
+          \sum_{h(G)\le X/v^{12}}L(1/2,G)\notag\\
+ &\ll_w\frac{X^{5/6}(\log Y)^{3/2}\log\log Y}{\log D}\,W^{-9}
+ \ll_wY^{5/6}K D^4(\log Y)^{3/2}\log\log Y\,W^{-9}
+ =o(Y^{5/6}K).
+\end{align}
+Here $D^4(\log Y)^{3/2}W^{-9}=(\log Y)^{-\delta/2}$.
+For bounded heights the upper estimate is understood with
+$\log(3H)$ in place of $\log H$; this only changes its constant.
+By positivity, the contribution with $v\le W$ still satisfies
+\eqref{bridge:raw-lower}.
+
+For a fixed curve $G$, the total weight of its representations
+with $v\le W$ is at most
+\[
+ \ll_w\frac{\log Y}{\log D}\sum_{v\le W}F(v)
+ \ll_w\frac{W(\log Y)}{\log D},
+\]
+by \eqref{bridge:twist-multiplicity} and \eqref{eq:deletion-average}.
+Hence
+\begin{equation}\label{bridge:primitive-transfer}
+ \sum_{h(G)\le X}L(1/2,G)
+ \gg_w \frac{Y^{5/6}K\log D}{W(\log Y)}
+ \asymp_w\frac{X^{5/6}}{D^4W(\log Y)}.
+\end{equation}
+Finally,
+\[
+ D^4W(\log Y)=(\log Y)^{101/18+(9/2)\delta},\qquad
+ \log X=\log Y+6(1+\delta)\log\log Y+O_w(1)\asymp\log Y.
+\]
+Since $(9/2)\delta<\varepsilon$, \eqref{bridge:primitive-transfer}
+gives the lower bound in \eqref{eq:first-moment-bounds}.
+Since $Y\mapsto C_0Y(\log Y)^{6(1+\delta)}$ is continuous
+and increasing for large $Y$, the bound holds for every
+sufficiently large $X$.
+\end{proof}
+

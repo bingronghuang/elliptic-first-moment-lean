@@ -1,5 +1,7 @@
 # 优化稿无条件证明的对应表
 
+本表按 017 冻结稿的标签编写。后续 `7d7dd8…` 稿件删除或新增了部分标签；最新对应及一般权引理的范围边界见 [修订审核](manuscript_scope_checks/review-7d7dd876331b-aligned/ASSESSMENT_ZH.md) 和 [下界对应表](manuscript_scope_checks/review-7d7dd876331b-aligned/LOWER_MAPPING_ZH.md)。旧表保留作历史定位。
+
 本表列出优化稿新增或改变的证明。下表无条件主链所列声明均已纳入 revision-log-014 的成功构建（9661 jobs，退出码 0，源码前后无变化）。经典输入按用户范围不重证，见 UPSTREAM_REVISED_ZH.md。未改变的局部系数、函数方程适配及长均值基础步骤，另见旧稿 ../PAPER_COVERAGE.md；旧证书不被用来替代本次新端点的编译。
 
 | 稿件标签或步骤 | Lean 对应及完成范围 |

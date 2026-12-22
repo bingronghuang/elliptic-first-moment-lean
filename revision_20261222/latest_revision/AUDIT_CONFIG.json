@@ -1,0 +1,30 @@
+{
+  "target": "EllipticFirstMoment.RevisionManuscriptAudit",
+  "additional_endpoints": [
+    "RevisionGeneralDeletion.actualNormalizedLocalFactor_eq",
+    "RevisionGeneralDeletion.actualDeletionProduct_eq_coeff_sum",
+    "RevisionGeneralDeletion.actualDeletionCoeff_zero_unless_dvd",
+    "RevisionGeneralDeletion.actualDeletionProduct_eq_conductor_product",
+    "RevisionGeneralDeletion.actualDeletionProduct_eq_manuscript_product",
+    "RevisionGeneralDeletion.actualDeletionCoeff_abs_le",
+    "RevisionGeneralDeletion.actualDeletionCoeff_weighted_abs_sum_le"
+  ],
+  "additional_definitions": [
+    "RevisionGeneralDeletion.actualLocalGood",
+    "RevisionGeneralDeletion.actualDeletionCoeff",
+    "RevisionGeneralDeletion.actualDeletionProduct",
+    "RevisionGeneralDeletion.EllipticGoodReductionConductorInput"
+  ],
+  "manuscript_files": [
+    {
+      "file": "revision_20261222/manuscript_scope_checks/review-7d7dd876331b-aligned/elliptic_curve_first_moment.tex",
+      "sha256": "7d7dd876331bc9d555a314e7d04054410cf75b7a604cc5e17bd4fec896e26192"
+    }
+  ],
+  "scope": "The previously verified unconditional logarithmic first-moment theorem, relative to its 16 explicit classical inputs, plus actual finite Euler deletion for all v. The optional expression of good reduction through conductor divisibility uses a separately printed classical conductor-support input; coefficient estimates do not use that input. Mathematical correspondence with the frozen current TeX is documented separately and is not automated.",
+  "exclusions": [
+    "The arbitrary-three-variable-W generality of the newly standalone dyadic lemma; its actual Poisson/Fourier application weights are covered by the original proof.",
+    "The conditional GRH upper-bound remark and the new central-derivative remark.",
+    "Identification of supplied external Sha groups and the external BSD proposition with fully constructed actual objects."
+  ]
+}

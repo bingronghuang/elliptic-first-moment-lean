@@ -1,0 +1,55 @@
+\subsection{Periodic extensions of the coefficients}\label{sec:formal-coefficients}
+Let $w\in C_c^\infty(\mathbb R^2)$ be nonnegative.
+Write $w_X(a,b)=w(a/(X/4)^{1/3},b/(X/27)^{1/2})$.
+Fixed positive changes in these scales do not affect our estimates.
+
+To apply Poisson summation in $a,b$, we extend the coefficients
+to all integer pairs, including singular and nonprimitive equations.
+In the auxiliary sums, we retain primitivity at $2$ and $3$,
+where the local Euler factors are treated separately, by inserting
+\[
+ \kappa(a,b)=
+ \begin{cases}
+  1,&p^4\nmid a\ \text{or}\ p^6\nmid b
+       \quad\text{for each }p\in\{2,3\},\\
+  0,&p^4\mid a\ \text{and}\ p^6\mid b
+       \quad\text{for some }p\in\{2,3\}.
+ \end{cases}
+\]
+Thus $\kappa(a,b)=1$ on $\cE(X)$, while the auxiliary sums still
+allow nonprimitive equations at primes $p>3$. For nonsingular
+pairs, we return to primitive representatives by the change of
+variables in \eqref{eq:scaling}.
+
+Define coefficients $\lambda_{a,b}(n)$ that are multiplicative in
+$n$ and periodic in $a,b$. On primitive nonsingular equations
+they agree with the coefficients of the elliptic curve.
+For $p>3$, use the normalized trace function from
+\cite[Section~5.3, Lemma~5.6]{YoungDensity},
+\begin{equation}\label{raw:local-trace}
+ \lambda_{a,b}(p)=-\frac1{\sqrt p}
+       \sum_{x\bmod p}\left(\frac{x^3+ax+b}{p}\right),
+\end{equation}
+and define its higher prime powers by
+\begin{equation}\label{eq:formal-local-factor}
+ \sum_{j\ge0}\lambda_{a,b}(p^j)T^j
+ =\left(1-\lambda_{a,b}(p)T
+              +\mathbf1_{p\nmid\Delta(a,b)}T^2\right)^{-1}.
+\end{equation}
+At $2,3$, on $\kappa=1$, use the actual coefficients of the
+minimal model. They have a fixed period independent of the index,
+as proved in Lemma~\ref{lem:small-prime-period}; extend them periodically
+to singular pairs. We may take the common period to be
+$c_0=2^7 3^7$. On $\kappa=0$, take the Euler factors
+at 2 and 3 to be one.
+
+Define
+\[
+ \lambda^0_{a,b}(n)=\kappa(a,b)\lambda_{a,b}(n).
+\]
+These coefficients are real, satisfy
+$|\lambda_{a,b}(n)|\le\tau(n)$ and
+$|\lambda^0_{a,b}(n)|\le\tau(n)$, and obey
+$\lambda^0_{a,b}(1)=\kappa(a,b)$. On every curve in
+\eqref{eq:family}, $\lambda^0_{a,b}(n)=\lambda_E(n)$.
+

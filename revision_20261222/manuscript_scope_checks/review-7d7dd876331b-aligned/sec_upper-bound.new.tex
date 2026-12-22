@@ -1,0 +1,69 @@
+\section{The upper bound}\label{sec:upper-bound}
+\label{sec:upper-completion}
+
+\begin{proof}[Proof of the upper bound in Theorem~\ref{thm:first-moment}]
+We prove
+\begin{equation}\label{eq:first-moment-upper}
+ \sum_{E\in\cE(X)}L(1/2,E)
+ \ll X^{5/6}(\log X)^{1/2}\log\log(3X).
+\end{equation}
+Choose the nonnegative smooth weight $w\ge1$ on $[-1,1]^2$
+and take
+\[
+ \sigma=\frac1{1000},
+ \qquad U=X^{2/3+\sigma}.
+\]
+The untwisted case of Lemma~\ref{lf:main} gives
+\begin{equation}\label{log:upper-unsigned}
+ \left|\sum_{\Delta(a,b)\ne0}w_X(a,b)S_U^0(a,b)\right|
+ \ll_w X^{5/6}.
+\end{equation}
+It remains to bound the dual term in \eqref{eq:deleted-AFE}.
+For fixed $v$, let $Y_v=X/v^{12}$. For every
+$k\mid\rad(v)^2$, its length is at most
+$V_v=C_wX^{1/3-\sigma}v^{-10}$, by \eqref{eq:dual-length}.
+If $V_vX^{\sigma/4}<1$, the exponential kernel makes this contribution
+smaller than every fixed negative power of $X$.
+Otherwise, truncate at $M_v=\max(2,V_vX^{\sigma/4})$; by
+$|\lambda_E(n)|\le\tau(n)$, the omitted tail has the same property,
+uniformly in $E$ and $k$. Here $M_v\le2V_vX^{\sigma/4}$, and
+$Y_v\gg_wX^{3/5+9\sigma/10}$ tends to infinity.
+The three terms inside parentheses in \eqref{log:short-second-bound} are
+\begin{align*}
+ M_vY_v^{-1/3}&\ll X^{-3\sigma/4}v^{-6},\\
+ M_v^2Y_v^{-2/3}&\ll X^{-3\sigma/2}v^{-12},\\
+ M_v^3Y_v^{-7/6}&\ll X^{-1/6-9\sigma/4}v^{-16}.
+\end{align*}
+With $0<\eta<\sigma/8$ and $Y_vM_v\ll_wX^2$, the error in
+\eqref{log:short-second-bound} is
+\[
+ \ll_wX^{2\eta-3\sigma/4}=O_w(1),
+\]
+uniformly in $v$.
+
+Apply Mellin inversion as in \eqref{cov:mellin-smoothing}, with
+one polynomial and no twist, on $\Re s=1/\log X$.
+The real powers are bounded and $|N_E^{it}|=1$.
+Minkowski's inequality, \eqref{eq:gamma-integral}, and
+Lemma~\ref{log:short-second} with $a_n=n^{-1/\log X-it}$ give
+\begin{equation}\label{log:upper-dual-norm}
+ \left(\sum_Ew_{Y_v}(E)|S_{N_Ek/U}(E)|^2\right)^{1/2}
+ \ll_w Y_v^{5/12}(\log X)^{1/2}\log\log(3X).
+\end{equation}
+Here only the squared polynomial sum is enlarged to integer models.
+
+By Cauchy's inequality, \eqref{eq:rho-bound} and
+$\sum_Ew_{Y_v}(E)\ll_wY_v^{5/6}$, the dual contribution is
+\begin{align*}
+ &\le\sum_vF(v)\left(\sum_Ew_{Y_v}(E)\right)^{1/2}
+       \sup_{k\mid\rad(v)^2}
+       \left(\sum_Ew_{Y_v}(E)|S_{N_Ek/U}(E)|^2\right)^{1/2}\\
+ &\ll_wX^{5/6}(\log X)^{1/2}\log\log(3X)
+       \sum_{v\ge1}\frac{F(v)}{v^{10}}
+ \ll_wX^{5/6}(\log X)^{1/2}\log\log(3X).
+\end{align*}
+Combine this with \eqref{eq:positive-enlargement},
+\eqref{eq:deleted-AFE} and \eqref{log:upper-unsigned} to obtain
+\eqref{eq:first-moment-upper}.
+\end{proof}
+

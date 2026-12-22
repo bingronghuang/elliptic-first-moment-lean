@@ -19,22 +19,29 @@ def require(condition, message):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--certificate", default="revision_20261222/verification_runs/revision-main-017/certificate.json",
+                        help="Repository-relative certificate path; defaults to the original 017 record")
     parser.add_argument("--git-ref", help="Also compare every certified file with its committed Git blob")
     args = parser.parse_args()
-    certificate = json.loads((EVIDENCE / "certificate.json").read_bytes())
-    require(certificate["status"] == "success", "Original certificate is not successful")
-    require(certificate["exit_codes"] == {"build": 0, "endpoints": 0}, "Original commands did not both succeed")
+    certificate_path = ROOT / args.certificate
+    evidence = certificate_path.parent
+    certificate = json.loads(certificate_path.read_bytes())
+    require(certificate["status"] == "success", "Certificate is not successful")
+    require(certificate["exit_codes"] == {"build": 0, "endpoints": 0}, "Commands did not both succeed")
+    audit.TARGET = certificate["target"]
+    audit.ENDPOINTS = [name.removeprefix("EllipticFirstMoment.") for name in certificate["endpoint_summary"]["endpoints"]]
+    audit.PRINTED_DEFINITIONS = certificate["endpoint_summary"]["printed_definitions"]
     for relative, expected in certificate["sources"].items():
         path = ROOT / relative
         require(path.is_file() and audit.sha(path) == expected, "Certified file mismatch: " + relative)
     for name, expected in certificate["logs"].items():
-        require(audit.sha(EVIDENCE / name) == expected, "Certified log mismatch: " + name)
+        require(audit.sha(evidence / name) == expected, "Certified log mismatch: " + name)
     graph = audit.project_closure()
     require(graph == certificate["import_graph"], "Project import graph differs from certificate")
     scan = audit.scan_sources(graph)
     audit.check_snapshot()
-    audit.check_endpoint_output(EVIDENCE / "endpoints.log")
-    after = json.loads((EVIDENCE / "after.json").read_bytes())
+    audit.check_endpoint_output(evidence / "endpoints.log")
+    after = json.loads((evidence / "after.json").read_bytes())
     require(not after["changed_sources"] and not after["read_errors"] and not after["import_graph_changed"],
             "Original after-build record is not stable")
     archive_info = json.loads((ROOT / "revision_20261222/revision-main-017-verified-sources.json").read_bytes())
@@ -58,7 +65,7 @@ def main():
             offset = end + 1 + size + 1
             git_files += 1
         require(offset == len(blobs), "Unexpected trailing Git blob data")
-    print(json.dumps({"status": "success", "certificate": "revision-main-017",
+    print(json.dumps({"status": "success", "certificate": certificate["tag"],
         "certified_files": len(certificate["sources"]), "project_modules": scan["files_scanned"],
         "source_violations": scan["violations"], "git_blobs_checked": git_files,
         "lean_recompiled": False, "scope": "Hash integrity and recorded audit; explicit classical inputs remain."}, indent=2))

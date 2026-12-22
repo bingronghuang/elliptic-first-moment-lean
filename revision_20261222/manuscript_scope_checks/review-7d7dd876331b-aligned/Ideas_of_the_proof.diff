@@ -1,0 +1,126 @@
+--- Ideas of the proof (certified)
++++ Ideas of the proof (latest)
+@@ -1,74 +1,55 @@
+ \subsection{Ideas of the proof}
+-We follow the framework of Young \cite[Section~1.2]{Young}:
+-the asymmetric approximate functional equation expresses the central
+-value as a smoothed sum of length $U$ and a signed dual sum of length
+-$N_E/U$. Increasing $U$ shortens the part involving the root number.
+-To average the coefficients, we use Poisson summation in $a,b$,
+-reciprocity and multiplicative characters, following the Fourier
+-analysis of Young \cite[Sections~5.2 and~5.3]{YoungDensity} and
+-Baier and Zhao \cite[Sections~2 and~6]{BaierZhao}.
++Following Young \cite[Section~1.2]{Young}, we use the asymmetric
++approximate functional equation. It expresses $L(1/2,E)$ as a
++long smoothed sum and a shorter dual sum multiplied by the root
++number. For the lower bound, we obtain a positive mean for the
++long sum and make the dual contribution smaller by averaging
++over small quadratic twists.
+ 
+-For the upper bound, take $U=X^{2/3+1/1000}$ and use the longer
+-polynomial mean proved in Section~\ref{lf:section}.
+-The dual polynomial is shorter than $X^{1/3}$ by a fixed power.
+-Its second moment has a complete arithmetic mean of order $\log X$,
+-while the completion errors save a power of $X$.
+-Cauchy's inequality supplies the factor $\sqrt{\log X}$, and
+-Mellin inversion contributes $\log\log X$ while accommodating
+-the varying conductor. Central nonnegativity allows us to enlarge
+-the family to integer models, retaining the deleted Euler factors.
++To obtain the positive main term, we take the long sum at height
++$Y$ to have length slightly larger than $Y^{2/3}$.
++Extending the coefficients periodically
++to integer Weierstrass models permits Poisson summation in $a,b$.
++The Fourier analysis of Young
++\cite[Sections~5.2 and~5.3]{YoungDensity} and Baier and Zhao
++\cite[Sections~2 and~6]{BaierZhao}, combined with Gallagher's
++hybrid large sieve \cite[Theorem~3]{Gallagher}, gives a positive
++main term of order $Y^{5/6}$, uniformly for each small prime
++twist (Lemma~\ref{lf:main}).
+ 
+-For the lower bound, the signed dual contribution must be smaller
+-than the positive mean of the first polynomial. Young
+-\cite[Section~1.4, Proposition~1.8]{Young} already considered using
+-Cauchy's inequality to handle this contribution; the logarithm in
+-the short second moment is an obstacle. We obtain the needed saving
+-by an additional average over small quadratic twists. The argument
+-has three steps.
++To control the dual contribution, we average over quadratic twists
++$E^{(d)}:y^2=x^3+d^2ax+d^3b$, where
++$d\asymp(\log Y)^{1+\delta}$ is prime, $\delta>0$ is small,
++$d\equiv1\pmod{24}$ and $d\nmid\Delta_E$.
++Group the curves by the squarefree part of $|\Delta_E|/N_E$.
++The root number formula \cite[equation~(1.1)]{HeathBrownRank}
++expresses the change under twisting as a quadratic character of
++$\Delta_E$ times a factor depending only on the class and $d$.
++Lemma~\ref{cov:hybrid} bounds the second moment of the sum over
++twists linearly in the number of twisting primes, apart from
++logarithmic factors. The positive main term grows linearly in
++that number, so Cauchy's inequality gives a square root saving
++in the number of twists relative to the main term.
++For small squarefree parts, we sum the square roots of the class
++counts. For large squarefree parts, Lemma~\ref{tail:ratio} gives
++sparsity, which we combine with the individual short second
++moment. These estimates make the total dual contribution smaller
++than the main term.
+ 
+-\smallskip\noindent
+-\emph{1. A positive polynomial mean.}
+-Let $Y$ be the height scale before twisting. We obtain an asymptotic
+-with positive main term for the first polynomial at length
+-$U=Y^{2/3+\sigma}$, where $\sigma>0$ is fixed and small
+-(Lemma~\ref{lf:main}). The mean is taken over integer models using
+-the formal periodic coefficients of Section~\ref{sec:formal-coefficients}.
+-We combine the character sum analysis above with the hybrid large
+-sieve \cite[Theorem~3]{Gallagher}, retaining uniformity for the
+-small twists used in the next step. The extra length makes the
+-dual polynomial short enough for that average.
++The resulting positive sum includes nonprimitive models and
++repeated representations of the same twisted curve. The upper
++bound controls the contribution from large changes of scale in
++the Weierstrass equation.
++For the remaining models, we bound the total weight with which
++each curve is counted. Since central values are nonnegative,
++dividing by this bound gives a lower bound for their sum over
++distinct curves. Twisting increases the height by $d^6$; this
++increase and the representation weights account for the
++logarithmic loss in
++\eqref{eq:first-moment-bounds}.
+ 
+-\smallskip\noindent
+-\emph{2. Controlling the signed dual term.}
+-We average over quadratic twists $E^{(d)}$, where $d$ ranges over
+-primes of size $D=(\log Y)^{1+\delta}$ and $\delta>0$ is small.
+-With the coprimality conditions imposed in the proof, their
+-conductors are $N_Ed^2$, so the dual length is $N_Ed^2/U$.
+-The root number formula \cite[equation~(1.1)]{HeathBrownRank}
+-leads us to group the curves by the squarefree part of
+-$|\Delta_E|/N_E$, where $\Delta_E$ is the discriminant of the
+-primitive short equation. On each such class, the change of root
+-number under twisting is a quadratic character of the discriminant
+-times a factor independent of the model. For small squarefree parts,
+-we estimate
+-the correlations between the twisted polynomials
+-(Lemma~\ref{cov:hybrid}). Curves with large squarefree part are
+-sparse (Lemma~\ref{tail:ratio}); their contribution is bounded
+-using the short second moment. Together these estimates make the
+-signed dual term smaller than the positive main term.
+-Keeping the counts for individual square classes avoids a loss
+-from their total number.
++For the upper bound, we combine the mean of the untwisted long sum with
++the short second moment in Lemma~\ref{log:short-second}.
++Cauchy's inequality contributes $\sqrt{\log X}$; Mellin inversion,
++which separates the varying conductor, contributes $\log\log X$.
+ 
+-\smallskip\noindent
+-\emph{3. Returning to the height family.}
+-The preceding steps give a lower bound for a nonnegative weighted
+-sum of twisted central values. We use the upper bound to remove
+-large nonminimal scaling factors, then control the repeated
+-representations of each output curve. Positivity transfers the
+-remaining sum to distinct curves of height at most $X\asymp YD^6$
+-(Section~\ref{sec:lower-bridge}). The scaling factors have bounded
+-average Euler weights, and each output curve has only
+-$O(\log X/\log D)$ possible twisting primes.
+-Choosing logarithmic cutoffs at both steps gives the lower bound
+-in \eqref{eq:first-moment-bounds}.
+-
